@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>ビジぱぐ ビジネスニュース</title>
+    <link>https://biz.pug-o.jp/news/</link>
+    <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
+    <language>ja</language>
+    <item>
+      <title>プルデンシャル生命など3社、金融庁に業務改善計画を提出　社長らの報酬減額も発表</title>
+      <link>https://biz.pug-o.jp/news/prudential-life-improvement-plan.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/prudential-life-improvement-plan.html</guid>
+      <pubDate>2026-12-01T09:00:00+09:00</pubDate>
+      <description>プルデンシャル生命保険とジブラルタ生命保険、親会社のプルデンシャル・ホールディング・オブ・ジャパンの3社は11月30日、社員らが顧客から金銭をだまし取った問題を受けて、金融庁に業務改善計画を提出したと発表した。営業社員の報酬制度の見直しや管理体制の強化が柱で、責任を明確にするため、3社の社長ら経営幹部6人の報酬減額処分もあわせて公表した。金融庁は10月、保険業法に基づいて一部業務停止命令を出していた。</description>
+    </item>
+    <item>
+      <title>日銀の植田総裁、追加利上げは「次回会合を含め判断」　物価安定へ「これからが正念場」</title>
+      <link>https://biz.pug-o.jp/news/boj-ueda-nagoya-speech-1201.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/boj-ueda-nagoya-speech-1201.html</guid>
+      <pubDate>2026-12-01T09:00:00+09:00</pubDate>
+      <description>日本銀行の植田和男総裁は11月30日、名古屋市で開かれた金融経済懇談会で講演し、追加利上げについて、12月17・18日の次回金融政策決定会合を含め、毎回の会合で経済・物価・金融情勢を分析して適切に判断していく考えを示した。政策金利は現在1.25％程度で、金融環境については「引き続き緩和した状態にある」との見方を示した。物価については、基調的な物価上昇率を2％程度の水準で安定させていくことが重要だとして、「これからが正念場だ」と述べた。</description>
+    </item>
+    <item>
+      <title>ANA、エア・ドゥとソラシドエアの親会社を完全子会社化へ　国内航空は約30年ぶりの転換期</title>
+      <link>https://biz.pug-o.jp/news/ana-regional-plus-wings-subsidiary.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/ana-regional-plus-wings-subsidiary.html</guid>
+      <pubDate>2026-12-01T09:00:00+09:00</pubDate>
+      <description>ANAホールディングスは、中堅航空会社のAIRDO（エア・ドゥ）とソラシドエアを傘下に持つ持ち株会社リージョナルプラスウイングスを、株式交換によって完全子会社化する方針だ。12月下旬に最終契約を結び、2027年4月の実施を目指す。国内線は出張需要の低迷に燃料費やコストの上昇が重なり、収益環境が厳しい。国土交通省も今年5月、大手による中堅航空会社への出資を抑えてきた規制を撤廃した。再編後は、3社でダイヤや便数の調整、資材の一括調達などを進める。</description>
+    </item>
+    <item>
+      <title>11月の東京都区部の物価は2.9％上昇　電気・ガス代の補助終了が押し上げ</title>
+      <link>https://biz.pug-o.jp/news/tokyo-cpi-november-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/tokyo-cpi-november-2026.html</guid>
+      <pubDate>2026-12-01T09:00:00+09:00</pubDate>
+      <description>総務省が11月27日に発表した11月の東京都区部の消費者物価指数（中旬速報値）は、生鮮食品を除く総合が103.9となり、前年同月比で2.9％上昇した。伸び率は10月の2.6％から拡大し、3カ月連続で2％台となった。政府の電気・ガス料金への補助が終了したことで、エネルギー価格の上昇率が9.5％へと大きく広がったことが、物価全体を押し上げた。東京都区部の数値は、全国の物価の動きを読む先行指標として注目される。</description>
+    </item>
+  </channel>
+</rss>
