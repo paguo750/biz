@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel実践編 一問一答ドリル（全30問）｜関数とピボットの知識｜ビジぱぐ</title>
+<meta name="description" content="Excelの関数とピボットテーブルの知識を一問一答で定着させるドリル（全30問）。VLOOKUPとXLOOKUPの違い、SUMIFSとCOUNTIFSの使い分け、#N/Aエラーの読み方、ピボットテーブルの考え方など、単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/practice-drill.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="Excel実践編 一問一答ドリル（全30問）｜関数とピボットの知識｜ビジぱぐ">
+<meta property="og:description" content="Excelの関数とピボットテーブルの知識を一問一答で定着させるドリル（全30問）。VLOOKUPとXLOOKUPの違い、SUMIFSとCOUNTIFSの使い分け、#N/Aエラーの読み方、ピボットテーブルの考え方など、単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/practice-drill.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "Excel実践編", "item": "https://biz.pug-o.jp/excel/practice.html"}, {"@type": "ListItem", "position": 4, "name": "一問一答ドリル"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VLOOKUP関数を使うための、表の作りの前提は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索値が、表の左端の列にあることです。その列で検索し、同じ行の右側の列から値を取り出します。取り出したい列が検索列より左にある場合は使えません。"}}, {"@type": "Question", "name": "XLOOKUP関数がVLOOKUPより柔軟な点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索する列と値を取り出す列を別々に指定できるため、取り出す列が検索列の左側にあっても使えます。見つからなかった場合の表示も引数で指定できます。"}}, {"@type": "Question", "name": "INDEX関数とMATCH関数の組み合わせで、行と列の交点の値を取ることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。MATCHで縦方向の位置と横方向の位置をそれぞれ求め、INDEXで交点の値を取り出します。「商品×月」のような表の引き方に使われます。"}}, {"@type": "Question", "name": "「部門と月の両方を指定して金額を合計したい」場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "SUMIFS関数です。複数の条件を指定して合計できます。条件が一つの場合はSUMIFでも構いません。"}}, {"@type": "Question", "name": "SUMIF系とCOUNTIF系の使い分けは何で判断しますか？", "acceptedAnswer": {"@type": "Answer", "text": "「金額を足すのか、件数を数えるのか」で判断します。合計はSUMIF・SUMIFS、個数はCOUNTIF・COUNTIFS、平均はAVERAGEIF・AVERAGEIFSです。"}}, {"@type": "Question", "name": "フィルターで絞り込んだ行だけを合計したい場合、通常のSUMとSUBTOTALのどちらが向きますか？", "acceptedAnswer": {"@type": "Answer", "text": "SUBTOTALです。通常のSUMは隠れた行も含めて合計しますが、SUBTOTALは表示中の行だけを対象にできます（引数の指定によります）。"}}, {"@type": "Question", "name": "「この部門での最高額」を、並べ替えずに取り出す関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "MAXIFS関数です。複数の条件に合うセルの最大値を返します。最小値はMINIFSです。"}}, {"@type": "Question", "name": "RANK関数とLARGE関数の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "RANKは指定した数値が範囲の中で「何番目か」という順位を返します。LARGEは「上からn番目に大きい値」そのものを返します。順位を知りたいのか、値自体を取り出したいのかで使い分けます。"}}, {"@type": "Question", "name": "#N/Aエラーが出たとき、最初に確認すべき点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索値と表の側の表記がそろっているかです。全角・半角の違いや、見えない空白の混入で一致しないことが多くあります。表の側に本当に値がない場合も含め、「見つからなかった」という情報として読みます。"}}, {"@type": "Question", "name": "IF関数で条件を何重にも入れ子にすると、どのような問題が起きやすくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "数式が読みにくくなり、修正時のミスが増えます。区分表示のような用途では便利な関数ですが、条件が増えたら表引き（VLOOKUP等）への置き換えも検討するのが実務です。"}}, {"@type": "Question", "name": "IFERROR関数は、作成中の数式にも付けたままにするのがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "作成中は外しておく方が実務的です。エラーの原因まで隠してしまうため、原因を確認してから、仕上げの段階で付け直します。"}}, {"@type": "Question", "name": "ROUND関数と、セルの表示形式による丸めの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ROUNDは値そのものを丸めますが、表示形式は見た目だけを丸め、元の値は残ります。合計のズレを防ぎたい請求金額などでは、値そのものを丸めるROUND系を使います。"}}, {"@type": "Question", "name": "TEXT関数の結果を、そのまま計算に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。TEXT関数の結果は文字列になるためです。日付や金額を文書に貼る形に整える用途に限り、計算用の値は元のセルに残しておきます。"}}, {"@type": "Question", "name": "商品コードの先頭3文字だけを取り出したい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "LEFT関数です。左から指定した文字数を取り出します。右からはRIGHT、途中からはMIDを使います。"}}, {"@type": "Question", "name": "複数の項目をカンマ区切りで一つにまとめたい場合に便利な関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "TEXTJOIN関数です。区切り文字を指定して文字列をつなげられ、空白セルを無視する指定もできます。"}}, {"@type": "Question", "name": "照合が一致しない原因として、TRIM関数で解消できるものは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文字列の前後に混入した見えない空白です。外部システムから取り込んだデータでよく起き、TRIMで前後の空白を取り除くと一致するようになることがあります。"}}, {"@type": "Question", "name": "契約日から6か月後の日付を求めたい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "EDATE関数です。指定した日付から数か月後（前）の同じ日を求めます。単純な日数の足し算では、月末日の扱いでずれることがあります。"}}, {"@type": "Question", "name": "TODAY関数を、発行済みの請求書の日付に使うと問題になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "ファイルを開くたびに、その日の日付へ自動更新されてしまうためです。過去の日付を固定すべき場所には通常の日付入力を使い、TODAYは残り日数の計算など「今日時点」の判定に使います。"}}, {"@type": "Question", "name": "名前の定義を使う実務上の利点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "数式の中で範囲の意味が読み取りやすくなることと、範囲を広げたときの修正漏れを減らせることです。「売上表」のような名前で参照できます。"}}, {"@type": "Question", "name": "ピボットテーブルとSUMIFSは、どのように使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "決まった形の集計表を繰り返し作るならSUMIFS、切り口を何度も変えて眺めたい分析ならピボットテーブルが向きます。ピボットは元データを書き換えずに集計し直せるのが特徴です。"}}, {"@type": "Question", "name": "ピボットテーブルで、日別の売上を月別にまとめたい場合はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "グループ化を使います。日付を月・四半期・年単位に束ねて集計でき、元データに「月」列を作る必要がありません。"}}, {"@type": "Question", "name": "スライサーは、どのような場面で使う部品ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ピボットテーブルの集計を、ボタンのクリックで絞り込みたい場面です。部門や商品のボタンで切り替えられ、会議資料などで見ている人が自分で操作できます。"}}, {"@type": "Question", "name": "条件付き書式で色を付けたセルは、値そのものも変わっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "変わっていません。条件付き書式は書式（見た目）だけを変える機能です。値の変更が必要な場合は、数式や入力規則など別の手段を使います。"}}, {"@type": "Question", "name": "データの入力規則（ドロップダウン）を設定する実務上の目的は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "入力値の表記ゆれを防ぎ、集計の前提をそろえることです。「対応済」と「対応済み」のような混在があると、区分別の集計が割れてしまいます。"}}, {"@type": "Question", "name": "「重複の削除」を実行する前に、必ずすべきことは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "データのコピーを残すことです。削除は元に戻しにくい操作のためです。また、「重複とみなす列」の指定が結果を左右します。"}}, {"@type": "Question", "name": "「区切り位置」とLEFT・MID関数は、どのように使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "一度きりの整形なら区切り位置が速いことが多く、元データが更新され続ける場合は数式（LEFT・MIDなど）が向きます。区切り位置はカンマやスペース、固定幅で列に分割する機能です。"}}, {"@type": "Question", "name": "ゴールシークは、どのような計算に使う機能ですか？", "acceptedAnswer": {"@type": "Answer", "text": "目標の結果から逆算して、入力すべき値を求める機能です。「利益を目標額にするにはいくつ売ればよいか」のように、計算式が表に組まれていることが前提です。"}}, {"@type": "Question", "name": "時間の流れに沿った変化を見せたい場合、基本となるグラフの形は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "折れ線グラフです。量の比較は棒グラフ、全体に対する割合は円やドーナツが基本とされます。見せたいことが変化・比較・割合のどれかを先に決めることが、形選びの出発点です。"}}, {"@type": "Question", "name": "フラッシュフィルと関数の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "フラッシュフィルは、入力例のパターンを推測して値を直接入力する機能で、結果は値として残ります。関数は数式として残るため、元データが変われば結果も追随します。"}}, {"@type": "Question", "name": "AVERAGEIFSで、条件に合うデータが1件もない場合はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "エラーになります。条件の指定ミスや、対象期間のデータ自体がないことが原因として考えられるため、エラーを見たら条件と元データを確認します。"}}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ <a href="/excel/practice.html">Excel実践編</a> ＞ 一問一答ドリル</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜実践編・一問一答</p>
+  <h1>Excel実践編 一問一答ドリル</h1>
+  <p class="lead">全30問。出題範囲は「知識として持っておくべきもの」――関数の意味と使い分け、エラーの読み方、ピボットの考え方――に絞っています。<a href="/excel/practice-cards.html">単語カード</a>で学んだ知識と対応しているので、読んだあとの定着確認に使ってください。まず自分で答えを思い浮かべてから「答えを見る」を開き、「わかった／まだ」で自己チェックできます。</p>
+  <div class="drill-tools">
+    <button type="button" id="show-all" class="on">すべて表示</button>
+    <button type="button" id="show-weak">苦手だけ表示</button>
+  </div>
+  <p id="weak-status"></p>
+</section>
+  <div class="qa-list">
+    <div class="qa-item" id="q1" data-qid="excel-practice:1">
+      <p class="qa-q"><span class="qa-num">Q1</span>VLOOKUP関数を使うための、表の作りの前提は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">検索値が、表の左端の列にあることです。その列で検索し、同じ行の右側の列から値を取り出します。取り出したい列が検索列より左にある場合は使えません。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q2" data-qid="excel-practice:2">
+      <p class="qa-q"><span class="qa-num">Q2</span>XLOOKUP関数がVLOOKUPより柔軟な点は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">検索する列と値を取り出す列を別々に指定できるため、取り出す列が検索列の左側にあっても使えます。見つからなかった場合の表示も引数で指定できます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q3" data-qid="excel-practice:3">
+      <p class="qa-q"><span class="qa-num">Q3</span>INDEX関数とMATCH関数の組み合わせで、行と列の交点の値を取ることはできますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">できます。MATCHで縦方向の位置と横方向の位置をそれぞれ求め、INDEXで交点の値を取り出します。「商品×月」のような表の引き方に使われます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q4" data-qid="excel-practice:4">
+      <p class="qa-q"><span class="qa-num">Q4</span>「部門と月の両方を指定して金額を合計したい」場合に使う関数は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">SUMIFS関数です。複数の条件を指定して合計できます。条件が一つの場合はSUMIFでも構いません。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q5" data-qid="excel-practice:5">
+      <p class="qa-q"><span class="qa-num">Q5</span>SUMIF系とCOUNTIF系の使い分けは何で判断しますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">「金額を足すのか、件数を数えるのか」で判断します。合計はSUMIF・SUMIFS、個数はCOUNTIF・COUNTIFS、平均はAVERAGEIF・AVERAGEIFSです。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q6" data-qid="excel-practice:6">
+      <p class="qa-q"><span class="qa-num">Q6</span>フィルターで絞り込んだ行だけを合計したい場合、通常のSUMとSUBTOTALのどちらが向きますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">SUBTOTALです。通常のSUMは隠れた行も含めて合計しますが、SUBTOTALは表示中の行だけを対象にできます（引数の指定によります）。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q7" data-qid="excel-practice:7">
+      <p class="qa-q"><span class="qa-num">Q7</span>「この部門での最高額」を、並べ替えずに取り出す関数は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">MAXIFS関数です。複数の条件に合うセルの最大値を返します。最小値はMINIFSです。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q8" data-qid="excel-practice:8">
+      <p class="qa-q"><span class="qa-num">Q8</span>RANK関数とLARGE関数の違いは何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">RANKは指定した数値が範囲の中で「何番目か」という順位を返します。LARGEは「上からn番目に大きい値」そのものを返します。順位を知りたいのか、値自体を取り出したいのかで使い分けます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q9" data-qid="excel-practice:9">
+      <p class="qa-q"><span class="qa-num">Q9</span>#N/Aエラーが出たとき、最初に確認すべき点は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">検索値と表の側の表記がそろっているかです。全角・半角の違いや、見えない空白の混入で一致しないことが多くあります。表の側に本当に値がない場合も含め、「見つからなかった」という情報として読みます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q10" data-qid="excel-practice:10">
+      <p class="qa-q"><span class="qa-num">Q10</span>IF関数で条件を何重にも入れ子にすると、どのような問題が起きやすくなりますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">数式が読みにくくなり、修正時のミスが増えます。区分表示のような用途では便利な関数ですが、条件が増えたら表引き（VLOOKUP等）への置き換えも検討するのが実務です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q11" data-qid="excel-practice:11">
+      <p class="qa-q"><span class="qa-num">Q11</span>IFERROR関数は、作成中の数式にも付けたままにするのがよいですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">作成中は外しておく方が実務的です。エラーの原因まで隠してしまうため、原因を確認してから、仕上げの段階で付け直します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q12" data-qid="excel-practice:12">
+      <p class="qa-q"><span class="qa-num">Q12</span>ROUND関数と、セルの表示形式による丸めの違いは何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">ROUNDは値そのものを丸めますが、表示形式は見た目だけを丸め、元の値は残ります。合計のズレを防ぎたい請求金額などでは、値そのものを丸めるROUND系を使います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q13" data-qid="excel-practice:13">
+      <p class="qa-q"><span class="qa-num">Q13</span>TEXT関数の結果を、そのまま計算に使えますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">使えません。TEXT関数の結果は文字列になるためです。日付や金額を文書に貼る形に整える用途に限り、計算用の値は元のセルに残しておきます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q14" data-qid="excel-practice:14">
+      <p class="qa-q"><span class="qa-num">Q14</span>商品コードの先頭3文字だけを取り出したい場合に使う関数は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">LEFT関数です。左から指定した文字数を取り出します。右からはRIGHT、途中からはMIDを使います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q15" data-qid="excel-practice:15">
+      <p class="qa-q"><span class="qa-num">Q15</span>複数の項目をカンマ区切りで一つにまとめたい場合に便利な関数は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">TEXTJOIN関数です。区切り文字を指定して文字列をつなげられ、空白セルを無視する指定もできます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q16" data-qid="excel-practice:16">
+      <p class="qa-q"><span class="qa-num">Q16</span>照合が一致しない原因として、TRIM関数で解消できるものは何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">文字列の前後に混入した見えない空白です。外部システムから取り込んだデータでよく起き、TRIMで前後の空白を取り除くと一致するようになることがあります。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q17" data-qid="excel-practice:17">
+      <p class="qa-q"><span class="qa-num">Q17</span>契約日から6か月後の日付を求めたい場合に使う関数は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">EDATE関数です。指定した日付から数か月後（前）の同じ日を求めます。単純な日数の足し算では、月末日の扱いでずれることがあります。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q18" data-qid="excel-practice:18">
+      <p class="qa-q"><span class="qa-num">Q18</span>TODAY関数を、発行済みの請求書の日付に使うと問題になるのはなぜですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">ファイルを開くたびに、その日の日付へ自動更新されてしまうためです。過去の日付を固定すべき場所には通常の日付入力を使い、TODAYは残り日数の計算など「今日時点」の判定に使います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q19" data-qid="excel-practice:19">
+      <p class="qa-q"><span class="qa-num">Q19</span>名前の定義を使う実務上の利点は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">数式の中で範囲の意味が読み取りやすくなることと、範囲を広げたときの修正漏れを減らせることです。「売上表」のような名前で参照できます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q20" data-qid="excel-practice:20">
+      <p class="qa-q"><span class="qa-num">Q20</span>ピボットテーブルとSUMIFSは、どのように使い分けますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">決まった形の集計表を繰り返し作るならSUMIFS、切り口を何度も変えて眺めたい分析ならピボットテーブルが向きます。ピボットは元データを書き換えずに集計し直せるのが特徴です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q21" data-qid="excel-practice:21">
+      <p class="qa-q"><span class="qa-num">Q21</span>ピボットテーブルで、日別の売上を月別にまとめたい場合はどうしますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">グループ化を使います。日付を月・四半期・年単位に束ねて集計でき、元データに「月」列を作る必要がありません。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q22" data-qid="excel-practice:22">
+      <p class="qa-q"><span class="qa-num">Q22</span>スライサーは、どのような場面で使う部品ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">ピボットテーブルの集計を、ボタンのクリックで絞り込みたい場面です。部門や商品のボタンで切り替えられ、会議資料などで見ている人が自分で操作できます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q23" data-qid="excel-practice:23">
+      <p class="qa-q"><span class="qa-num">Q23</span>条件付き書式で色を付けたセルは、値そのものも変わっていますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">変わっていません。条件付き書式は書式（見た目）だけを変える機能です。値の変更が必要な場合は、数式や入力規則など別の手段を使います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q24" data-qid="excel-practice:24">
+      <p class="qa-q"><span class="qa-num">Q24</span>データの入力規則（ドロップダウン）を設定する実務上の目的は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">入力値の表記ゆれを防ぎ、集計の前提をそろえることです。「対応済」と「対応済み」のような混在があると、区分別の集計が割れてしまいます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q25" data-qid="excel-practice:25">
+      <p class="qa-q"><span class="qa-num">Q25</span>「重複の削除」を実行する前に、必ずすべきことは何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">データのコピーを残すことです。削除は元に戻しにくい操作のためです。また、「重複とみなす列」の指定が結果を左右します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q26" data-qid="excel-practice:26">
+      <p class="qa-q"><span class="qa-num">Q26</span>「区切り位置」とLEFT・MID関数は、どのように使い分けますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">一度きりの整形なら区切り位置が速いことが多く、元データが更新され続ける場合は数式（LEFT・MIDなど）が向きます。区切り位置はカンマやスペース、固定幅で列に分割する機能です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q27" data-qid="excel-practice:27">
+      <p class="qa-q"><span class="qa-num">Q27</span>ゴールシークは、どのような計算に使う機能ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">目標の結果から逆算して、入力すべき値を求める機能です。「利益を目標額にするにはいくつ売ればよいか」のように、計算式が表に組まれていることが前提です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q28" data-qid="excel-practice:28">
+      <p class="qa-q"><span class="qa-num">Q28</span>時間の流れに沿った変化を見せたい場合、基本となるグラフの形は何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">折れ線グラフです。量の比較は棒グラフ、全体に対する割合は円やドーナツが基本とされます。見せたいことが変化・比較・割合のどれかを先に決めることが、形選びの出発点です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q29" data-qid="excel-practice:29">
+      <p class="qa-q"><span class="qa-num">Q29</span>フラッシュフィルと関数の違いは何ですか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">フラッシュフィルは、入力例のパターンを推測して値を直接入力する機能で、結果は値として残ります。関数は数式として残るため、元データが変われば結果も追随します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q30" data-qid="excel-practice:30">
+      <p class="qa-q"><span class="qa-num">Q30</span>AVERAGEIFSで、条件に合うデータが1件もない場合はどうなりますか？</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">エラーになります。条件の指定ミスや、対象期間のデータ自体がないことが原因として考えられるため、エラーを見たら条件と元データを確認します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+  </div>
+  <section class="set-finish">
+    <h2>ドリル、おつかれさまでした</h2>
+    <p id="set-summary">自己チェックの集計を読み込み中…</p>
+    <p><a class="next-set-btn" href="/excel/practice-cards.html">単語カードで確認する →</a></p>
+  </section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード（全30枚）</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル（全30問）</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/backoffice/cards.html">単語カード：経理・総務の基礎（全30枚）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>対象：Windows 版 Excel（Microsoft 365 / Excel 2021）。関数の利用可否はバージョンにより異なります｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var KEY = 'bizpagu-drill-weak';
+  var filterWeak = false;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  function refresh() {
+    var weak = load();
+    document.querySelectorAll('.qa-item[data-qid]').forEach(function (item) {
+      var on = weak.indexOf(item.getAttribute('data-qid')) >= 0;
+      item.querySelector('.qc-ng').classList.toggle('on', on);
+      item.querySelector('.qc-ok').classList.toggle('on', !on && item.getAttribute('data-done') === '1');
+      item.style.display = (filterWeak && !on) ? 'none' : '';
+    });
+    var st = document.getElementById('weak-status');
+    if (st) {
+      st.textContent = weak.length
+        ? '苦手リスト：' + weak.length + '問が登録されています。「苦手だけ表示」で、まとめて解き直せます。'
+        : '苦手リストは空です。自信のない問題は「まだ」を押しておくと、あとでまとめて復習できます。';
+    }
+    var sum = document.getElementById('set-summary');
+    if (sum) {
+      var items = document.querySelectorAll('.qa-item[data-qid]');
+      var done = 0, ng = 0;
+      items.forEach(function (item) {
+        var isWeak = weak.indexOf(item.getAttribute('data-qid')) >= 0;
+        if (item.getAttribute('data-done') === '1' || isWeak) { done++; }
+        if (isWeak) { ng++; }
+      });
+      sum.textContent = '自己チェック：全' + items.length + '問中、わかった ' + (done - ng) + '問／まだ ' + ng + '問／未チェック ' + (items.length - done) + '問。';
+    }
+  }
+  document.querySelectorAll('.qa-item[data-qid]').forEach(function (item) {
+    var id = item.getAttribute('data-qid');
+    item.querySelector('.qc-ok').addEventListener('click', function () {
+      save(load().filter(function (x) { return x !== id; }));
+      item.setAttribute('data-done', '1'); refresh();
+    });
+    item.querySelector('.qc-ng').addEventListener('click', function () {
+      var w = load(); if (w.indexOf(id) < 0) { w.push(id); save(w); }
+      item.setAttribute('data-done', '1'); refresh();
+    });
+  });
+  var btnAll = document.getElementById('show-all');
+  var btnWeak = document.getElementById('show-weak');
+  if (btnAll && btnWeak) {
+    btnAll.addEventListener('click', function () {
+      filterWeak = false;
+      btnAll.classList.add('on'); btnWeak.classList.remove('on'); refresh();
+    });
+    btnWeak.addEventListener('click', function () {
+      filterWeak = true;
+      btnWeak.classList.add('on'); btnAll.classList.remove('on'); refresh();
+    });
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>
