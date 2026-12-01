@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロンプトの基本の型｜書き方の要素と例文の早見表｜ビジぱぐ</title>
+<meta name="description" content="生成AIへの指示（プロンプト）の基本の型を解説。目的・前提・出力形式など「良い指示」の要素と、下書き・要約・言い換えなど用途別の型8種を、例文つきの早見表で紹介します。どのAIサービスでも使える考え方です。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-prompt.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="プロンプトの基本の型｜書き方の要素と例文の早見表｜ビジぱぐ">
+<meta property="og:description" content="生成AIへの指示（プロンプト）の基本の型を解説。目的・前提・出力形式など「良い指示」の要素と、下書き・要約・言い換えなど用途別の型8種を、例文つきの早見表で紹介します。どのAIサービスでも使える考え方です。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-prompt.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "プロンプトの基本の型"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ プロンプトの基本の型</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜解説</p>
+  <h1>プロンプトの基本の型</h1>
+  <p class="lead">プロンプトとは、生成AIへの指示や質問の文章のことです。「AIの答えが薄い」「思ったものと違う」という場合、原因の多くはAIの性能ではなく、指示に目的や前提が足りていないことにあります。この解説では、どのAIサービスでも使える「指示の型」を整理します。人への指示と同じく、目的・前提・形式をそろえることが基本です。</p>
+</section>
+<section>
+  <h2>良い指示の5要素</h2>
+  <ul>
+    <li><strong>目的</strong>：何のための文章・成果物か（例：取引先へのお詫び、社内報告の下書き）</li>
+    <li><strong>前提・背景</strong>：誰が、誰に、どんな状況で使うものか。関係する事実関係</li>
+    <li><strong>対象</strong>：読み手は誰か（社外の取引先、上司、初めての顧客など）</li>
+    <li><strong>出力の形式</strong>：箇条書きか文章か、表形式か、文字数の目安、見出しの有無</li>
+    <li><strong>制約・トーン</strong>：丁寧さの度合い、使わない表現、数字や固有名詞を変えない等の条件</li>
+  </ul>
+  <p>活きる場面は、メール作成、報告書の下書き、議事録の要約など、AIに文章を頼む場面全般です。とくに「数字と固有名詞は変えないでください」という一言は、要約や言い換えでの取り違えを防ぐのに役立ちます。</p>
+</section>
+<section>
+  <h2>基本の型</h2>
+  <p>迷ったら、次の型に当てはめるのが出発点です。</p>
+  <section class="points-box">
+    <p><strong>型：</strong>「（役割）として、（目的）のための（成果物）を作ってください。前提は（背景・事実関係）です。形式は（箇条書き／表／何文字程度）で、トーンは（丁寧に／簡潔に）お願いします。」</p>
+    <p><strong>例：</strong>「営業担当として、取引先への納期変更のお詫びメールの下書きを作ってください。前提として、理由は部品の入荷遅れで、代替案として来月10日の納品を提示します。形式はビジネスメール一通分で、丁寧なトーンでお願いします。」</p>
+  </section>
+  <p>役割の指定は必須ではありませんが、「誰の立場で書くか」が定まると文面の方向が安定します。前提の事実関係は、機密情報・個人情報を含まない範囲で書くことが前提です（<a href="/ai/guide-safety.html">注意点の解説</a>を参照）。</p>
+</section>
+<section>
+  <h2>型の早見表</h2>
+  <p>用途別の型を、例文つきで一覧にしました。そのままの形で、自分の業務の言葉に置き換えて使えます。</p>
+<table class="data-table">
+<thead><tr><th>型</th><th>使いどころ</th><th>例文</th></tr></thead>
+<tbody>
+<tr><td class="keys">下書き型</td><td>メールや案内文のたたき台がほしいとき</td><td>取引先への納期変更のお詫びメールの下書きを作ってください。丁寧なビジネス文で、理由は部品の入荷遅れ、代替案として○日納品を提示する形でお願いします。</td></tr>
+<tr><td class="keys">要約型</td><td>長い資料や議事録の要点をつかむとき</td><td>次の文章を、要点3つに箇条書きで要約してください。数値と日付は変えずに残してください。</td></tr>
+<tr><td class="keys">言い換え型</td><td>文面のトーンを整えたいとき</td><td>次の文を、社外向けの丁寧な表現に言い換えてください。内容と数字は変えないでください。</td></tr>
+<tr><td class="keys">箇条書き変換型</td><td>散らかったメモを整理したいとき</td><td>次のメモを、決定事項／宿題／期限の3つに分けて箇条書きにしてください。</td></tr>
+<tr><td class="keys">表作成型</td><td>比較や一覧を表にしたいとき</td><td>次の3つの案を、費用・期間・リスクの観点で比較する表にしてください。</td></tr>
+<tr><td class="keys">壁打ち型</td><td>アイデアの候補を広げたいとき</td><td>新商品のキャッチコピーの候補を10個出してください。働く人向けで、短く覚えやすいものを中心にお願いします。</td></tr>
+<tr><td class="keys">チェック依頼型</td><td>自分の文章の抜けや誤りを見たいとき</td><td>次の文章について、誤字脱字と、読み手に伝わりにくい箇所を指摘してください。書き換え案も添えてください。</td></tr>
+<tr><td class="keys">手順分解型</td><td>大きな作業を段取りに分けたいとき</td><td>展示会の出展準備を、今日から当日までの手順に分けて、担当と期限の欄つきで表にしてください。</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+  <h2>うまくいかないときの直し方</h2>
+  <ul>
+    <li><strong>一度で完璧を狙わない</strong>：最初の回答はたたき台。「もっと短く」「この部分を先に」など、追加の指示で寄せていくのが前提の使い方です</li>
+    <li><strong>足りない要素を足す</strong>：答えが薄いときは、目的・前提・形式のどれが欠けているかを見直します</li>
+    <li><strong>例を示す</strong>：望む文面や形式の見本を1つ渡すと、出力が安定します</li>
+    <li><strong>作業を分ける</strong>：長い作業は「まず構成案」「次に本文」のように段階に分けると、途中で方向を直せます</li>
+  </ul>
+  <p>活きる場面は、AIの出力にがっかりして「使えない」と判断しそうになる瞬間です。多くの場合、サービスを変える前に指示を直す方が先に効きます。</p>
+</section>
+<section>
+  <h2>注意点</h2>
+  <p>プロンプトには、機密情報・個人情報を書かないことが前提です。また、AIの出力は下書きであり、固有名詞・数値・日付の裏取りと、最終判断は人が行います。詳しくは<a href="/ai/guide-safety.html">生成AIを仕事で使うときの注意点</a>をご覧ください。学んだ型は、<a href="/ai/drill.html">一問一答ドリル</a>で知識として確認できます。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/guide-safety.html">解説：生成AIを仕事で使うときの注意点</a></li>
+      <li><a href="/ai/cards.html">AI用語 単語カード（全30枚）</a></li>
+      <li><a href="/ai/drill.html">生成AIの基礎知識 一問一答ドリル（全30問）</a></li>
+      <li><a href="/ai/compare.html">主要な生成AIの紹介と比較</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>一般的な解説です。例文はそのまま使える形にしてありますが、送信前に内容の確認をお願いします｜最終更新：2026年12月1日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
