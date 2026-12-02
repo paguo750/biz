@@ -76,12 +76,87 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://biz.pug-o.jp/excel/guide-sumif.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-countif.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-iferror.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-index-match.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-text-functions.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-date-functions.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-round.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-subtotal.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-print-settings.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-absolute-reference.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://biz.pug-o.jp/backoffice/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://biz.pug-o.jp/backoffice/cards.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-nenmatsu-chosei.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-shakai-hoken.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-kyuyo-keisan.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-seikyusho.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-gensen.html</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
@@ -112,6 +187,16 @@
   </url>
   <url>
     <loc>https://biz.pug-o.jp/ai/guide-prompt.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/ai/guide-ai-meeting.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/ai/guide-ai-writing.html</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
@@ -151,6 +236,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://biz.pug-o.jp/management/column-meeting.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/management/column-priority.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/management/column-horenso.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/management/column-feedback.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/management/column-1on1.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://biz.pug-o.jp/manners/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
@@ -162,6 +272,31 @@
   </url>
   <url>
     <loc>https://biz.pug-o.jp/manners/drill.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/manners/guide-business-mail.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/manners/guide-gijiroku.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/manners/guide-hokokusho.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/manners/guide-owabi.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/manners/guide-orei-mail.html</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
@@ -181,6 +316,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://biz.pug-o.jp/marketing/guide-sns-unyo.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/marketing/guide-kokoku-shurui.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/marketing/guide-seo-basics.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/marketing/guide-access-analytics.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://biz.pug-o.jp/startup/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
@@ -192,6 +347,26 @@
   </url>
   <url>
     <loc>https://biz.pug-o.jp/startup/drill.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/startup/guide-kaigyo-todoke.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/startup/guide-kakutei-shinkoku.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/startup/guide-invoice.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/startup/guide-yago-koza.html</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>

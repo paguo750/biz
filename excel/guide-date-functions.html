@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日付関数の使い方｜TODAY・EDATE・DATEDIFで期限と期間を計算する｜ビジぱぐ</title>
+<meta name="description" content="TODAY・EDATE・DATEDIFなどの日付関数の使い方を解説します。月単位で前後の日付を求める方法、2つの日付の間の年数・月数・日数の数え方、期限管理への応用と注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-date-functions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="日付関数の使い方｜TODAY・EDATE・DATEDIFで期限と期間を計算する｜ビジぱぐ">
+<meta property="og:description" content="TODAY・EDATE・DATEDIFなどの日付関数の使い方を解説します。月単位で前後の日付を求める方法、2つの日付の間の年数・月数・日数の数え方、期限管理への応用と注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-date-functions.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "日付関数の使い方（TODAY・EDATE・DATEDIF）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 日付関数の使い方（TODAY・EDATE・DATEDIF）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>日付関数の使い方（TODAY・EDATE・DATEDIF）</h1>
+  <p class="lead">日付関数は、期限の計算や期間の集計を自動化する関数群です。TODAYで今日の日付を、EDATEで「○か月後」の日付を、DATEDIFで2つの日付の間の年数・月数・日数を求められます。契約更新や支払期限の管理でよく使います。</p>
+</section>
+<section>
+  <h2>日付関数でできること</h2>
+  <p>Excelでは日付は「シリアル値」という数値として扱われ、表示形式で日付らしく見せています。そのため、日付同士の引き算で日数の差を求めるような計算ができます。日付関数は、この仕組みのうえで「月単位の計算」や「年数・月数への分解」を担います。</p>
+  <p>TODAYは現在の日付を返す関数で、引数はありません。ファイルを開く・再計算するたびに、その日の日付に更新されます。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>代表的な書式は次のとおりです。</p>
+  <ul>
+    <li>TODAY()：今日の日付を返す</li>
+    <li>DATE(年, 月, 日)：年・月・日から日付を作る</li>
+    <li>EDATE(開始日, 月)：開始日から指定した月数だけ前または後の日付を返す</li>
+    <li>EOMONTH(開始日, 月)：指定した月数だけ前または後の月の最終日を返す</li>
+    <li>DATEDIF(開始日, 終了日, 単位)：2つの日付の間の日数・月数・年数を、単位に応じて返す</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（契約の更新期限を求める）</h2>
+  <p>契約開始日（セルB2）から12か月後の日付と、今日時点での経過月数を求める例で手順を見ます。</p>
+  <ul>
+    <li>更新期限を表示するセルに =EDATE(B2,12) と入力する（開始日から12か月後の同じ日付が返る）</li>
+    <li>月末日で管理したい場合は =EOMONTH(B2,12) と入力する（12か月後の月の最終日が返る）</li>
+    <li>経過月数を表示するセルに =DATEDIF(B2,TODAY(),&quot;M&quot;) と入力する（満月数が返る）</li>
+    <li>残り日数を出したい場合は、期限のセルから TODAY() を引く（=C2-TODAY()）。結果の表示形式を「数値」に直す</li>
+  </ul>
+</section>
+<section>
+  <h2>DATEDIFの単位の使い分け</h2>
+  <p>DATEDIFの第3引数（単位）には、"Y"（満年数）、"M"（満月数）、"D"（日数）のほか、"YM"（年数を除いた月数）、"MD"（月数を除いた日数）、"YD"（年数を除いた日数）が指定できます。</p>
+  <p>たとえば勤続年数は =DATEDIF(入社日,TODAY(),"Y")、勤続の「年＋月」は "Y" と "YM" を組み合わせて表示します。開始日が終了日より後だとエラーになるため、対象期間の前後関係は先に確認してください。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>契約・ライセンスの更新期限一覧、支払期限までの残り日数の自動表示、勤続年数や年齢の計算が代表例です。期限列に条件付き書式を組み合わせれば、「期限が近い行だけ色を変える」といった管理もできます。</p>
+  <p>EDATEは「3か月後の同日」のような月単位の期限計算で、単純な日数加算（+90日）とは結果が変わります。契約書の表記が「○か月後」なのか「○日後」なのかに合わせて関数を選ぶことが大切です。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>TODAYは開くたびに変わるため、「今日時点の残り日数」のような相対表示には向きますが、記録として日付を固定したいセルには向きません。固定したい場合は日付を直接入力してください。</p>
+  <p>文字列として入力された日付（例：ピリオド区切りや全角数字）は計算対象になりません。計算結果がエラーになるときは、対象セルが本当に日付として認識されているかを確認してください。DATEDIFは互換性のために残されている関数で、単位 "MD" では状況により不自然な結果になる場合があるため、重要な計算では別の方法でも検算してください。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>対象のセルが「日付」として入力されているか（文字列の日付になっていないか）</li>
+    <li>TODAYは開くたびに変わる値であることを理解したか</li>
+    <li>DATEDIFは開始日が終了日以前であるか</li>
+    <li>EDATEの月数は、正の数で未来・負の数で過去を表すことを確認したか</li>
+    <li>計算結果の表示形式が日付になっているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

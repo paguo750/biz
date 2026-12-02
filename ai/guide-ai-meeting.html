@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで議事録を作る｜文字起こしから決定事項を抜き出す手順と確認の型｜ビジぱぐ</title>
+<meta name="description" content="AIを使って議事録を作る進め方を解説します。録音と文字起こしを用意する段階、AIに要約させる際の指示の出し方、決定事項・保留事項・宿題への整理、そして発言の取り違えを防ぐ人の確認作業まで、手順として整理しました。特定のサービスの推奨は行いません。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-meeting.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="AIで議事録を作る｜文字起こしから決定事項を抜き出す手順と確認の型｜ビジぱぐ">
+<meta property="og:description" content="AIを使って議事録を作る進め方を解説します。録音と文字起こしを用意する段階、AIに要約させる際の指示の出し方、決定事項・保留事項・宿題への整理、そして発言の取り違えを防ぐ人の確認作業まで、手順として整理しました。特定のサービスの推奨は行いません。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-meeting.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "AIで議事録を作る進め方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ AIで議事録を作る進め方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
+  <h1>AIで議事録を作る進め方</h1>
+  <p class="lead">AIで議事録を作る作業は、「文字起こし→要約→決定事項への整理→人の確認」という流れで組み立てます。AIが担うのは下書きまでで、決定事項の正確さは人が担保する、という役割分担が前提の進め方です。プロンプトの一般的な型や、AI利用全般の注意点とは分けて、議事録という用途に絞って整理します。</p>
+</section>
+<section>
+  <h2>全体の流れ</h2>
+  <p>AI議事録の流れは4段階です。録音やメモから文字起こしを作り、AIに形式を指定して要約させ、決定事項の形に整理し、最後に人が元の記録と照合します。どの段階も省けますが、確認の段階だけは省けません。</p>
+  <p>デジタル庁の生成AIガイドラインでも、文章作成支援や要約は生成AIの活用例として挙げられ、議事録や報告書の要点要約が業務効率化の用途として整理されています。行政の事例でも、最終的な内容の確認は人の役割として位置づけられています。</p>
+  <ol>
+    <li>会議を録音する（参加者の了解と社内ルールの範囲で）</li>
+    <li>文字起こし、または発言メモを用意する</li>
+    <li>AIに、出力形式と分類を指定して要約の下書きを作らせる</li>
+    <li>決定事項・保留事項・宿題に整理し直す</li>
+    <li>元の記録と照合し、参加者へ共有する</li>
+  </ol>
+</section>
+<section>
+  <h2>入力と指示の出し方（議事録専用の指定）</h2>
+  <p>AIへの指示では、要約の文章化よりも先に「出力の形式」を指定します。決定事項・保留事項・宿題（担当者と期限つき）の3区分で出すよう指定すると、そのまま議事録の型に流し込めます。</p>
+  <p>発言者が区別できる文字起こしがある場合は、発言者の情報を保持したまま入力します。固有名詞や製品名など、文字起こしで誤りやすい語は、指示の中で正しい表記を先に示しておくと、下書きの精度が上がります。</p>
+  <ul>
+    <li>指示に含める要素：会議名・日時・参加者</li>
+    <li>出力形式：決定事項／保留事項／宿題（担当者・期限）の3区分</li>
+    <li>表記の指定：固有名詞・略語の正しい表記</li>
+    <li>分量の指定：決定事項は1件1行、理由は要点のみ</li>
+  </ul>
+</section>
+<section>
+  <h2>人の確認作業（ここが品質を決める）</h2>
+  <p>AIの下書きで最も起きやすい誤りは、決定と意見の取り違え、担当者と期限の取り違え、数字の誤りです。「○○という意見が出た」を「○○に決定した」と書く誤りは、議事録では致命的です。</p>
+  <p>確認は、決定事項と宿題の全件を元の文字起こし（または録音）と照合する形で行います。要約部分は流し読みでも、決定と担当・期限は1件ずつ確認する、という強弱の付け方が現実的です。</p>
+</section>
+<section>
+  <h2>扱う情報の線引き</h2>
+  <p>会議の内容には、未公表の計画や個人に関する情報が含まれることがあります。利用する環境が社内のルールに沿っているか、入力してよい情報の範囲は、所属組織の規定に従ってください。一般的な注意点の整理は「生成AIを仕事で使うときの注意点」のページに譲り、ここでは議事録の手順に絞ります。</p>
+  <p>録音データと文字起こしは、議事録の根拠資料です。保管場所と保管期間も、通常の議事録と同じ扱いで管理します。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>定例会議でこの流れを型にしておくと、議事録作成にかかる時間は「書く時間」から「確認する時間」に変わります。記録役が会議中のメモ作成から解放され、進行や確認に集中できることも副次的な効果です。</p>
+  <p>下書きの品質は、入力する文字起こしの品質と、出力形式の指定でほぼ決まります。うまくいかない場合は、AIの性能の前に、録音環境と指示の形式を見直すのが順序です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>会議の録音について、参加者の了解と社内ルールの確認をしたか</li>
+    <li>文字起こし（または会議メモ）をAIへの入力として用意したか</li>
+    <li>出力の形式（決定事項・保留事項・宿題）を指示で指定したか</li>
+    <li>固有名詞・数字・担当者名を、元の記録と照合したか</li>
+    <li>共有前に、会議の参加者が確認できる状態にしたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/f8e1c3b8/20260612_resources_standard_guidelines_guideline_03.pdf" target="_blank" rel="noopener">デジタル庁</a>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（文章作成支援や議事録・報告書の要約が生成AIの活用例として整理されていること）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/">AI活用（カテゴリトップ）</a></li>
+      <li><a href="/ai/cards.html">AI活用 単語カード</a></li>
+      <li><a href="/ai/drill.html">AI活用 一問一答ドリル</a></li>
+      <li><a href="/ai/compare.html">AIサービス比較</a></li>
+      <li><a href="/ai/guide-prompt.html">解説：プロンプトの型</a></li>
+      <li><a href="/ai/guide-safety.html">解説：AI活用の注意点</a></li>
+      <li><a href="/ai/guide-ai-writing.html">ガイド：AIで文章作成を補助する進め方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：デジタル庁｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

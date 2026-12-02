@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで文章作成を補助する｜構成案から下書き、推敲までの進め方｜ビジぱぐ</title>
+<meta name="description" content="AIを文章作成の補助に使う進め方を解説します。いきなり本文を書かせるのではなく、構成案→下書き→推敲の段階に分ける進め方、事実情報を人が用意する役割分担、出来上がりの文章を自分の言葉に戻す確認作業まで整理しました。特定のサービスの推奨は行いません。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-writing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="AIで文章作成を補助する｜構成案から下書き、推敲までの進め方｜ビジぱぐ">
+<meta property="og:description" content="AIを文章作成の補助に使う進め方を解説します。いきなり本文を書かせるのではなく、構成案→下書き→推敲の段階に分ける進め方、事実情報を人が用意する役割分担、出来上がりの文章を自分の言葉に戻す確認作業まで整理しました。特定のサービスの推奨は行いません。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-writing.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "AIで文章作成を補助する進め方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ AIで文章作成を補助する進め方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
+  <h1>AIで文章作成を補助する進め方</h1>
+  <p class="lead">AIの文章作成支援は、「本文を丸ごと書かせる」使い方より、「構成を考えさせ、下書きを作らせ、人が直す」という段階分けのほうが、実務では安定します。プロンプトの一般的な型とは別に、文章ができるまでの工程の進め方として整理します。</p>
+</section>
+<section>
+  <h2>工程を3段階に分ける</h2>
+  <p>文章作成を「構成案」「下書き」「推敲」に分け、各段階でAIと人の役割を変えます。構成案の段階では選択肢を広げるため、下書きの段階では型に沿って速く書くため、推敲の段階では読みにくさの指摘を受けるために使います。</p>
+  <p>デジタル庁のガイドラインでも、挨拶文やメール文の下書きを作らせて細部を調整する使い方が、文章作成支援の例として挙げられています。下書きはAI、判断と仕上げは人、という分担が公的な整理でも前提になっています。</p>
+  <ol>
+    <li>目的と読み手を決め、入れるべき事実情報をそろえる</li>
+    <li>AIに構成案（見出しと順序）を出させ、人が選んで直す</li>
+    <li>構成に沿って下書きを作らせる</li>
+    <li>事実関係を元の資料と照合する</li>
+    <li>自分の言葉と表記ルールに合わせて推敲し、完成させる</li>
+  </ol>
+</section>
+<section>
+  <h2>事実情報は人が用意する</h2>
+  <p>AIの下書きで最も注意が要るのは、事実の部分です。数字・日付・固有名詞・引用は、AIがそれらしい内容を作ってしまうことがあるため、文章に入れる事実は人が資料から用意し、下書きの段階では「用意した事実だけを使う」よう区切ります。</p>
+  <p>逆に、言い回しのバリエーション、文章の順序の提案、長い文章の要約といった「形」の作業はAIが担いやすい部分です。事実と形で役割を分けると、確認作業の範囲も明確になります。</p>
+</section>
+<section>
+  <h2>下書きを直す観点</h2>
+  <p>下書きの推敲は、①事実の誤り、②自社の表記ルール（用語・敬称・数字の書き方）とのずれ、③読み手に合わせた丁寧さと具体性、④自分の言葉としての自然さ、の順に確認します。</p>
+  <p>特に、誰が書いても同じになる一般論の文章は、そのまま使うと発信者の個性が消えます。具体的な事実や、自社・自分の視点の部分は人が書き足すことが、文章の価値を保つ分担です。</p>
+</section>
+<section>
+  <h2>用途ごとの進め方の違い</h2>
+  <p>メールや案内文のような定型文書は、構成が決まっているため、下書きから入っても崩れにくい用途です。報告書や提案文は、結論と根拠の組み立てが本体のため、構成案の段階に時間をかける配分が向いています。</p>
+  <p>長い文章では、全体を一度に作らせるより、見出しごとに分けて作り、つなぎを人が整える進め方が安定します。分量の指定も、段階ごとに具体的に出します。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>この進め方を型にすると、文章作成の時間は「白紙から書く時間」から「構成を決めて、直す時間」に置き換わります。書き出しで止まる時間が減ることが、最も実感しやすい変化です。</p>
+  <p>AI利用全般の注意点（入力してよい情報の範囲など）は、所属組織のルールと「生成AIを仕事で使うときの注意点」のページで確認してください。ここで扱ったのは、文章作成という用途の工程の設計です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>文章の目的と、読み手を決めたか</li>
+    <li>事実情報（数字・固有名詞・日付）は人が用意したか</li>
+    <li>構成案の段階で、見出しと順序を確認したか</li>
+    <li>下書きの事実関係を、元の資料と照合したか</li>
+    <li>最後に、自分の言葉と自社の表記ルールに合わせて直したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/f8e1c3b8/20260612_resources_standard_guidelines_guideline_03.pdf" target="_blank" rel="noopener">デジタル庁</a>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（挨拶文やメール文の下書きを作らせて調整する、文章作成支援の活用例）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/">AI活用（カテゴリトップ）</a></li>
+      <li><a href="/ai/cards.html">AI活用 単語カード</a></li>
+      <li><a href="/ai/drill.html">AI活用 一問一答ドリル</a></li>
+      <li><a href="/ai/compare.html">AIサービス比較</a></li>
+      <li><a href="/ai/guide-prompt.html">解説：プロンプトの型</a></li>
+      <li><a href="/ai/guide-safety.html">解説：AI活用の注意点</a></li>
+      <li><a href="/ai/guide-ai-meeting.html">ガイド：AIで議事録を作る進め方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：デジタル庁｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

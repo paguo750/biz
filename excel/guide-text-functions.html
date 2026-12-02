@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字列関数の使い方｜LEFT・RIGHT・MID・TEXTで文字列を取り出す・整える｜ビジぱぐ</title>
+<meta name="description" content="LEFT・RIGHT・MIDなどの文字列関数の使い方を解説します。位置を指定して文字を取り出す基本、LEN・FINDとの組み合わせ、TEXT関数で数値を表示形式つきの文字列に変換する際の注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-text-functions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="文字列関数の使い方｜LEFT・RIGHT・MID・TEXTで文字列を取り出す・整える｜ビジぱぐ">
+<meta property="og:description" content="LEFT・RIGHT・MIDなどの文字列関数の使い方を解説します。位置を指定して文字を取り出す基本、LEN・FINDとの組み合わせ、TEXT関数で数値を表示形式つきの文字列に変換する際の注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-text-functions.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "文字列関数の使い方（LEFT・RIGHT・MID・TEXT）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</h1>
+  <p class="lead">文字列関数は、セルに入った文字列から必要な部分を取り出したり、数値を決まった表示形式の文字列に整えたりする関数群です。コードや伝票番号のように「決まった桁位置に意味がある」データを扱う場面でよく使います。</p>
+</section>
+<section>
+  <h2>文字列関数でできること</h2>
+  <p>LEFTは文字列の先頭から、RIGHTは末尾から、MIDは途中から、指定した文字数を取り出します。LENは文字数を数え、FINDは指定した文字が何文字目にあるかを返します。これらを組み合わせると、「コードの先頭2文字で区分を取り出す」「区切り文字の前後で分割する」といった加工ができます。</p>
+  <p>TEXTは数値を、指定した表示形式の文字列に変換する関数です。日付や金額を、文章やラベルの中に決まった見た目で埋め込むときに使います。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>代表的な書式は次のとおりです。いずれも第1引数に対象の文字列（またはセル）を指定します。</p>
+  <ul>
+    <li>LEFT(文字列, 文字数)：先頭から指定した文字数を取り出す</li>
+    <li>RIGHT(文字列, 文字数)：末尾から指定した文字数を取り出す</li>
+    <li>MID(文字列, 開始位置, 文字数)：開始位置から指定した文字数を取り出す</li>
+    <li>LEN(文字列)：文字数を返す</li>
+    <li>FIND(検索文字列, 対象, [開始位置])：検索文字列が最初に現れる位置を返す（大文字・小文字を区別する）</li>
+    <li>TEXT(値, 表示形式)：数値を表示形式に沿った文字列に変換する</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（コードから区分と連番を取り出す）</h2>
+  <p>商品コード「AB-0123」（区分2文字、ハイフン、連番4桁）から、区分と連番を別々のセルに取り出す例で手順を見ます。コードはセルA2に入っているものとします。</p>
+  <ul>
+    <li>区分を取り出すセルに =LEFT(A2,2) と入力する（結果は AB）</li>
+    <li>連番を取り出すセルに =MID(A2,4,4) と入力する（4文字目から4文字で 0123）</li>
+    <li>末尾から取る形なら =RIGHT(A2,4) でも連番が取り出せる</li>
+    <li>区切りの位置がそろっていないデータでは、=LEFT(A2,FIND(&quot;-&quot;,A2)-1) のようにFINDで区切り位置を求めてから取り出す</li>
+  </ul>
+</section>
+<section>
+  <h2>TEXT関数で表示形式を整える</h2>
+  <p>TEXTの表示形式は、セルの表示形式と同じ記号で指定します。たとえば =TEXT(A2,"yyyy/mm/dd") は日付を「2026/12/02」の形の文字列にし、=TEXT(B2,"#,##0円") は数値を3桁区切り＋円の文字列にします。</p>
+  <p>使いどころは、文字列と組み合わせる場面です。「="請求日："&TEXT(A2,"yyyy/mm/dd")」のように & でつなぐと、日付がシリアル値の数字のまま表示される問題を避けられます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>伝票番号や商品コードからの区分抽出、ファイル名やラベルの一括生成、他システムから取り込んだ文字列の整形が代表例です。桁位置に意味があるコード体系では、LEFTやMIDで取り出した区分を、そのまま集計の切り口として使えます。</p>
+  <p>逆に、桁位置がそろっていない自由入力の文字列（住所や氏名など）では、位置指定の抽出は崩れやすくなります。その場合は区切り文字をFINDで探す方法に切り替えるか、元データの入力形式をそろえることが先決です。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>TEXTの戻り値は文字列です。見た目が数値でも、合計や平均などの計算には使えません。計算に使う列は元の数値のまま残し、TEXTは表示専用の列で使うのが基本です。</p>
+  <p>LEFT・RIGHT・MIDの文字数は「文字単位」で数えます。スペースや記号も1文字として数えるため、見た目で桁を数えるとずれることがあります。LENで全体の文字数を確認してから位置を決めると確実です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>取り出したい文字が、何文字目から何文字分かを確認したか</li>
+    <li>対象の文字列の桁数がそろっているか（桁がばらつくデータではないか）</li>
+    <li>TEXTで変換した結果は「文字列」になり、計算には使えないことを理解したか</li>
+    <li>全角・半角の混在など、元データの表記ゆれを確認したか</li>
+    <li>抽出結果を数件、元の文字列と目視で照合したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

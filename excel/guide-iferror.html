@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFERROR関数の使い方｜エラー表示を指定した値に置き換える｜ビジぱぐ</title>
+<meta name="description" content="IFERROR関数の書式と使い方を解説します。割り算や検索関数と組み合わせる例、エラーの種類、エラーを隠すことで見落としが起きる注意点と使いどころの線引きまで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-iferror.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="IFERROR関数の使い方｜エラー表示を指定した値に置き換える｜ビジぱぐ">
+<meta property="og:description" content="IFERROR関数の書式と使い方を解説します。割り算や検索関数と組み合わせる例、エラーの種類、エラーを隠すことで見落としが起きる注意点と使いどころの線引きまで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-iferror.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "IFERROR関数の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ IFERROR関数の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>IFERROR関数の使い方</h1>
+  <p class="lead">IFERRORは、数式の結果がエラーになった場合に、代わりに指定した値を返す関数です。エラー表示だらけの表を見やすくできますが、エラーの原因まで直してくれるわけではありません。「見せ方を整える」ための関数として使うのが基本です。</p>
+</section>
+<section>
+  <h2>IFERRORでできること</h2>
+  <p>IFERRORは「数式の結果がエラーの場合は指定した値を返し、それ以外の場合は数式の結果を返す」関数です。割り算の分母が未入力で #DIV/0! になる表や、検索値が見つからず #N/A になる表で、エラー表示を指定した文字や空白に置き換えられます。</p>
+  <p>置き換えた先の見た目が整うため、配布資料や報告書の表でよく使われます。一方で、エラーの原因が入力ミスや参照ずれでも同じように隠れてしまう点が、この関数の扱いの難しさです。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>書式は「=IFERROR(値, エラーの場合の値)」です。第1引数に判定したい数式そのものを書き、第2引数にエラーだった場合に表示する値を書きます。</p>
+  <p>エラーの場合の値として空白を表示したいときは ""（ダブルクォーテーション2つ）を指定します。数値を返す計算列では 0 を指定することもありますが、その後の合計や平均に影響するため、用途に合わせて選びます。</p>
+  <ul>
+    <li>値：結果を判定したい数式（割り算、検索関数など）</li>
+    <li>エラーの場合の値：エラー時に返す値。文字列はダブルクォーテーションで囲む</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（割り算のエラーを空白にする）</h2>
+  <p>単価を求める割り算（金額÷数量）で、数量が未入力の行だけ空白にする例で手順を見ます。</p>
+  <ul>
+    <li>結果を表示したいセルに、まず通常の割り算 =B2/C2 を入力し、エラーになる行があることを確認する</li>
+    <li>数式全体を IFERROR で包み、=IFERROR(B2/C2,&quot;&quot;) と書き換える</li>
+    <li>Enter を押すと、計算できる行は結果が、数量が空の行は空白が表示される</li>
+    <li>検索関数の場合も同じ形で、=IFERROR(XLOOKUP(...),&quot;未登録&quot;) のように包む</li>
+  </ul>
+</section>
+<section>
+  <h2>エラーの種類と、隠してよいエラーの見分け</h2>
+  <p>代表的なエラーには、#DIV/0!（0や空白で割った）、#N/A（検索値が見つからない）、#VALUE!（引数の種類が合わない）、#REF!（参照が削除された）などがあります。</p>
+  <p>このうち、業務の流れ上起こり得るもの（未入力、未登録）は表示を置き換える候補です。逆に #REF! や #VALUE! は数式やデータの不備を示すことが多く、IFERRORで隠す前に原因を確認すべきエラーです。まずエラー表示のまま原因を切り分け、想定内のものだけ置き換える、という順序が安全です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>請求書や見積書の明細で、数量・単価が未入力の行の金額欄を空白に保つ使い方が代表例です。検索関数と組み合わせれば、マスタ未登録のコードに「未登録」と表示させ、確認すべき行を目立たせることもできます。</p>
+  <p>報告書の集計表では、比較対象がない期間の増減率（前年値が0や空白）を空白や「―」に置き換えると、読み手が本題に集中しやすくなります。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>IFERRORは「どの種類のエラーでも」置き換えます。数式のタイプミスや参照ずれまで隠れてしまうため、完成直後に数行分は元の数式でも結果を照合する習慣をつけてください。</p>
+  <p>検索の #N/A だけを対象にしたい場合は、#N/A のときだけ指定値を返す IFNA 関数も用意されています。エラーの種類を絞れる場面では、そちらを選ぶほうが不備に気づきやすくなります。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>エラーの原因が、想定できるもの（未入力・未登録など）かを確認したか</li>
+    <li>エラー時に表示する値を決めたか（空白、0、「要確認」など）</li>
+    <li>計算に使うセルでは、安易に0へ置き換えていないか</li>
+    <li>IFERRORで包む範囲は、エラーを判定したい最小限の部分にしたか</li>
+    <li>元データの不備を見つける仕組み（件数チェックなど）を別に用意したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

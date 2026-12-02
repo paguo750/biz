@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アクセス解析の見方｜ユーザー・セッション・エンゲージメントの指標の読み方｜ビジぱぐ</title>
+<meta name="description" content="アクセス解析の基本的な見方を解説します。ユーザー数・セッション数・表示回数といった指標の定義、流入経路とランディングページの見方、期間比較で変化を読む進め方まで、Googleアナリティクスの公式ヘルプに基づいて整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/marketing/guide-access-analytics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="アクセス解析の見方｜ユーザー・セッション・エンゲージメントの指標の読み方｜ビジぱぐ">
+<meta property="og:description" content="アクセス解析の基本的な見方を解説します。ユーザー数・セッション数・表示回数といった指標の定義、流入経路とランディングページの見方、期間比較で変化を読む進め方まで、Googleアナリティクスの公式ヘルプに基づいて整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/marketing/guide-access-analytics.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "マーケティング基礎", "item": "https://biz.pug-o.jp/marketing/"}, {"@type": "ListItem", "position": 3, "name": "アクセス解析の見方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/marketing/">マーケティング基礎</a> ＞ アクセス解析の見方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">マーケティング基礎｜実務ガイド</p>
+  <h1>アクセス解析の見方</h1>
+  <p class="lead">アクセス解析は、数字を眺めることではなく、「どこから来て、どのページを見て、どう動いたか」を読み解く作業です。その前提として、指標の定義をそろえておく必要があります。主要な指標の意味と、基本的な見方を整理します。</p>
+</section>
+<section>
+  <h2>主要な指標の定義</h2>
+  <p>Googleアナリティクスの公式ヘルプでは、ユーザーやセッションに関するレポートの指標が定義されています。基本になるのは次の考え方です。</p>
+  <ul>
+    <li>ユーザー数：期間内にサイトを訪れた利用者の数（合計ユーザー数など、集計の仕方で種類がある）</li>
+    <li>セッション数：訪問の回数。1人のユーザーが複数回訪れれば、セッションは複数になる</li>
+    <li>エンゲージメント：ユーザーがページを実際に見ていた関与の度合い。ヘルプでは、ページがフォーカス状態にあった時間などが関係すると説明されている</li>
+    <li>表示回数（ビュー）：ページが表示された回数。同じユーザーが同じページを繰り返し見れば、その分だけ数える</li>
+  </ul>
+</section>
+<section>
+  <h2>流入経路の見方</h2>
+  <p>数字は全体で見る前に、流入経路で分けます。検索（オーガニック検索）、SNS、他サイトからのリンク、直接訪問（URLの直接入力やブックマークなど）では、訪問者の目的が異なります。</p>
+  <p>たとえば検索経由の訪問が増えているなら、SEOの取り組みが効き始めている可能性があります。SNS経由が中心なら、発信の内容とサイトの受け皿がつながっているかを確認します。経路ごとに分けることで、「何が効いて増えたのか」の仮説が立てられます。</p>
+</section>
+<section>
+  <h2>ランディングページと回遊の見方</h2>
+  <p>ランディングページは、訪問者が最初に着地したページです。どのページが入口になっているかを見ると、検索で評価されているページや、SNSで広がったページが分かります。</p>
+  <p>入口のページから他のページへ移動しているか（回遊）も確認します。入口で離脱が多いページは、タイトルと中身の一致や、次に読むページへの案内（内部リンク）の改善候補です。</p>
+</section>
+<section>
+  <h2>期間比較で変化を読む</h2>
+  <p>数字の評価は、前の期間との比較が基本です。前週・前月・前年など、同じ長さの期間と比べ、曜日や季節の影響を差し引いて読みます。1日単位の増減に反応するのではなく、週単位・月単位の推移で判断します。</p>
+  <p>変化を見つけたら、「いつから」「どの経路で」「どのページで」起きたかを掘り下げます。原因の仮説を書き、次の行動（ページの改善、発信の継続など）を決めて、再び数字で確認する、という循環が解析の実務です。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>ユーザー数は、ブラウザや端末が変われば別のユーザーとして数えられるなど、計測の仕組み上の限界があります。絶対数としてではなく、推移と比較で読むことが大切です。</p>
+  <p>指標の名前が同じでも、ツールやバージョンによって定義が異なる場合があります。数字を比較するときは、同じツールの同じ定義でそろえてください。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>指標の定義（ユーザー、セッション、エンゲージメント）を確認したか</li>
+    <li>比較は同じ長さの期間同士で行ったか</li>
+    <li>流入経路（検索、SNS、直接など）を分けて見たか</li>
+    <li>入口になったページ（ランディングページ）を確認したか</li>
+    <li>数字の変化に対して、原因の仮説と次の行動を書いたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.google.com/analytics/answer/11109416?hl=ja" target="_blank" rel="noopener">Google アナリティクス ヘルプ</a>「ユーザー エンゲージメント（エンゲージメントの考え方）」</li>
+    <li><a href="https://support.google.com/analytics/answer/12931462?hl=ja&amp;ref_topic=13818299" target="_blank" rel="noopener">Google アナリティクス ヘルプ</a>「ユーザー レポート（合計ユーザー数・新規ユーザー数・セッション数などの指標の定義）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/marketing/">マーケティング基礎（カテゴリトップ）</a></li>
+      <li><a href="/marketing/cards.html">マーケティング基礎 単語カード</a></li>
+      <li><a href="/marketing/drill.html">マーケティング基礎 一問一答ドリル</a></li>
+      <li><a href="/marketing/guide-sns-unyo.html">ガイド：SNS運用の基礎</a></li>
+      <li><a href="/marketing/guide-kokoku-shurui.html">ガイド：広告の種類と仕組み</a></li>
+      <li><a href="/marketing/guide-seo-basics.html">ガイド：SEOの基礎</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Google アナリティクス ヘルプ・Google アナリティクス ヘルプ｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

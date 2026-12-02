@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUMIF・SUMIFS関数の使い方｜条件に合う数値だけを合計する｜ビジぱぐ</title>
+<meta name="description" content="SUMIF関数とSUMIFS関数の書式と使い分けを解説します。条件範囲と合計範囲のそろえ方、比較演算子とワイルドカードの書き方、実務での集計例と注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-sumif.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="SUMIF・SUMIFS関数の使い方｜条件に合う数値だけを合計する｜ビジぱぐ">
+<meta property="og:description" content="SUMIF関数とSUMIFS関数の書式と使い分けを解説します。条件範囲と合計範囲のそろえ方、比較演算子とワイルドカードの書き方、実務での集計例と注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-sumif.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "SUMIF・SUMIFS関数の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ SUMIF・SUMIFS関数の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>SUMIF・SUMIFS関数の使い方</h1>
+  <p class="lead">SUMIFは1つの条件、SUMIFSは複数の条件に合う数値だけを合計する関数です。担当者別・部署別・期間別といった条件付き集計を、表を作り直さずに行えます。引数の並び順が2つの関数で異なる点が最初の注意点です。</p>
+</section>
+<section>
+  <h2>SUMIFとSUMIFSでできること</h2>
+  <p>SUMIFは「指定した条件に一致するセルの値を合計する」関数、SUMIFSは「複数の検索条件を満たすセルの値を合計する」関数です。たとえば売上表から「担当者がAさんの行だけ」「支店が東京で、かつ商品区分が食品の行だけ」といった合計を出せます。</p>
+  <p>条件で絞るという点はピボットテーブルと似ていますが、関数は元の表の変更に自動で追随します。毎月同じ形で数字を確認する定型レポートに向いています。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>書式は「=SUMIF(範囲, 検索条件, [合計範囲])」と「=SUMIFS(合計範囲, 条件範囲1, 条件1, [条件範囲2, 条件2],...)」です。SUMIFは条件範囲が先、SUMIFSは合計範囲が先という並びの違いに注意してください。</p>
+  <p>SUMIFで合計範囲を省略すると、範囲そのものが合計対象になります。合計範囲を指定する場合は、条件範囲の左上のセルから始めて、条件範囲と同じ大きさの範囲を指定するのが基本です。SUMIFSの各条件範囲は、合計範囲と同じ行数・列数にそろえます。</p>
+  <ul>
+    <li>範囲（SUMIF）：条件と照合するセル範囲</li>
+    <li>検索条件：数値、文字列、セル参照、または「&quot;&gt;=10000&quot;」のような比較演算子つきの文字列</li>
+    <li>合計範囲：実際に合計する数値の範囲</li>
+    <li>条件のペア（SUMIFS）：条件範囲と条件を1組として、必要な数だけ繰り返す</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（担当者別の売上合計）</h2>
+  <p>売上明細（担当者がB列、金額がD列）から、担当者「佐藤」の売上合計を出す例で手順を見ます。</p>
+  <ul>
+    <li>集計を表示したいセルを選択し、「=SUMIF(」と入力する</li>
+    <li>条件範囲として担当者の列（$B$2:$B$100）を選択する</li>
+    <li>カンマを入力し、条件として &quot;佐藤&quot; と入力するか、条件が入力されたセルを参照する</li>
+    <li>カンマを入力し、合計範囲として金額の列（$D$2:$D$100）を選択する</li>
+    <li>閉じかっこ「)」を入力して Enter を押す。完成形は =SUMIF($B$2:$B$100,&quot;佐藤&quot;,$D$2:$D$100) です</li>
+    <li>複数条件にする場合は =SUMIFS($D$2:$D$100,$B$2:$B$100,&quot;佐藤&quot;,$C$2:$C$100,&quot;食品&quot;) のように、合計範囲を先頭に置いて書き換える</li>
+  </ul>
+</section>
+<section>
+  <h2>条件の書き方（比較演算子とワイルドカード）</h2>
+  <p>条件には比較演算子が使えます。「">=10000"」は1万円以上、「"<>"&""」のように書く代わりに、セル参照と組み合わせる場合は「">="&E2」のように & でつなぎます。条件をセル参照にしておくと、条件を変えるたびに数式を直さずに済みます。</p>
+  <p>文字列条件ではワイルドカードも使えます。「*」は任意の文字列、「?」は任意の1文字を表し、「"東京*"」で東京から始まる文字列が対象になります。ワイルドカード自体を検索したいときは前に「~」を付けます。日付の条件は、文字列で書くより日付が入力されたセルを参照するほうが、表示形式や環境の違いによる食い違いを避けられます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>月次レポートの「部署別・担当者別の売上」「費目別の経費合計」のような定型集計が代表例です。条件をセルに入力しておけば、対象月や担当者を差し替えるだけで集計表として使い回せます。</p>
+  <p>予算と実績の対比表でも、実績側の数字をSUMIFSで明細から引く形にしておくと、明細の追加に合わせて合計が更新されます。手入力の転記が減る分、写し間違いの混入も抑えられます。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>条件範囲と合計範囲の開始位置がずれると、意図しない行が合計されます。範囲は列全体ではなく、見出しを除いたデータ部分でそろえ、入力後に数行を目視で照合してください。</p>
+  <p>文字列条件は、表記ゆれに弱い点も意識しましょう。「営業部」と「営業」のように表記がぶれていると別の条件として扱われます。集計が合わないときは、まず元データの表記ゆれと、条件範囲のずれを疑うのが順序です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>条件が1つならSUMIF、複数ならSUMIFSと決めたか</li>
+    <li>SUMIFSでは条件範囲と条件のペアを同じ順序で並べたか</li>
+    <li>条件範囲と合計範囲の行数・列数をそろえたか</li>
+    <li>文字列の条件をダブルクォーテーションで囲んだか</li>
+    <li>入力後に数行を目視で照合し、条件の食い違いがないか確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>給与計算の基礎｜支給額・控除額・差引支給額の組み立てと賃金支払いの原則｜ビジぱぐ</title>
+<meta name="description" content="給与計算の基礎を解説します。総支給額（基本給・手当・割増賃金）から控除額（社会保険料・税金）を差し引いて差引支給額を求める構造、賃金支払いの5原則、計算で確認すべき点を整理しました。料率や税額表は変わるため、確認先も示します。">
+<link rel="canonical" href="https://biz.pug-o.jp/backoffice/guide-kyuyo-keisan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="給与計算の基礎｜支給額・控除額・差引支給額の組み立てと賃金支払いの原則｜ビジぱぐ">
+<meta property="og:description" content="給与計算の基礎を解説します。総支給額（基本給・手当・割増賃金）から控除額（社会保険料・税金）を差し引いて差引支給額を求める構造、賃金支払いの5原則、計算で確認すべき点を整理しました。料率や税額表は変わるため、確認先も示します。">
+<meta property="og:url" content="https://biz.pug-o.jp/backoffice/guide-kyuyo-keisan.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "バックオフィス実務", "item": "https://biz.pug-o.jp/backoffice/"}, {"@type": "ListItem", "position": 3, "name": "給与計算の基礎"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/backoffice/">バックオフィス実務</a> ＞ 給与計算の基礎</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">バックオフィス実務｜実務ガイド</p>
+  <h1>給与計算の基礎</h1>
+  <p class="lead">給与計算は、「総支給額 − 控除額 ＝ 差引支給額」という1本の構造でできています。支給側には基本給・各種手当・割増賃金、控除側には社会保険料と所得税・住民税が並びます。構造と、賃金の支払いに関する法律上の原則を整理します。</p>
+</section>
+<section>
+  <h2>給与計算の構造</h2>
+  <p>給与計算の流れは、支給額を集計し、控除額を集計し、その差額を支払う、という3段階です。</p>
+  <ul>
+    <li>総支給額：基本給、役職手当・家族手当などの各種手当、時間外・休日・深夜の割増賃金、通勤手当など</li>
+    <li>控除額：健康保険料・厚生年金保険料・雇用保険料などの社会保険料、所得税、住民税、その他労使協定に基づく控除</li>
+    <li>差引支給額：総支給額から控除額を差し引いた、実際に支払う金額</li>
+  </ul>
+</section>
+<section>
+  <h2>支給側の計算（勤怠と割増賃金）</h2>
+  <p>支給額の土台は勤怠データです。所定労働時間、時間外労働、休日労働、深夜労働の時間を集計し、それぞれに対応する賃金を計算します。割増賃金は、労働基準法で定められた割増率に基づいて計算するもので、率は労働の種類によって異なります。</p>
+  <p>手当には、毎月固定で支給されるものと、実績に応じて変動するものがあります。どの手当が割増賃金の計算基礎に含まれるかなど、扱いが決まっている項目もあるため、自社の賃金規程とあわせて確認してください。</p>
+</section>
+<section>
+  <h2>控除側の計算（社会保険料と税金）</h2>
+  <p>社会保険料は、本人の標準報酬月額に料率をかけた額のうち、本人負担分を控除します。料率は年度や保険者で変わるため、その時点の料率表で計算します。</p>
+  <p>所得税は、給与の金額と扶養親族の数などに応じて、国税庁の源泉徴収税額表で求めた額を控除し、会社がまとめて国へ納付します（源泉徴収）。住民税は、市区町村から通知される税額を控除するのが基本です。</p>
+</section>
+<section>
+  <h2>賃金支払いの5原則</h2>
+  <p>労働基準法第24条では、賃金の支払いに5つの原則が定められています。厚生労働省の解説では、①通貨で、②直接労働者に、③全額を、④毎月1回以上、⑤一定の期日を定めて支払うこととされています。</p>
+  <p>銀行振込は、労働者の同意を得た場合に認められる方法です。全額払いの原則により、賃金からの控除は、所得税や社会保険料など法令で定められたもの、または労使協定で定めたものに限られます。また、給与を支払う際は、所得税法に基づく支払明細書（給与明細）を交付することとされています。</p>
+</section>
+<section>
+  <h2>計算ミスを防ぐ確認の型</h2>
+  <p>給与計算の確認は、「人数・勤怠・単価・料率・税額表」の5点に分けると漏れが減ります。前月から変わった人（入退社、扶養の変更、手当の変更）を先に洗い出し、その人たちを重点的に確認する進め方が実務的です。</p>
+  <p>料率や税額表は毎年変わり得るため、「昨年の計算方法のまま」になっていないかを、年度替わりのタイミングで必ず確認してください。個別の金額判断に迷う場合は、税務署や年金事務所、社会保険労務士などの専門家への確認が前提です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>支給項目と控除項目を一覧で洗い出したか</li>
+    <li>割増賃金の対象時間（時間外・休日・深夜）を勤怠データと突き合わせたか</li>
+    <li>社会保険料は、その人の標準報酬月額と最新の料率で計算したか</li>
+    <li>所得税は、その年の源泉徴収税額表で確認したか</li>
+    <li>賃金支払いの5原則（通貨・直接・全額・毎月1回以上・一定期日）を満たす支払い方か</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyungyosei05.html?default=pagespeed_noscript.pagespeed_noscript.pagespeed_noscript.pagespeed_noscript.pagespeed_noscript.pagespeed_noscript.pagespeed_noscript.pagespeed_noscript.pagespeed_noscript.pagespeed_noscript" target="_blank" rel="noopener">厚生労働省</a>「賃金の支払方法に関する法律上の定め（労働基準法第24条の賃金支払いの五原則と、控除・振込の扱い）」</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2110.htm" target="_blank" rel="noopener">国税庁</a>「No.2110 事業主がしなければならない源泉徴収（給与支払時の源泉徴収と納付の仕組み）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/backoffice/">バックオフィス実務（カテゴリトップ）</a></li>
+      <li><a href="/backoffice/cards.html">バックオフィス実務 単語カード</a></li>
+      <li><a href="/backoffice/guide-nenmatsu-chosei.html">ガイド：年末調整の基礎</a></li>
+      <li><a href="/backoffice/guide-shakai-hoken.html">ガイド：社会保険の基礎（健康保険・厚生年金）</a></li>
+      <li><a href="/backoffice/guide-seikyusho.html">ガイド：請求書と領収書の基礎</a></li>
+      <li><a href="/backoffice/guide-gensen.html">ガイド：源泉徴収の基礎</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：厚生労働省・国税庁｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

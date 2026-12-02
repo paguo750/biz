@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROUND関数の使い方｜ROUNDUP・ROUNDDOWNとの違いと桁数の指定｜ビジぱぐ</title>
+<meta name="description" content="ROUND・ROUNDUP・ROUNDDOWN関数の使い方を解説します。四捨五入・切り上げ・切り捨ての違い、桁数の正と負の意味、金額計算で表示と実値をそろえる際の注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-round.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="ROUND関数の使い方｜ROUNDUP・ROUNDDOWNとの違いと桁数の指定｜ビジぱぐ">
+<meta property="og:description" content="ROUND・ROUNDUP・ROUNDDOWN関数の使い方を解説します。四捨五入・切り上げ・切り捨ての違い、桁数の正と負の意味、金額計算で表示と実値をそろえる際の注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-round.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "ROUND・ROUNDUP・ROUNDDOWN関数の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ ROUND・ROUNDUP・ROUNDDOWN関数の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>ROUND・ROUNDUP・ROUNDDOWN関数の使い方</h1>
+  <p class="lead">ROUND系の関数は、数値を指定した桁で丸める関数です。ROUNDが四捨五入、ROUNDUPが切り上げ、ROUNDDOWNが切り捨てをします。消費税や単価の計算など、端数の扱いが金額に直結する場面で使うため、3つの違いと桁数の指定方法を押さえておきましょう。</p>
+</section>
+<section>
+  <h2>ROUND系の3関数でできること</h2>
+  <p>3つの関数は、数値を指定した桁数に丸める点は共通で、丸め方が異なります。ROUNDは四捨五入、ROUNDUPはゼロから離れる方向への切り上げ、ROUNDDOWNはゼロへ近づく方向への切り捨てです。</p>
+  <p>Microsoftの関数一覧でも、ROUNDは「数値を四捨五入して指定した桁数にする」、ROUNDDOWNは「数値を切り捨てる」、ROUNDUPは「数値を切り上げる」関数として分類されています。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>書式は3関数とも「=関数名(数値, 桁数)」です。第2引数の桁数は、丸める位置を指定します。</p>
+  <ul>
+    <li>桁数 0：整数に丸める（小数第1位を処理する）</li>
+    <li>桁数 1：小数第1位まで残す（小数第2位を処理する）</li>
+    <li>桁数 2：小数第2位まで残す</li>
+    <li>桁数 -1：10の位で丸める</li>
+    <li>桁数 -2：100の位で丸める</li>
+    <li>桁数 -3：1000の位で丸める</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（消費税額の端数処理）</h2>
+  <p>税抜金額（セルB2）に対する消費税額を、四捨五入で整数に丸める例で手順を見ます。税率そのものは制度や取引によって異なるため、ここでは税率がセルC2に入力されている前提にします。</p>
+  <ul>
+    <li>税額を表示するセルに =B2*C2 と入力し、小数が出ることを確認する</li>
+    <li>数式を =ROUND(B2*C2,0) と書き換えると、四捨五入した整数になる</li>
+    <li>切り捨てがルールなら =ROUNDDOWN(B2*C2,0)、切り上げなら =ROUNDUP(B2*C2,0) に置き換える</li>
+    <li>金額欄全体にコピーし、数件を電卓等で検算する</li>
+  </ul>
+</section>
+<section>
+  <h2>3関数の結果の違い</h2>
+  <p>同じ数値でも、選ぶ関数で結果が変わります。たとえば 1,234.56 を桁数0で丸めると、ROUNDは1,235、ROUNDUPは1,235、ROUNDDOWNは1,234 になります。小数部分が.4 の場合は ROUND と ROUNDUP の結果が分かれます。</p>
+  <p>負の数では、ROUNDUPは「ゼロから離れる方向」（例：-1.2 は -2 側）、ROUNDDOWNは「ゼロに近づく方向」（例：-1.2 は -1 側）へ丸めます。日常の「切り上げ・切り捨て」の感覚と逆に感じることがあるため、負の数を扱う表では先に試算してください。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>消費税額や値引き額の端数処理、単価×数量の明細金額の確定、概算資料での千円単位・万円単位への丸めが代表例です。「どの関数で、どの桁で丸めるか」は社内や取引先との取り決めに合わせ、表の注記に残しておくと確認がスムーズです。</p>
+  <p>丸める単位を大きくする（桁数を負にする）使い方は、経営資料の概数表示で有効です。元の数値は別列に残し、丸めた列は表示専用と位置づけると、後からの精算にも対応できます。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>セルの表示形式で小数表示を消す方法は「見た目だけ」の丸めで、セルの実値は小数のままです。表示上の合計と実値の合計が食い違う原因になるため、金額を確定させる場面では関数で丸めます。</p>
+  <p>明細ごとに丸めてから合計するか、合計してから丸めるかで結果が変わります。請求書の消費税計算など、ルールが定められている場面では、そのルールに合わせて丸める位置を統一してください。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>丸めの方法（四捨五入／切り上げ／切り捨て）を、計算のルールに合わせて選んだか</li>
+    <li>桁数の指定（正＝小数側、負＝整数側）を理解したか</li>
+    <li>表示形式の丸めと、関数の丸めの違いを理解したか</li>
+    <li>明細行ごとに丸めるか、合計で丸めるかを決めたか</li>
+    <li>丸めた後の合計が、請求書などの確定値と一致するか確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-alphabetical" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（アルファベット順）での各関数の定義」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

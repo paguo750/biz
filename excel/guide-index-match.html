@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INDEX＋MATCH関数の使い方｜2つの関数で表を検索する組み合わせ｜ビジぱぐ</title>
+<meta name="description" content="INDEX関数とMATCH関数の組み合わせを解説します。MATCHで位置を探しINDEXで値を取り出す仕組み、行と列の両方から探す二次元検索、XLOOKUP・VLOOKUPとの使い分けまで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-index-match.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="INDEX＋MATCH関数の使い方｜2つの関数で表を検索する組み合わせ｜ビジぱぐ">
+<meta property="og:description" content="INDEX関数とMATCH関数の組み合わせを解説します。MATCHで位置を探しINDEXで値を取り出す仕組み、行と列の両方から探す二次元検索、XLOOKUP・VLOOKUPとの使い分けまで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-index-match.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "INDEX＋MATCH関数の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ INDEX＋MATCH関数の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>INDEX＋MATCH関数の使い方</h1>
+  <p class="lead">INDEX＋MATCHは、「MATCHで検索値の位置（何行目か）を探し、INDEXでその位置の値を取り出す」という2段構えの検索方法です。表の列順に左右されず、行と列の両方向から検索できるため、大きな表やマトリクス形式の表で力を発揮します。</p>
+</section>
+<section>
+  <h2>INDEX＋MATCHでできること</h2>
+  <p>INDEXは「セル参照または配列から、指定された位置の値を返す」関数、MATCHは「参照セルまたは配列で値を検索し、位置を返す」関数です。組み合わせると、コードを手がかりに別表から名称や単価を取り出す検索ができます。</p>
+  <p>VLOOKUPと違い、取り出す列が検索列より左にあっても使えます。また、列番号を数える必要がないため、表の列を入れ替えても数式が壊れにくい点も特徴です。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>基本形は「=INDEX(取り出す範囲, MATCH(検索値, 探す範囲, 0))」です。MATCHが「検索値が探す範囲の何番目にあるか」を返し、INDEXが取り出す範囲のその番目の値を返します。</p>
+  <p>MATCHの第3引数（照合の種類）は、コード検索では完全一致の 0 を指定します。1 は「検索値以下の最大値」、-1 は「検索値以上の最小値」を探す指定で、それぞれ範囲が並べ替えられていることが前提です。</p>
+  <ul>
+    <li>INDEX(範囲, 行番号, [列番号])：行番号・列番号で位置を指定して値を取り出す</li>
+    <li>MATCH(検索値, 検索範囲, [照合の種類])：検索値の位置（何番目か）を返す</li>
+    <li>照合の種類 0：完全一致。並べ替えは不要</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（商品名を引く例）</h2>
+  <p>注文表の商品コード（セルB3）をもとに、商品マスタ（コードがF列、商品名がG列）から商品名を取り出す例で手順を見ます。</p>
+  <ul>
+    <li>商品名を表示したいセルを選択し、「=INDEX(」と入力する</li>
+    <li>取り出す範囲として商品名の列（$G$3:$G$100）を選択する</li>
+    <li>カンマを入力し、「MATCH(」と続ける</li>
+    <li>検索値として商品コードのセル（B3）をクリックする</li>
+    <li>カンマを入力し、探す範囲としてコードの列（$F$3:$F$100）を選択する</li>
+    <li>カンマと 0 を入力し、かっこを2つ閉じて Enter を押す。完成形は =INDEX($G$3:$G$100,MATCH(B3,$F$3:$F$100,0)) です</li>
+  </ul>
+</section>
+<section>
+  <h2>行と列の両方から探す（二次元検索）</h2>
+  <p>INDEXの第3引数まで使うと、行と列の交点の値を取り出せます。たとえば料金表で、行方向にプラン名、列方向に月数が並んでいる場合、「=INDEX(料金の範囲, MATCH(プラン名, プラン列, 0), MATCH(月数, 月数の行, 0))」と書けば、プランと月数の交点の料金が返ります。</p>
+  <p>この形は、列が増減する表でも列番号を数え直す必要がないため、列数の多いマトリクス表で特に有効です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>単価表や料金表のように「行×列」で値が決まる表からの取り出し、列順が業務都合で変わるマスタ表からの検索が代表例です。検索列より左側の列を取り出したい場面では、VLOOKUPでは表を作り替える必要がありますが、この組み合わせならそのまま使えます。</p>
+  <p>XLOOKUPが使える環境では、単純な検索はXLOOKUPのほうが短く書けます。一方、二次元検索や、古いバージョンのExcelとファイルを共有する場面では、INDEX＋MATCHが選択肢になります。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>INDEXの範囲とMATCHの探す範囲は、開始位置をそろえることが前提です。片方だけ見出し行を含むなど開始位置がずれると、位置がずれた値が返ります。</p>
+  <p>MATCHの照合の種類を省略すると「1（以下で最大）」として扱われ、並べ替えられていない範囲では意図しない位置が返ることがあります。コード検索では 0 の指定を忘れないでください。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>MATCHの照合の種類は完全一致（0）を指定したか</li>
+    <li>INDEXの範囲と、MATCHが探す範囲の開始位置をそろえたか</li>
+    <li>コピーしても範囲がずれないよう $（絶対参照）を付けたか</li>
+    <li>二次元検索では、行側と列側のMATCHを取り違えていないか</li>
+    <li>入力後に数行分を目視で照合したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

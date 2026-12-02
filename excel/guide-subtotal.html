@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBTOTAL関数の使い方｜フィルターに連動する集計と集計方法の番号｜ビジぱぐ</title>
+<meta name="description" content="SUBTOTAL関数の使い方を解説します。集計方法を指定する番号（1〜11と101〜111）の意味、フィルターで絞った行だけを集計する仕組み、SUMとの違いと注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-subtotal.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="SUBTOTAL関数の使い方｜フィルターに連動する集計と集計方法の番号｜ビジぱぐ">
+<meta property="og:description" content="SUBTOTAL関数の使い方を解説します。集計方法を指定する番号（1〜11と101〜111）の意味、フィルターで絞った行だけを集計する仕組み、SUMとの違いと注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-subtotal.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "SUBTOTAL関数の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ SUBTOTAL関数の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>SUBTOTAL関数の使い方</h1>
+  <p class="lead">SUBTOTALは、リストやデータベースの集計値を返す関数で、フィルターで表示されている行だけを対象に集計できる点が特徴です。合計だけでなく平均・個数・最大・最小なども、引数の番号を変えるだけで切り替えられます。</p>
+</section>
+<section>
+  <h2>SUBTOTALでできること</h2>
+  <p>SUBTOTALは、フィルターで絞り込んだ結果に連動して集計値を変えられる関数です。SUMは非表示の行も含めて合計しますが、SUBTOTALはフィルターで隠れた行を集計から除きます。「全体の合計」と「いま見えている分の合計」を区別したいときに使います。</p>
+  <p>集計の種類は第1引数の番号で指定します。合計・平均・個数・最大・最小などを、関数を入れ替えずに切り替えられるのも特徴です。</p>
+</section>
+<section>
+  <h2>基本の書式と集計方法の番号</h2>
+  <p>書式は「=SUBTOTAL(集計方法, 参照1,...)」です。集計方法の番号は、1〜11が「手動で非表示にした行も含める」、101〜111が「手動で非表示にした行を除く」を表します。フィルターで非表示になった行は、どちらの番号でも常に除かれます。</p>
+  <ul>
+    <li>1／101：平均（AVERAGE）</li>
+    <li>2／102：数値の個数（COUNT）</li>
+    <li>3／103：空白でないセルの個数（COUNTA）</li>
+    <li>4／104：最大値（MAX）</li>
+    <li>5／105：最小値（MIN）</li>
+    <li>6／106：積（PRODUCT）</li>
+    <li>9／109：合計（SUM）</li>
+    <li>（7／107 標準偏差、8／108 標準偏差（母集団）、10／110 分散、11／111 分散（母集団）も指定できる）</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（フィルター連動の合計）</h2>
+  <p>売上明細（金額がD列）の上部に、フィルター結果に連動する合計を表示する例で手順を見ます。</p>
+  <ul>
+    <li>合計を表示するセル（表の上部など）に =SUBTOTAL(9,D2:D100) と入力する</li>
+    <li>フィルターをかける前は、範囲全体の合計が表示される</li>
+    <li>フィルターで特定の支店だけに絞ると、表示されている行だけの合計に自動で変わる</li>
+    <li>手動で行を非表示にした分まで除きたい場合は、番号を 109 に変える</li>
+  </ul>
+</section>
+<section>
+  <h2>SUMとの使い分け</h2>
+  <p>「常に全体の合計が欲しい」場合はSUM、「絞り込み結果の合計が欲しい」場合はSUBTOTALが向いています。同じ表に両方を置き、「全体合計」と「絞り込み合計」を並べて表示する使い方もできます。</p>
+  <p>もう一つの違いは、範囲内に別のSUBTOTALがある場合、その値を集計から自動で除く点です。小計行を含む表で二重計上を防げるため、階層のある集計表ではこの性質が効きます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>明細一覧の先頭に「表示中の合計」を置く使い方が代表例です。支店別・担当者別にフィルターを切り替えるたびに、その条件の合計・平均・件数がその場で分かります。</p>
+  <p>小計と総計が同居する表でも、小計にSUBTOTALを使っておけば、総計側のSUBTOTALが小計を二重に数えません。手作業で範囲を避けて合計する手間がなくなります。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>番号の選択を間違えると、「非表示行を含む／含まない」の結果が逆になります。手動の行非表示を使う表では、100番台かどうかを最初に確認してください。</p>
+  <p>SUBTOTALは縦方向の範囲を前提にした関数で、横方向（行単位）の範囲ではフィルター連動の扱いが異なります。列方向の明細表で使うのが基本です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>集計方法の番号（合計は9、平均は1など）を確認したか</li>
+    <li>非表示行も含めたいか、除外したいかで、番号の桁（1桁台／100番台）を選んだか</li>
+    <li>集計範囲の中に、別のSUBTOTALが入っていないか（自動で除外される）</li>
+    <li>フィルターを切り替えたときに値が変わることを確認したか</li>
+    <li>全体合計が欲しい場合はSUMと使い分けたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

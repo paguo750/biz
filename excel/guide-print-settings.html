@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excelの印刷設定｜改ページ・印刷範囲・タイトル行の基本設定｜ビジぱぐ</title>
+<meta name="description" content="Excelの印刷設定の基本を解説します。印刷範囲とタイトル行の設定、拡大縮小と用紙の向き、改ページプレビューでの改ページ位置の調整、ヘッダー・フッターまで、印刷前に確認する順序で整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-print-settings.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="Excelの印刷設定｜改ページ・印刷範囲・タイトル行の基本設定｜ビジぱぐ">
+<meta property="og:description" content="Excelの印刷設定の基本を解説します。印刷範囲とタイトル行の設定、拡大縮小と用紙の向き、改ページプレビューでの改ページ位置の調整、ヘッダー・フッターまで、印刷前に確認する順序で整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-print-settings.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "Excelの印刷設定と改ページの基本"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ Excelの印刷設定と改ページの基本</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>Excelの印刷設定と改ページの基本</h1>
+  <p class="lead">Excelの印刷は、画面の見た目どおりには出力されません。用紙の向き・拡大縮小・改ページ位置を先に決めておかないと、「列が次ページにはみ出す」「見出し行が2ページ目にない」といった崩れが起きます。印刷前の設定を、確認する順序で整理します。</p>
+</section>
+<section>
+  <h2>印刷設定で押さえる全体像</h2>
+  <p>印刷の崩れは、主に「用紙に対して表が大きい」「ページの切れ目が意図しない位置にある」「見出しが先頭ページにしかない」の3つが原因です。設定は、印刷範囲→タイトル行→拡大縮小と向き→改ページ→プレビュー確認、の順に進めると漏れが少なくなります。</p>
+  <p>設定の入口は［ページレイアウト］タブと、［ファイル］→［印刷］のプレビュー画面です。細かい調整は改ページプレビュー（［表示］タブ）で行います。</p>
+</section>
+<section>
+  <h2>印刷範囲とタイトル行の設定</h2>
+  <p>印刷範囲は、印刷したいセル範囲を選択して［ページレイアウト］タブの［印刷範囲］→［印刷範囲の設定］で指定します。メモ用の列や計算途中の中間表を印刷から外せます。範囲を外したいときは［印刷範囲のクリア］で戻せます。</p>
+  <p>複数ページにわたる表では、［ページレイアウト］タブの［印刷タイトル］で「タイトル行」に見出しの行を指定します。指定した行が全ページの先頭に繰り返し印刷されるため、2ページ目以降も列の意味が分かります。左側の見出し列を繰り返したい場合は「タイトル列」を指定します。</p>
+</section>
+<section>
+  <h2>拡大縮小と用紙の設定</h2>
+  <p>表が用紙幅に収まらない場合は、［ページレイアウト］タブの［拡大縮小印刷］で調整します。「横を1ページに合わせる」設定は、列のはみ出しを防ぐ定番ですが、行数が多い表では文字が小さくなりすぎることがあります。</p>
+  <p>用紙の向き（縦・横）、用紙サイズ、余白も同じ画面で設定します。横に広い表は横向き、余白は「狭い」を選ぶと収まりやすくなりますが、綴じる資料では左余白を確保するなど、用途に合わせてください。</p>
+  <ol>
+    <li>印刷する範囲を選択し、［ページレイアウト］→［印刷範囲］→［印刷範囲の設定］をクリックする</li>
+    <li>［印刷タイトル］を開き、タイトル行に見出し行を指定する</li>
+    <li>用紙の向きとサイズを選び、余白を調整する</li>
+    <li>［拡大縮小印刷］で、横幅を1ページに収めるかどうかを決める</li>
+  </ol>
+</section>
+<section>
+  <h2>改ページの調整（改ページプレビュー）</h2>
+  <p>改ページは、用紙サイズ・余白・拡大縮小の設定と、手動で入れた改ページの位置に基づいて決まります。［表示］タブの［改ページプレビュー］では、ページの区切りが青い線で表示され、線をドラッグして位置を調整できます。破線は自動で入った改ページ、実線は手動で設定した改ページです。</p>
+  <p>なお、拡大縮小で「横に合わせる」等の設定をしている場合、手動の改ページが有効にならないことがあります。改ページを固定したい場合は、拡大縮小の設定との兼ね合いをプレビューで確認してください。</p>
+</section>
+<section>
+  <h2>ヘッダー・フッターと最終確認</h2>
+  <p>［挿入］タブの［ヘッダーとフッター］、またはページ設定のダイアログから、ページ番号・シート名・日付などを入れられます。複数ページの資料では、ページ番号（「ページ番号/総ページ数」の形式）が確認の助けになります。</p>
+  <p>最後は必ず印刷プレビューで全ページを通して確認します。特に、最終ページに数行だけ残っていないか、タイトル行が全ページに出ているか、拡大縮小で文字が小さくなりすぎていないかを見てください。</p>
+  <ol>
+    <li>［ファイル］→［印刷］でプレビューを開く</li>
+    <li>ページ送りで全ページを確認する（はみ出し、見出し、ページ番号）</li>
+    <li>問題があればページレイアウト設定に戻って直し、再度プレビューで確認する</li>
+  </ol>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>月次レポートや会議資料のように「毎月同じ表を印刷する」場面では、一度設定した印刷範囲・タイトル行・改ページはファイルに保存されます。初回に整えておけば、翌月以降は数字を差し替えるだけで同じ体裁で印刷できます。</p>
+  <p>印刷設定はシートごとに保持されます。複数シートをまとめて印刷する場合は、シートごとにプレビューを確認するのが安全です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>印刷範囲が、必要な範囲だけに設定されているか</li>
+    <li>2ページ目以降にも見出しを出すため、タイトル行を設定したか</li>
+    <li>拡大縮小（横幅に合わせる等）と用紙の向きを決めたか</li>
+    <li>改ページプレビューで、改ページ位置を確認したか</li>
+    <li>印刷プレビューで全ページを通して確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/insert-move-or-delete-page-breaks-in-a-worksheet" target="_blank" rel="noopener">Microsoft Support</a>「ワークシート内の改ページを挿入、移動、削除する（改ページの決まり方、改ページプレビュー、拡大縮小設定と手動改ページの関係）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COUNTIF・COUNTIFS関数の使い方｜条件に合うセルの個数を数える｜ビジぱぐ</title>
+<meta name="description" content="COUNTIF関数とCOUNTIFS関数の書式と使い分けを解説します。条件範囲のそろえ方、比較演算子・日付・ワイルドカードの条件の書き方、件数集計の実務例と注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-countif.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="COUNTIF・COUNTIFS関数の使い方｜条件に合うセルの個数を数える｜ビジぱぐ">
+<meta property="og:description" content="COUNTIF関数とCOUNTIFS関数の書式と使い分けを解説します。条件範囲のそろえ方、比較演算子・日付・ワイルドカードの条件の書き方、件数集計の実務例と注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-countif.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "COUNTIF・COUNTIFS関数の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ COUNTIF・COUNTIFS関数の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>COUNTIF・COUNTIFS関数の使い方</h1>
+  <p class="lead">COUNTIFは1つの条件、COUNTIFSは複数の条件に合うセルの「個数」を数える関数です。合計金額ではなく件数を数える点がSUMIF・SUMIFSとの違いで、回答数や対応件数、ステータス別の件数集計に使います。</p>
+</section>
+<section>
+  <h2>COUNTIFとCOUNTIFSでできること</h2>
+  <p>COUNTIFは「指定された範囲に含まれるセルのうち、検索条件に一致するセルの個数」を返し、COUNTIFSは「複数の検索条件に一致するセルの個数」を返します。アンケートの選択肢ごとの回答数、問い合わせのステータス別件数、出席・欠席の人数などが典型例です。</p>
+  <p>数える対象はセルの個数であり、中身の数値の合計ではありません。金額の合計が欲しい場合はSUMIF・SUMIFSを使います。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>書式は「=COUNTIF(範囲, 検索条件)」と「=COUNTIFS(条件範囲1, 条件1, [条件範囲2, 条件2],...)」です。COUNTIFSでは条件範囲と条件をペアで追加していきます。</p>
+  <p>各条件範囲は、行数と列数をそろえる必要があります。範囲の大きさが違うとエラーになるため、列ごとに範囲の開始行と終了行をそろえて指定してください。</p>
+  <ul>
+    <li>範囲／条件範囲：条件と照合するセル範囲</li>
+    <li>検索条件／条件：数値、文字列、セル参照、比較演算子つきの文字列</li>
+    <li>条件の考え方：COUNTIFSの複数条件は「すべてを満たす（AND）」として数える</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（ステータス別の件数）</h2>
+  <p>問い合わせ一覧（ステータスがC列）から「対応中」の件数を数える例で手順を見ます。</p>
+  <ul>
+    <li>件数を表示したいセルを選択し、「=COUNTIF(」と入力する</li>
+    <li>範囲としてステータスの列（$C$2:$C$100）を選択する</li>
+    <li>カンマを入力し、条件として &quot;対応中&quot; と入力する</li>
+    <li>閉じかっこ「)」を入力して Enter を押す。完成形は =COUNTIF($C$2:$C$100,&quot;対応中&quot;) です</li>
+    <li>「対応中」かつ「優先度が高」のように条件を増やす場合は =COUNTIFS($C$2:$C$100,&quot;対応中&quot;,$D$2:$D$100,&quot;高&quot;) と書く</li>
+  </ul>
+</section>
+<section>
+  <h2>条件の書き方（数値・日付・ワイルドカード）</h2>
+  <p>数値の条件は「">=10000"」のように比較演算子と数値を文字列として書きます。条件をセルに入れておく場合は「">="&E2」のように & でつなぎます。</p>
+  <p>日付の条件も同じ形ですが、日付はセル参照で指定するのが確実です。たとえば期限がF列、基準日がH1セルなら「"<"&$H$1」で基準日より前の件数を数えられます。文字列では「"東京*"」のようにワイルドカード（* は任意の文字列、? は任意の1文字）も使えます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>進捗管理表のステータス別件数、アンケートの選択肢ごとの回答数、名簿の出席者数など、「何件あるか」を切り口ごとに並べる場面で使います。条件を入力セルにしておけば、見る切り口を差し替えるだけで件数が切り替わります。</p>
+  <p>割合を出すときは、分母に全体の件数（COUNTAなど）を別に用意し、COUNTIFの結果を割る形にします。件数そのものと割合を並べておくと、母数が小さいときの読み違いも防げます。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>COUNTIFSの複数条件は「すべて満たす」数え方です。「AまたはB」の件数が欲しい場合は、COUNTIFを2つ足すなど、別の組み立てが必要です。</p>
+  <p>表記ゆれがあると別の値として数えられます。「対応中」と「対応中 」（末尾の空白）のような違いも区別されるため、件数が合わないときは元データの表記と空白を確認してください。空白セルを数えたい場合は COUNTBLANK 関数が別に用意されています。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>条件が1つならCOUNTIF、複数ならCOUNTIFSと決めたか</li>
+    <li>COUNTIFSの各条件範囲の行数・列数をそろえたか</li>
+    <li>文字列の条件をダブルクォーテーションで囲んだか</li>
+    <li>日付の条件はセル参照で指定したか</li>
+    <li>数えた結果を全体の件数と突き合わせて確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
