@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IF関数とIFS関数の使い方｜条件で表示を切り替える基本と、複数条件の書き方｜ビジぱぐ</title>
+<meta name="description" content="条件によってセルの表示を切り替えるIF関数の基本と、条件が3つ以上あるときに読みやすく書けるIFS関数の使い方を、判定ラベルを作る例で整理しました。IFを重ねる「入れ子」との使い分けにも触れています。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-if-ifs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="IF関数とIFS関数の使い方｜条件で表示を切り替える基本と、複数条件の書き方｜ビジぱぐ">
+<meta property="og:description" content="条件によってセルの表示を切り替えるIF関数の基本と、条件が3つ以上あるときに読みやすく書けるIFS関数の使い方を、判定ラベルを作る例で整理しました。IFを重ねる「入れ子」との使い分けにも触れています。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-if-ifs.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "IF関数とIFS関数（条件で表示を切り替える）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ IF関数とIFS関数（条件で表示を切り替える）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>IF関数とIFS関数（条件で表示を切り替える）</h1>
+  <p class="lead">「金額が10万円以上なら『要承認』と表示する」「達成率に応じて『達成／あと少し／未達』と表示する」。こうした条件分岐は、Excelの実務で最もよく使う処理の1つです。このページでは、基本のIF関数の書き方から、条件が増えたときに読みやすく書けるIFS関数までを、判定ラベルを作る例で整理します。</p>
+</section>
+<section>
+  <h2>IF関数でできること</h2>
+  <p>IF関数は、「条件が成り立つときはこれ、成り立たないときはこれ」と、セルの表示や計算を切り替える関数です。判定ラベルの表示、合否の判定、条件に合う行だけ金額を計算する、といった使い方をします。</p>
+  <p>条件が2択ならIF関数1つで足ります。条件が3つ以上になると、IFの中にIFを書く「入れ子」にするか、IFS関数で条件を並べるか、のどちらかになります。後半ではこの使い分けを扱います。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>書式は「=IF(論理式, 値が真の場合, [値が偽の場合])」です。論理式には、セルの値を使った比較を書きます。第3引数を省略すると、条件が成り立たないときにFALSEと表示されます。実務では省略せず、空白（""）や文言を指定することがほとんどです。</p>
+  <ul>
+    <li>比較の記号：=（等しい）、&lt;&gt;（等しくない）、&gt;（より大きい）、&lt;（より小さい）、&gt;=（以上）、&lt;=（以下）</li>
+    <li>文字列と比較するときは、文字列を二重引用符で囲みます（例：A2=&quot;完了&quot;）</li>
+    <li>真の場合・偽の場合には、文字列、数値、計算式、別の関数など何でも入れられます</li>
+    <li>AND関数・OR関数を論理式に入れると、「両方を満たす」「どちらかを満たす」という複合条件が書けます</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（予算を超えたら「超過」と表示する）</h2>
+  <p>例として、実績（B2）が予算（C2）を超えたら「超過」、そうでなければ「範囲内」と表示します。</p>
+  <ol>
+    <li>結果を表示したいセルに「=IF(」と入力する</li>
+    <li>論理式として「B2&gt;C2」と入力する</li>
+    <li>続けて「,&quot;超過&quot;,&quot;範囲内&quot;)」と入力し、Enterを押す</li>
+    <li>数式を下の行へコピーする</li>
+    <li>ちょうど同額の行（境界のケース）で、意図した表示になっているか確認する</li>
+  </ol>
+</section>
+<section>
+  <h2>条件が3つ以上のとき（IFSと入れ子の使い分け）</h2>
+  <p>IFS関数は、条件と結果のペアを順番に並べる書き方で、書式は「=IFS(条件1, 結果1, 条件2, 結果2, …)」です。上から順に判定され、最初に成り立った条件の結果が返ります。たとえば金額で3段階に分けるなら「=IFS(B2>=100000,"A",B2>=50000,"B",TRUE,"C")」となります。最後の「TRUE,"C"」は「どれにも当てはまらない場合」の受け皿です。これを忘れると、当てはまらない行に #N/A エラーが表示されます。</p>
+  <p>IFの入れ子で同じことを書くと「=IF(B2>=100000,"A",IF(B2>=50000,"B","C"))」となり、条件が増えるほど括弧の対応が分かりにくくなります。IFSは最大127組まで条件を書けますが、読みやすさのためには条件の順番（範囲が広い条件を先に書くと、後ろの条件に届かなくなります）に注意し、段階が多いなら対応表を作ってXLOOKUPなどで引く方法も検討してください。</p>
+  <ul>
+    <li>IFS関数はExcel 2019以降（およびMicrosoft 365）で使えます。Excel 2016以前では #NAME? エラーになるため、入れ子で書きます</li>
+    <li>IFSは条件を上から順に判定します。「以上」の条件は大きい方から並べるのが基本です</li>
+    <li>入れ子は最大64重まで書けますが、実務では3〜4重を超えたらIFSや対応表への切り替えを検討します</li>
+  </ul>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>進捗管理表のステータス表示、予算と実績の差異フラグ、在庫数のしきい値による発注アラート、勤怠表の遅刻・早退の判定など、「数値を見て人が判断していた表示」を自動化できます。判定の基準が数式として残るため、担当者が変わっても同じ基準で判定できます。</p>
+  <p>条件付き書式と組み合わせると、「超過」の行だけに色を付けることもできます。表示の切り替えはIF、見た目の強調は条件付き書式、と役割を分けると管理しやすくなります。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>最も多いミスは境界の取り違えです。「10万円以上」にしたいのに「>100000」と書くと、ちょうど10万円の行が漏れます。条件を書く前に、日本語で「以上／より大きい」を確認してから記号に直してください。</p>
+  <p>もう1つは、見た目は数値でも文字列として入力されたデータです。文字列の数値と数値を比較すると意図しない結果になります。判定がおかしいときは、対象セルが数値として入力されているかを確認してください。また、空白セルは0として扱われることがあります。空白を除外したい場合は、ISBLANK関数や「<>""」の条件を組み合わせます。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>切り替えたい条件と、条件ごとの表示内容を先に書き出したか</li>
+    <li>条件の境界（「以上」か「より大きい」か）を取り違えていないか</li>
+    <li>文字列を表示するときは二重引用符で囲むことを確認したか</li>
+    <li>IFS関数はExcel 2019以降で使えること（古いバージョンではIFの入れ子が必要）を確認したか</li>
+    <li>ちょうど境界の値や空白セルなど、端のケースで結果を確認する準備ができているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/functions/ifs-function" target="_blank" rel="noopener">Microsoft Support</a>「IFS 関数の構文と引数（2026年12月3日確認）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類（2026年12月3日確認）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-workday.html">解説：営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</a></li>
+      <li><a href="/excel/guide-formula-errors.html">解説：数式エラーの読み方と直し方（エラー値の種類と切り分け）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

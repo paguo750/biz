@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数式エラーの読み方と直し方｜#VALUE!・#REF!・#DIV/0!など種類別の切り分け手順｜ビジぱぐ</title>
+<meta name="description" content="Excelのエラー値 #VALUE!、#REF!、#DIV/0!、#N/A、#NAME? などが何を意味するかを種類別に整理し、原因を切り分ける手順をまとめました。エラーを置き換えるIFERRORとの使い分けにも触れています。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-formula-errors.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="数式エラーの読み方と直し方｜#VALUE!・#REF!・#DIV/0!など種類別の切り分け手順｜ビジぱぐ">
+<meta property="og:description" content="Excelのエラー値 #VALUE!、#REF!、#DIV/0!、#N/A、#NAME? などが何を意味するかを種類別に整理し、原因を切り分ける手順をまとめました。エラーを置き換えるIFERRORとの使い分けにも触れています。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-formula-errors.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "数式エラーの読み方と直し方（エラー値の種類と切り分け）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 数式エラーの読み方と直し方（エラー値の種類と切り分け）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>数式エラーの読み方と直し方（エラー値の種類と切り分け）</h1>
+  <p class="lead">数式を入れたセルに「#VALUE!」や「#REF!」と表示されると、計算が止まって困ります。ただ、エラー値は種類ごとに「どこがおかしいか」を教えてくれる手がかりでもあります。このページでは、よく出るエラー値の意味と、原因を切り分ける手順を整理します。エラーの表示を置き換えるIFERROR関数（IFERROR関数の使い方で解説）とは役割が違うので、その使い分けも確認します。</p>
+</section>
+<section>
+  <h2>エラー値は「種類」で意味が違う</h2>
+  <p>Excelのエラー値は、計算できなかった理由を種類で示しています。種類が分かれば、見るべき場所が絞れます。たとえば #REF! なら「参照先が消えている」、#NAME? なら「関数名や名前が認識できていない」という具合です。やみくもに数式を書き直す前に、まず種類を確認するのが近道です。</p>
+  <p>なお、「####」と表示されるのはエラーではなく、列の幅が足りずに日付や数値を表示できない状態です。列幅を広げれば解決します。</p>
+</section>
+<section>
+  <h2>種類別の主な原因と直し方</h2>
+  <p>代表的なエラー値と、実務で多い原因は次のとおりです。原因の多くは数式そのものではなく、参照しているデータ側にあります。</p>
+  <ul>
+    <li>#DIV/0!：0で割っている、または割る側のセルが空白。分母が空白の行がないかを確認します</li>
+    <li>#VALUE!：引数の種類が合っていない。数値が必要な場所に文字列が入っている、文字列同士を四則演算している、などが原因です</li>
+    <li>#REF!：参照していたセルやシートが削除・移動されて、参照先がなくなっている。数式内の「#REF!」の部分を探し、正しい参照に直します</li>
+    <li>#N/A：検索関数で値が見つからない。検索値が表に存在するか、表記ゆれ（空白や全角・半角）がないかを確認します</li>
+    <li>#NAME?：関数名のスペルミス、定義されていない名前の使用、文字列の引用符の付け忘れなどが原因です</li>
+    <li>#NUM!：数値が計算の範囲外。大きすぎる・小さすぎる値や、平方根に負の数を渡すなど、計算できない数値が原因です</li>
+    <li>#NULL!：範囲の指定の仕方が間違っている。範囲の区切り（:）の代わりにスペースが入っている場合などに出ます</li>
+    <li>#SPILL!：スピルする数式の展開先に、既に値が入っているセルがある。展開先を空けます</li>
+  </ul>
+</section>
+<section>
+  <h2>原因を切り分ける手順</h2>
+  <p>どのエラーでも、切り分けの進め方は共通です。いきなり数式を直さず、順に確認します。</p>
+  <ol>
+    <li>エラーが出ているセルを選び、数式バーで数式の全体を確認する</li>
+    <li>数式が参照しているセルをたどり、参照先にエラー値や想定外のデータ（文字列、空白）が入っていないかを見る</li>
+    <li>［数式］タブの［参照元のトレース］で、どのセルから値が来ているかを矢印で表示する</li>
+    <li>数式が長い場合は、引数ごとに部分的な数式を別のセルで試し、どこからエラーになるかを絞る</li>
+    <li>［数式］タブの［エラーチェック］を使うと、エラーの説明と修正の候補が表示されるので、内容を確認してから適用する</li>
+    <li>直したら、隣の行や合計セルまでエラーが解消したかを確認する</li>
+  </ol>
+</section>
+<section>
+  <h2>IFERRORで置き換えてよい場面・よくない場面</h2>
+  <p>IFERROR関数は、エラーになった場合に指定した値を表示する関数です。「分母がまだ入力されていないので割り算がエラーになる」のように、業務上起こり得ると分かっているエラーは、IFERRORで空白や0に置き換えて構いません。</p>
+  <p>一方で、#REF! のような「作りの誤り」を示すエラーまで一律に置き換えると、壊れた数式に気づけなくなります。IFERRORは「想定内のエラー」にだけ使い、想定外のエラーは種類を見て直す、という線引きが大切です。既存の表に後からIFERRORをかぶせるときも、まずエラーの種類を確認してからにしてください。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>エラー値の読み方が分かると、月次集計や共有ファイルでエラーが出たときに、自分で原因の当たりを付けられるようになります。「どの種類のエラーが、どのセルから出ているか」を伝えられるだけでも、詳しい人へ相談するときのやり取りが短くなります。</p>
+  <p>また、エラーを放置すると、そのセルを参照する合計や平均まで連鎖してエラーになります。早めに種類を見て切り分けることが、表全体を守ることにつながります。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>エラーが出ているセルを「値として貼り付け」て上書きするのは避けてください。見た目は直っても、元の数式と原因が失われ、後から検証できなくなります。直すときは、数式と参照先のどちらが原因かを確認してから、原因側を直します。</p>
+  <p>循環参照（数式が自分自身を参照している状態）はエラー値ではなく、警告メッセージとステータスバーの表示で知らされます。エラー値が出ていないのに計算結果がおかしい場合は、循環参照になっていないかも確認してください。</p>
+</section>
+<section class="points-box">
+  <h2>直す前のチェックリスト</h2>
+  <ul>
+    <li>エラーが出ているセルと、その数式が参照しているセルを特定したか</li>
+    <li>エラーを「直す」のか、「想定内として置き換える」のかを決めたか</li>
+    <li>元データを書き換える前に、ファイルのコピーを取ったか</li>
+    <li>エラーの種類（#で始まる表示）を正確に控えたか</li>
+    <li>そのエラーを参照している他の数式がないか（エラーが広がっていないか）を確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類（2026年12月3日確認）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-workday.html">解説：営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</a></li>
+      <li><a href="/excel/guide-if-ifs.html">解説：IF関数とIFS関数（条件で表示を切り替える）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

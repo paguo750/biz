@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>営業日を計算する関数｜WORKDAY・NETWORKDAYS・EOMONTHで納期と支払日を求める｜ビジぱぐ</title>
+<meta name="description" content="土日と祝日を除いて日付を数えるWORKDAYとNETWORKDAYS、月末日を求めるEOMONTH、曜日の番号を返すWEEKDAYの使い方を、納期計算と「月末締め・翌月末払い」の支払日計算の例で整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-workday.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="営業日を計算する関数｜WORKDAY・NETWORKDAYS・EOMONTHで納期と支払日を求める｜ビジぱぐ">
+<meta property="og:description" content="土日と祝日を除いて日付を数えるWORKDAYとNETWORKDAYS、月末日を求めるEOMONTH、曜日の番号を返すWEEKDAYの使い方を、納期計算と「月末締め・翌月末払い」の支払日計算の例で整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-workday.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</h1>
+  <p class="lead">「発注から10営業日後に納品」「今月の営業日はあと何日か」「月末締め・翌月末払いの支払日はいつか」。実務の日付計算は、カレンダーの日数ではなく営業日と月末を基準にすることがほとんどです。このページでは、営業日を前後に数えるWORKDAY、期間内の営業日数を数えるNETWORKDAYS、月末日を求めるEOMONTHを、祝日リストの用意の仕方から整理します。期間の長さを求めるDATEDIF（日付関数の使い方で解説）とは役割が違うので、使い分けも確認します。</p>
+</section>
+<section>
+  <h2>営業日の計算でできること</h2>
+  <p>営業日の計算には、方向の違う2つの問いがあります。1つは「ある日から営業日で何日後（前）はいつか」という日付を求める問い、もう1つは「2つの日付の間に営業日が何日あるか」という日数を求める問いです。前者はWORKDAY、後者はNETWORKDAYSが担当します。</p>
+  <p>あわせて、締め日や支払日の計算では「その月の末日」が必要になります。これはEOMONTHで求めます。曜日そのものを知りたいときはWEEKDAYを使います。この4つを組み合わせると、納期・支払日・工程表の日付まわりはほぼまかなえます。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>いずれの関数も、土曜日と日曜日を週末として扱い、第3引数（EOMONTHとWEEKDAYは除く）で指定した祝日を追加で除外します。週末が土日ではない職場向けに、週末の曜日を指定できるWORKDAY.INTLとNETWORKDAYS.INTLもあります。</p>
+  <ul>
+    <li>WORKDAY(開始日, 日数, [祝日])：開始日から、土日と祝日を除いて数えた「日数」分だけ後の日付を返します。日数に負の数を入れると前の日付になります</li>
+    <li>NETWORKDAYS(開始日, 終了日, [祝日])：開始日と終了日の間にある営業日の数を返します。開始日と終了日の両方を含めて数えます</li>
+    <li>EOMONTH(開始日, 月)：開始日の月から「月」で指定した数だけずらした月の末日を返します。0なら当月末、1なら翌月末、-1なら前月末です</li>
+    <li>WEEKDAY(シリアル値, [週の基準])：曜日を番号で返します。基準2を指定すると月曜日が1、日曜日が7になります</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（発注日から10営業日後の納期を求める）</h2>
+  <p>例として、発注日（A2）から10営業日後を納期として求めます。先に祝日リストを用意するのがポイントです。</p>
+  <ol>
+    <li>別のシート（または空いている列）に、その年の祝日の日付を1列に並べた「祝日リスト」を作る。年末年始や夏季休暇など会社独自の休業日も加える</li>
+    <li>結果を表示したいセルに「=WORKDAY(」と入力する</li>
+    <li>開始日のセル（A2）を指定し、「,10,」と続ける</li>
+    <li>祝日の範囲（例：祝日!$A$2:$A$20）を絶対参照で指定して、閉じ括弧を入力しEnterを押す</li>
+    <li>数式を下の行へコピーし、カレンダーで数えた結果と数件照合する</li>
+  </ol>
+</section>
+<section>
+  <h2>支払日を求める（月末締め・翌月末払いの例）</h2>
+  <p>「月末締め・翌月末払い」の支払日は、請求日（A2）に対して「=EOMONTH(A2,1)」で求められます。A2が月の途中の日でも、その翌月の末日が返ります。うるう年や月ごとの日数の違いも自動で処理されます。</p>
+  <p>ただし、末日が土日や祝日にあたる場合の扱いは、契約や社内ルールで「前営業日に寄せる」「翌営業日に寄せる」が決まっているはずです。前営業日に寄せるなら「=WORKDAY(EOMONTH(A2,1)+1,-1,祝日リスト)」とすると、末日以前で直近の営業日が返ります。ルールを確認せずに寄せ方を決めないでください。</p>
+  <ul>
+    <li>当月末を求めるだけなら「=EOMONTH(A2,0)」です。締め日の表示などに使います</li>
+    <li>「月末の最終営業日」は上記のWORKDAYとの組み合わせ、「月初の営業日」は「=WORKDAY(EOMONTH(A2,-1),1,祝日リスト)」で求められます</li>
+    <li>支払日を過ぎたかどうかは、TODAY関数と組み合わせて判定できます</li>
+  </ul>
+</section>
+<section>
+  <h2>WEEKDAYで曜日を判定する</h2>
+  <p>WEEKDAYは日付から曜日の番号を返します。「=WEEKDAY(A2,2)」なら月曜日が1、火曜日が2、…、日曜日が7です。番号が返るため、IF関数と組み合わせて「土日なら『休日』と表示する」、条件付き書式と組み合わせて「土日の行に色を付ける」といった処理に使えます。</p>
+  <p>基準を省略すると日曜日が1、土曜日が7になります。どちらを使うかで番号の意味が変わるため、数式を引き継いだときは基準の指定を必ず確認してください。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>納期管理では、見積書や発注書の「○営業日後」を自動で日付にできます。工程表では、開始日と営業日数から終了日を連動させておくと、開始がずれたときに後ろの日付も一緒にずれます。経理では、締め日・支払日の一覧を月ごとに自動生成でき、手作業の転記ミスが減ります。</p>
+  <p>NETWORKDAYSは、対応期限までの残り営業日の表示や、有給休暇を除いた実働日数の集計にも活きます。カレンダーを見ながら指で数えていた作業を、数式に置き換えるのが目的です。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>祝日リストは「その年の分」だけでは足りないことがあります。計算対象が年末年始をまたぐ場合は、前後の年の祝日も入れておいてください。また、祝日は年によって変わるため、リストは年ごとに更新する運用にしておくと安全です。</p>
+  <p>数え方の違いにも注意してください。WORKDAYは開始日を含めず翌日から数え、NETWORKDAYSは開始日と終了日の両方を含めます。同じ「10営業日」でも、どちらの関数で数えたかで1日ずれることがあります。取引先との約束がどちらの数え方かを確認し、結果はカレンダーで数件照合してから使ってください。結果が数値（シリアル値）で表示される場合は、セルの表示形式を日付に変えると日付として表示されます。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>祝日の一覧（範囲）を用意したか。会社独自の休業日も含めたか</li>
+    <li>「営業日で数える」のか「カレンダーの日数で数える」のか、約束の内容を確認したか</li>
+    <li>開始日そのものを数に含めるかどうか（WORKDAYは開始日の翌日から数えます）を確認したか</li>
+    <li>計算結果のセルに日付の表示形式を設定したか（数値のまま表示されることがあります）</li>
+    <li>カレンダーで手で数えた結果と、数件照合する準備ができているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support</a>「Excel 関数（機能別）での各関数の定義と分類（2026年12月3日確認）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-if-ifs.html">解説：IF関数とIFS関数（条件で表示を切り替える）</a></li>
+      <li><a href="/excel/guide-formula-errors.html">解説：数式エラーの読み方と直し方（エラー値の種類と切り分け）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
