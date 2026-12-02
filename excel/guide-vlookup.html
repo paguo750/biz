@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLOOKUP関数の使い方｜第4引数FALSEの意味と、XLOOKUPとの違い｜ビジぱぐ</title>
+<meta name="description" content="VLOOKUP関数の基本書式と4つの引数を、商品コードから商品名を引く例で解説します。第4引数を省略すると近似一致になる注意点、#N/Aなどのエラーの意味、後継のXLOOKUPとの使い分けまで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-vlookup.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="VLOOKUP関数の使い方｜第4引数FALSEの意味と、XLOOKUPとの違い｜ビジぱぐ">
+<meta property="og:description" content="VLOOKUP関数の基本書式と4つの引数を、商品コードから商品名を引く例で解説します。第4引数を省略すると近似一致になる注意点、#N/Aなどのエラーの意味、後継のXLOOKUPとの使い分けまで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-vlookup.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "VLOOKUP関数の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ VLOOKUP関数の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>VLOOKUP関数の使い方</h1>
+  <p class="lead">VLOOKUP関数は、コードや番号を手がかりに、別の表から対応する値を取り出す検索関数です。長く使われてきた定番で、既存のファイルでは今も多く使われています。基本の形と、つまずきやすい第4引数の扱いを押さえましょう。</p>
+</section>
+<section>
+  <h2>VLOOKUPでできること</h2>
+  <p>VLOOKUPは「検索値」を表の左端の列から探し、見つけた行について、指定した列番号の値を返す関数です。たとえば商品マスタの表で商品コードを検索値にすれば、その行の商品名や単価を取り出せます。</p>
+  <p>名前の「V」は Vertical（垂直）の略で、表を縦方向に検索するという意味です。Microsoft 365 や Excel 2021 以降では後継の XLOOKUP が用意されていますが、VLOOKUP は古いバージョンでも使えるため、既存ファイルの数式として今も広く残っています。受け取ったファイルを読むためにも、基本は押さえておく価値があります。</p>
+</section>
+<section>
+  <h2>基本の書式と引数</h2>
+  <p>書式は「=VLOOKUP(検索値, 範囲, 列番号, [検索の型])」です。第4引数「検索の型」は省略できますが、省略したときの扱いが実務上の落とし穴になるため、後述のとおり省略せずに指定するのが基本です。</p>
+  <ul>
+    <li>検索値：探したい値（商品コードや社員番号など）。セル参照で指定するのが基本です</li>
+    <li>範囲：検索値と取り出したい値を含む表全体。検索値は、この範囲の左端の列になければなりません</li>
+    <li>列番号：取り出したい値が、範囲の左端から数えて何列目にあるか。左端の列が 1 です</li>
+    <li>検索の型（省略可）：FALSE（0）＝完全一致、TRUE（1）＝近似一致。省略すると TRUE（近似一致）になります</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の手順（商品名を引く例）</h2>
+  <p>注文表の商品コード（セルB3）をもとに、商品マスタ（コードがF列、商品名がG列、単価がH列）から商品名を取り出す例で手順を見ます。取り出す商品名は、範囲の左端（F列）から数えて2列目です。</p>
+  <ol>
+    <li>商品名を表示したいセルを選択し、「=VLOOKUP(」と入力する</li>
+    <li>検索値として、商品コードのセル（B3）をクリックする</li>
+    <li>カンマを入力し、範囲として商品マスタ全体（$F$3:$H$100）をドラッグで選択する</li>
+    <li>カンマを入力し、列番号として「2」（商品名の列）を入力する</li>
+    <li>カンマを入力し、検索の型として「FALSE」を入力する</li>
+    <li>閉じかっこ「)」を入力して Enter を押す。完成形は =VLOOKUP(B3,$F$3:$H$100,2,FALSE) です</li>
+  </ol>
+</section>
+<section>
+  <h2>第4引数「検索の型」の注意点</h2>
+  <p>第4引数を省略すると TRUE（近似一致）として扱われます。近似一致は、検索値と完全に同じ値がなくても「検索値以下の最大の値」の行を返し、左端の列が昇順に並んでいることが前提です。コードを引く用途でこれが起きると、別の商品の名前が表示されるような、気づきにくい誤りにつながります。コードや番号を引くときは、必ず FALSE（完全一致）を指定してください。</p>
+  <p>FALSE を指定して値が見つからない場合は #N/A エラーになります。これはマスタへの登録漏れを知らせる合図でもあります。表示を整えたいときは IFERROR 関数と組み合わせて「未登録」などに置き換えます。なお、列番号が範囲の列数を超えると #REF!、1 未満だと #VALUE! になるため、エラーが出たらまず列番号と範囲の対応を確認してください。</p>
+</section>
+<section>
+  <h2>XLOOKUPとの違いと使い分け</h2>
+  <p>XLOOKUP は VLOOKUP の後継として用意された関数で、違いは主に3つあります。1つ目は取り出す列の位置で、VLOOKUP は検索する列より右側の値しか取り出せませんが、XLOOKUP は検索範囲と戻り配列を別々に指定するため、左側の列も取り出せます。2つ目は、列番号ではなく戻り配列を直接指定する形なので、表に列を挿入・削除しても結果がずれません。3つ目は省略時の一致方法で、XLOOKUP は既定が完全一致のため、第4引数のような落とし穴がありません。</p>
+  <p>使い分けの目安は、環境と相手です。自分の環境が Microsoft 365 または Excel 2021 以降で、新しく数式を作るなら XLOOKUP が無難です。一方、XLOOKUP は Excel 2016・2019 では使えないため、古いバージョンで開く可能性があるファイルや、すでにある VLOOKUP の数式を保守する場面では、VLOOKUP の知識がそのまま必要になります。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>典型的なのは、請求書や発注書で「コードを入力したら名称と単価が自動で入る」形を作る場面で、転記ミスによる金額の誤りを防ぎやすくなります。料金表との照合（単価が改定表と一致しているか）、社員番号から氏名・部署を引く名簿処理、支店コードから支店名を引く集計の下準備など、「キーで表同士をつなぐ」作業全般に使えます。</p>
+  <p>近似一致（TRUE）が役立つ場面もあります。たとえば「購入金額に応じて割引率を決める」ような段階表では、金額の区切りを左端の列に昇順で並べておけば、該当する区間の率を引けます。ただしその場合も、左端列の並びが崩れると結果が変わるため、段階表は専用の範囲として分けて管理するのが安全です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>第4引数に FALSE（完全一致）を指定したか（省略すると近似一致になります）</li>
+    <li>検索値の列が、範囲の左端に来ているか</li>
+    <li>列番号が、範囲の左端から数えた位置と合っているか</li>
+    <li>コピーしても範囲がずれないよう、範囲に $（絶対参照）を付けたか</li>
+    <li>入力直後に数行分を目視で照合し、別の行の値が返っていないか確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/functions/vlookup-function?ui=ja-JP&amp;rs=ja-JP&amp;ad=JP" target="_blank" rel="noopener">Microsoft Support</a>「VLOOKUP 関数の構文と引数（検索の型の既定値、#N/A・#REF!・#VALUE! の原因、絶対参照などのベストプラクティス）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/functions/xlookup-function?ui=ja-jp&amp;rs=ja-jp&amp;ad=jp" target="_blank" rel="noopener">Microsoft Support</a>「XLOOKUP 関数の構文と引数（VLOOKUP との違い：任意の方向の検索、既定で完全一致）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

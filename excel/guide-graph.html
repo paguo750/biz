@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>グラフの作り方｜棒グラフと折れ線グラフの基本と使い分け｜ビジぱぐ</title>
+<meta name="description" content="Excelのグラフの作り方を解説します。データの選び方、おすすめグラフと種類を直接選ぶ2つの手順、棒グラフ（縦棒）と折れ線グラフの使い分け、タイトルやデータ ラベルなどの仕上げの操作まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-graph.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="グラフの作り方｜棒グラフと折れ線グラフの基本と使い分け｜ビジぱぐ">
+<meta property="og:description" content="Excelのグラフの作り方を解説します。データの選び方、おすすめグラフと種類を直接選ぶ2つの手順、棒グラフ（縦棒）と折れ線グラフの使い分け、タイトルやデータ ラベルなどの仕上げの操作まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-graph.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "グラフの作り方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ グラフの作り方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>グラフの作り方</h1>
+  <p class="lead">グラフは、数値の大小や推移をひと目で伝えるための機能です。作り方自体は「データを選んで、種類を選ぶ」だけですが、棒グラフと折れ線グラフの使い分けを間違えると、意図と違う伝わり方をします。基本の手順と使い分けを押さえましょう。</p>
+</section>
+<section>
+  <h2>グラフでできること</h2>
+  <p>グラフは、表の数値を図の形にして、大小・推移・傾向を視覚的に伝える機能です。数字の羅列では読み取りに時間がかかる「どの項目が大きいか」「増えているのか減っているのか」といった関係を、ひと目で共有できます。</p>
+  <p>グラフは元のデータとつながっているため、表の数値を直せばグラフにも反映されます。月次資料のように数値が差し替わる文書では、表を更新するだけで図も追随するのが強みです。</p>
+</section>
+<section>
+  <h2>作る前のデータの整え方</h2>
+  <p>グラフがうまく作れるかどうかは、元データの形でほぼ決まります。項目名の列と数値の列が並んだ、ふつうの表の形になっていれば、そのまま範囲を選ぶだけで作成できます。</p>
+  <ul>
+    <li>見出し行（月、支店名、売上など）を付け、1行に1件の明細が並ぶ表の形にする</li>
+    <li>合計行や小計行は、原則としてグラフの範囲に含めない（合計だけ突出した棒になります）</li>
+    <li>項目（月や支店名など）の列と、数値の列がそろっているか確認する</li>
+    <li>途中に空白の行や列を入れない</li>
+  </ul>
+</section>
+<section>
+  <h2>作成の手順</h2>
+  <p>月別の売上表からグラフを作る流れです。種類を直接選ぶ方法と、迷ったときのおすすめグラフを使う方法があります。</p>
+  <p>なお、データを選択した状態で Alt キーを押しながら F1 キーを押すと、既定のグラフがその場で作成されます。急いで形だけ確認したいときには速い方法ですが、種類がデータに合っていないこともあるため、正式な資料では種類を選び直してください。</p>
+  <ol>
+    <li>グラフにしたい範囲を、見出し行を含めてドラッグで選択する</li>
+    <li>［挿入］タブを開く</li>
+    <li>種類を直接選ぶ場合は、グラフのグループで［縦棒/横棒グラフの挿入］や［折れ線/面グラフの挿入］などのボタンから種類を選ぶ</li>
+    <li>種類で迷う場合は［おすすめグラフ］をクリックし、候補をプレビューで見比べてから選んで［OK］をクリックする</li>
+    <li>シート上にグラフが作成される。位置と大きさはドラッグで調整できる</li>
+  </ol>
+</section>
+<section>
+  <h2>棒グラフと折れ線グラフの使い分け</h2>
+  <p>使い分けの目安は「比べたいなら棒グラフ、流れを見たいなら折れ線グラフ」です。たとえば支店別の今月の売上は縦棒、売上の月ごとの推移は折れ線が向いています。同じデータでも、伝えたいことが比較なのか推移なのかで選ぶ種類が変わります。</p>
+  <p>注意したいのは縦軸の扱いです。縦棒グラフで縦軸の開始値を 0 以外にすると、棒の長さの比率が実際の数値の比率とずれて、差が実際より大きく見えることがあります。比較を目的にするグラフでは、縦軸が 0 から始まっているかを確認してください。</p>
+  <ul>
+    <li>縦棒グラフ：項目同士の数値を比べる。横（項目）軸に支店名や商品名、縦（数値）軸に金額や件数を取る形で、「集合縦棒」が基本です</li>
+    <li>横棒グラフ：縦棒と同じく比較用。項目名が長いときや、項目が多いときに読みやすくなります</li>
+    <li>折れ線グラフ：時間の経過に伴う変化・推移を見る。月・四半期・年度など等間隔の項目で、傾向をつかむのに向いています</li>
+    <li>マーカー付き折れ線：折れ線に各データ点の印を付けた形。データの点数が少ないときに、個々の値を確認しやすくなります</li>
+  </ul>
+</section>
+<section>
+  <h2>仕上げの操作（タイトルと要素の追加）</h2>
+  <p>グラフを選択すると、リボンに［グラフのデザイン］と［書式］のタブが現れます。［グラフのデザイン］の［グラフ要素の追加］からは、グラフ タイトル、軸ラベル、データ ラベル（各点の数値表示）、凡例などの表示・非表示を切り替えられます。色や全体の雰囲気は、同じタブのグラフ スタイルのギャラリーからまとめて変更できます。</p>
+  <p>項目と系列の向きが意図と逆になったときは、［グラフのデザイン］の［行/列の切り替え］で入れ替えます。たとえば「月ごとに支店を比べたい」のに支店が横軸になっている場合は、ここで直します。また、グラフの種類自体を後から変えることもでき、［グラフのデザイン］の［グラフの種類の変更］から棒グラフと折れ線グラフを行き来できます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>月次報告では、売上の推移を折れ線グラフにすると「前月から増えたか、季節の波があるか」が文章より速く伝わります。支店別・商品別の実績比較は縦棒グラフが定番で、ピボットテーブルで集計した結果をそのままグラフ化すれば、集計と図の両方を一つの流れで作れます。</p>
+  <p>予算と実績のように2つの系列を並べるときも、棒グラフなら同じ軸で比べられます。グラフは「結論を先に目で見せる」ための道具なので、資料では数値の表と併せて置き、グラフで傾向をつかんでから表で正確な値を確認できる形にすると、読み手に親切です。</p>
+  <p>プレゼンの場面では、グラフだけを先に見せて結論を共有し、質問が出たら元の表で数値を答える、という進め方もできます。グラフと表を同じシートに置いておくと、その場で行き来できて説明が止まりません。</p>
+</section>
+<section class="points-box">
+  <h2>作る前のチェックリスト</h2>
+  <ul>
+    <li>見出し行を含めてデータ範囲を選んだか</li>
+    <li>比べたいのか（棒グラフ）、推移を見たいのか（折れ線グラフ）で種類を選んだか</li>
+    <li>グラフ タイトルが、内容の分かる表記になっているか</li>
+    <li>行と列の向きが意図どおりか（逆なら［行/列の切り替え］）</li>
+    <li>縦軸の目盛りが、差を実際より大きく見せる形になっていないか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/creating-charts-from-start-to-finish" target="_blank" rel="noopener">Microsoft Support</a>「最初から最後までグラフを作成する（データの選択、おすすめグラフからの作成手順、Alt＋F1 で即時作成）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/available-chart-types-in-office" target="_blank" rel="noopener">Microsoft Support</a>「Office で利用可能なグラフの種類（縦棒グラフ・折れ線グラフの説明と種類、複合グラフ）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
