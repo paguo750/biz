@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社内のAI活用ルールを作る進め方｜入力の線引き・承認フロー・記録の残し方｜ビジぱぐ</title>
+<meta name="description" content="社内でAI活用のルールを作る進め方を解説します。入力してよい情報の線引き、利用してよいサービスの範囲、対外発信に使う場合の承認フロー、利用記録の残し方、ルールの見直しまで、決める項目を手順として整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="社内のAI活用ルールを作る進め方｜入力の線引き・承認フロー・記録の残し方｜ビジぱぐ">
+<meta property="og:description" content="社内でAI活用のルールを作る進め方を解説します。入力してよい情報の線引き、利用してよいサービスの範囲、対外発信に使う場合の承認フロー、利用記録の残し方、ルールの見直しまで、決める項目を手順として整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-rules.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "社内のAI活用ルールを作る進め方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ 社内のAI活用ルールを作る進め方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
+  <h1>社内のAI活用ルールを作る進め方</h1>
+  <p class="lead">AI活用のルールは、禁止事項を並べるためではなく、「どこまでなら迷わず使えるか」を現場が判断できるようにするために作ります。このページでは、決める項目を、入力情報の線引き、承認フロー、記録の残し方を中心に、手順として整理します。注意点の一般論は「生成AIを仕事で使うときの注意点」のページで扱い、ここでは組織としての決め方に絞ります。</p>
+</section>
+<section>
+  <h2>ルール作りの手順</h2>
+  <p>ルールは、理想の形からではなく、現在の利用実態から作ります。誰が、どの用途で、どのサービスを使っているかを把握してから、決める項目を洗い出します。実態とかけ離れたルールは、守られないまま形だけ残る結果になりやすいためです。</p>
+  <ol>
+    <li>現在の利用実態（用途・サービス・使う人）を把握する</li>
+    <li>決める項目を洗い出す（サービスの範囲、入力の線引き、承認、記録）</li>
+    <li>入力の線引きを、具体例で書く</li>
+    <li>承認フローと、記録の形式を決める</li>
+    <li>周知し、迷ったときの相談先を明示する</li>
+    <li>サービスや体制の変化に合わせて、定期的に見直す</li>
+  </ol>
+</section>
+<section>
+  <h2>入力してよい情報の線引き</h2>
+  <p>線引きの原則は、機密情報・個人情報・取引先から受け取った情報を入力しないことです。ただし原則だけでは現場が判断できないため、「顧客名と未公表の数値は入れない」「公開済みの自社資料は入力してよい」のように、自組織の情報の区分に沿った具体例で書きます。</p>
+  <p>あわせて、業務で利用してよいサービスの範囲も決めます。個人のアカウントで業務利用してよいか、入力した情報がサービスの学習に使われる設定になっていないかといった点は、サービスの選定とセットで確認する項目です。</p>
+  <ul>
+    <li>入力しない情報の例：顧客・取引先に関する未公表の情報</li>
+    <li>入力しない情報の例：個人情報（氏名・連絡先など）</li>
+    <li>入力しない情報の例：未公表の計画・数値、取引先から受け取った資料</li>
+    <li>入力してよい情報の例：公開済みの自社資料、一般的な知識で足りる相談</li>
+  </ul>
+</section>
+<section>
+  <h2>承認フローと記録の残し方</h2>
+  <p>承認フローは、用途の段階で分けます。社内向けの下書きや下調べは本人の確認でよい一方、社外に出す文書や顧客への提出物は、作成者以外の確認を必須にする、という段階分けが基本です。用途ごとの確認の手順は、各用途のガイド（議事録・要約・翻訳など）の型と組み合わせて運用します。</p>
+  <p>記録は、後から「何に、どのサービスを使い、誰が確認したか」を説明できるようにするためのものです。項目は最小限に絞り、記録すること自体が負担にならない形式にします。</p>
+  <ul>
+    <li>記録の項目例：日付</li>
+    <li>記録の項目例：用途（何の成果物に使ったか）</li>
+    <li>記録の項目例：使用したサービス</li>
+    <li>記録の項目例：確認した人</li>
+  </ul>
+</section>
+<section>
+  <h2>周知と見直し</h2>
+  <p>ルールは、作ることより、現場に届いて使われることが本体です。文書を置くだけでなく、相談先（迷ったときに誰に聞くか）と、問題が起きたときの連絡手順をセットで周知します。</p>
+  <p>利用できるサービスや社内の体制は変わっていくため、ルールは定期的に見直す前提で作ります。総務省・経済産業省の「AI事業者ガイドライン」やデジタル庁のガイドラインでも、利用の体制と運用を整えることが求められており、見直しを含む運用までがルールの一部です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>線引きが決まると、現場が「これは入力してよいのか」と都度迷う時間が減り、使える場面では迷わず使えるようになります。ルールの価値は、制限することではなく、使ってよい範囲を明確にすることにあります。</p>
+  <p>ルールが土台にあると、用途ごとの進め方（このカテゴリの各ガイド）も運用に載せやすくなります。逆に、線引きがないまま利用だけが広がると、問題が起きたときに経緯を説明できません。実態の把握から始めることが、この進め方の出発点です。</p>
+</section>
+<section class="points-box">
+  <h2>決めておく項目のチェックリスト</h2>
+  <ul>
+    <li>業務で利用してよいサービス・環境の範囲を決めたか</li>
+    <li>入力してよい情報と、入力しない情報の線引きを、具体例で書いたか</li>
+    <li>対外発信・顧客提出物に使う場合の、確認者と承認の流れを決めたか</li>
+    <li>利用の記録（用途・使用したサービス・確認者）の残し方を決めたか</li>
+    <li>迷ったときの相談先と、問題が起きたときの連絡手順を決めたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/f8e1c3b8/20260612_resources_standard_guidelines_guideline_03.pdf" target="_blank" rel="noopener">デジタル庁</a>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（行政機関における生成AIの調達・利活用の体制と運用の整理。組織でルールを定める際の参考）」</li>
+    <li><a href="https://www.meti.go.JP/press/2024/04/20240419004/20240419004.html" target="_blank" rel="noopener">経済産業省・総務省</a>「「AI事業者ガイドライン（第1.0版）」を取りまとめました（AIの利用者を含む関係者ごとに、体制や運用面を含む指針の公表）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/">AI活用（カテゴリトップ）</a></li>
+      <li><a href="/ai/cards.html">AI活用 単語カード</a></li>
+      <li><a href="/ai/drill.html">AI活用 一問一答ドリル</a></li>
+      <li><a href="/ai/compare.html">AIサービス比較</a></li>
+      <li><a href="/ai/guide-prompt.html">解説：プロンプトの型</a></li>
+      <li><a href="/ai/guide-safety.html">解説：AI活用の注意点</a></li>
+      <li><a href="/ai/guide-ai-meeting.html">ガイド：AIで議事録を作る進め方</a></li>
+      <li><a href="/ai/guide-ai-writing.html">ガイド：AIで文章作成を補助する進め方</a></li>
+      <li><a href="/ai/guide-ai-summary.html">ガイド：AIで長い資料を要約する進め方</a></li>
+      <li><a href="/ai/guide-ai-research.html">ガイド：AIで調べものをする進め方</a></li>
+      <li><a href="/ai/guide-ai-brainstorm.html">ガイド：AIでアイデア出し・壁打ちをする進め方</a></li>
+      <li><a href="/ai/guide-ai-check.html">ガイド：AIの出力をチェックする手順</a></li>
+      <li><a href="/ai/guide-ai-translation.html">ガイド：AI翻訳を仕事で使う進め方</a></li>
+      <li><a href="/ai/guide-ai-spreadsheet.html">ガイド：表計算の作業をAIに手伝わせる進め方</a></li>
+      <li><a href="/ai/guide-ai-image.html">ガイド：画像生成AIを業務で使う考え方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：デジタル庁・経済産業省・総務省｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

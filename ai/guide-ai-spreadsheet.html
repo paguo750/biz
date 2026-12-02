@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表計算の作業をAIに手伝わせる進め方｜関数の相談の仕方と、結果を検算する手順｜ビジぱぐ</title>
+<meta name="description" content="表計算の作業をAIに手伝わせる進め方を解説します。表の構造を言葉で説明して関数や集計手順の提案を受ける相談の仕方、提案を小さい範囲で試す手順、結果を必ず自分で検算する確認の型まで整理しました。特定のサービスの推奨は行いません。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-spreadsheet.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="表計算の作業をAIに手伝わせる進め方｜関数の相談の仕方と、結果を検算する手順｜ビジぱぐ">
+<meta property="og:description" content="表計算の作業をAIに手伝わせる進め方を解説します。表の構造を言葉で説明して関数や集計手順の提案を受ける相談の仕方、提案を小さい範囲で試す手順、結果を必ず自分で検算する確認の型まで整理しました。特定のサービスの推奨は行いません。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-spreadsheet.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "表計算の作業をAIに手伝わせる進め方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ 表計算の作業をAIに手伝わせる進め方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
+  <h1>表計算の作業をAIに手伝わせる進め方</h1>
+  <p class="lead">AIは、関数の書き方や集計の手順を相談する相手として使えます。ただし、計算結果の正しさはAIの回答では担保されません。このページでは、表の構造を説明して提案を受ける相談の進め方と、結果を自分で検算する手順を整理します。指示の出し方の一般的な型は「プロンプトの基本の型」のページで扱います。</p>
+</section>
+<section>
+  <h2>役割分担：AIは相談役、計算と検算は自分で</h2>
+  <p>この使い方でAIが担うのは、「どの関数をどう組み合わせればよいか」「集計の手順をどう組み立てるか」という方法の提案です。実際の計算は表計算ソフトが行い、結果が正しいかの検算は人が行います。</p>
+  <p>逆に、数値データを貼り付けて「合計を出して」と頼む使い方は向きません。AIの計算は誤ることがあり、桁の大きい集計ほど誤りに気づきにくくなります。データそのものの集計はソフトに任せ、AIには方法を相談する、という線引きが前提です。</p>
+</section>
+<section>
+  <h2>進め方の手順</h2>
+  <p>相談の前に、やりたい集計を言葉で言える状態にします。「売上を月別に出したい」ではなく「A列の日付、B列の金額から、月ごとの合計を出したい」のように、列の意味と求める結果を具体化すると、提案の精度が上がります。</p>
+  <ol>
+    <li>やりたい集計を、言葉で具体的に整理する</li>
+    <li>表の構造（列の意味・行数の規模・データの例）を説明する</li>
+    <li>関数や集計手順の提案を受ける</li>
+    <li>数行の小さい範囲で試し、結果が想定どおりか見る</li>
+    <li>検算してから、対象の範囲全体に広げる</li>
+  </ol>
+</section>
+<section>
+  <h2>検算のやり方（ここが品質を決める）</h2>
+  <p>検算は、結果の数字を眺めることではなく、別の経路で同じ答えに行き着くかを確認する作業です。合計と内訳の一致、対象件数の一致は、最低限そろえる確認です。</p>
+  <p>空欄やエラー値、重複した行は、集計結果を静かにずらす原因になります。提案された手順をそのまま広げる前に、こうしたデータ側の前提をそろえておくことも、検算の一部です。</p>
+  <ul>
+    <li>合計の検算：内訳の合計と、全体の合計が一致するか</li>
+    <li>件数の検算：集計対象の行数が、元のデータの件数と合うか</li>
+    <li>クロスチェック：別の関数や並べ替え・絞り込みで、同じ結果になるか</li>
+    <li>端の確認：先頭・末尾の行、空欄やエラー値のある行がどう扱われたか</li>
+  </ul>
+</section>
+<section>
+  <h2>つまずいたときの相談の仕方</h2>
+  <p>エラーが出たり、想定と違う結果になったりした場合は、「何をしたくて、何を入れたら、どうなったか」をそのまま伝えて相談します。エラー表示の内容や、想定と違う行の例を具体的に示すと、原因の切り分けが進みます。</p>
+  <p>関数名や引数の書き方は、使うソフトやバージョンによって異なる場合があります。提案はそのまま信じず、小さい範囲で試してから使う前提にしてください。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>関数や集計方法を調べる時間は、「検索して試す時間」から「相談して試す時間」に置き換わります。特に、たまにしか行わない集計や、複数条件の集計では、方法のあたり付けが速くなります。</p>
+  <p>ただし、速くなるのは方法を探す工程だけです。検算の工程は省略できず、むしろ手順が速く組めるぶん、確認に時間を回す配分が前提になります。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>相談に使うのは表の構造とダミーの例で、実データ（個人情報・機密の数値）を入力していないか</li>
+    <li>やりたい集計を、言葉で具体的に言える状態にしたか</li>
+    <li>提案された関数を、まず数行の小さい範囲で試したか</li>
+    <li>結果を、別の方法や手計算で検算したか</li>
+    <li>空欄・エラー値・重複データの扱いを、先に決めたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/f8e1c3b8/20260612_resources_standard_guidelines_guideline_03.pdf" target="_blank" rel="noopener">デジタル庁</a>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（生成AIの活用場面と、最終確認は人が行うという役割分担の整理）」</li>
+    <li><a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2024/f55m8k0000003spo-att/f55m8k0000003svn.pdf" target="_blank" rel="noopener">独立行政法人情報処理推進機構（IPA）</a>「「テキスト生成AIの導入・運用ガイドライン」（産業サイバーセキュリティセンター中核人材育成プログラムの成果物。出力結果の確認など、導入・運用の手順の整理）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/">AI活用（カテゴリトップ）</a></li>
+      <li><a href="/ai/cards.html">AI活用 単語カード</a></li>
+      <li><a href="/ai/drill.html">AI活用 一問一答ドリル</a></li>
+      <li><a href="/ai/compare.html">AIサービス比較</a></li>
+      <li><a href="/ai/guide-prompt.html">解説：プロンプトの型</a></li>
+      <li><a href="/ai/guide-safety.html">解説：AI活用の注意点</a></li>
+      <li><a href="/ai/guide-ai-meeting.html">ガイド：AIで議事録を作る進め方</a></li>
+      <li><a href="/ai/guide-ai-writing.html">ガイド：AIで文章作成を補助する進め方</a></li>
+      <li><a href="/ai/guide-ai-summary.html">ガイド：AIで長い資料を要約する進め方</a></li>
+      <li><a href="/ai/guide-ai-research.html">ガイド：AIで調べものをする進め方</a></li>
+      <li><a href="/ai/guide-ai-brainstorm.html">ガイド：AIでアイデア出し・壁打ちをする進め方</a></li>
+      <li><a href="/ai/guide-ai-check.html">ガイド：AIの出力をチェックする手順</a></li>
+      <li><a href="/ai/guide-ai-translation.html">ガイド：AI翻訳を仕事で使う進め方</a></li>
+      <li><a href="/ai/guide-ai-image.html">ガイド：画像生成AIを業務で使う考え方</a></li>
+      <li><a href="/ai/guide-ai-rules.html">ガイド：社内のAI活用ルールを作る進め方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：デジタル庁・独立行政法人情報処理推進機構（IPA）｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
