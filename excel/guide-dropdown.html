@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プルダウン（ドロップダウンリスト）の作り方｜データの入力規則・元データの置き方・メッセージ設定｜ビジぱぐ</title>
+<meta name="description" content="Excelのプルダウン（ドロップダウンリスト）の作り方を解説します。データの入力規則の設定手順、元データの置き方（セル範囲・テーブル・名前付き範囲・カンマ区切り）、別シート参照、入力時メッセージとエラーメッセージのスタイル、項目の変更と削除まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-dropdown.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="プルダウン（ドロップダウンリスト）の作り方｜データの入力規則・元データの置き方・メッセージ設定｜ビジぱぐ">
+<meta property="og:description" content="Excelのプルダウン（ドロップダウンリスト）の作り方を解説します。データの入力規則の設定手順、元データの置き方（セル範囲・テーブル・名前付き範囲・カンマ区切り）、別シート参照、入力時メッセージとエラーメッセージのスタイル、項目の変更と削除まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-dropdown.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "プルダウン（ドロップダウンリスト）の作り方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ プルダウン（ドロップダウンリスト）の作り方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>プルダウン（ドロップダウンリスト）の作り方</h1>
+  <p class="lead">プルダウンは、セルに入力できる値をあらかじめ決めたリストからの選択制にする機能です。表記ゆれや入力ミスを防ぎ、後からの集計も崩れにくくなります。設定の入口は「データの入力規則」で、元データの置き方と、メッセージの設定まで含めて押さえましょう。</p>
+</section>
+<section>
+  <h2>プルダウンでできること</h2>
+  <p>プルダウン（ドロップダウンリスト）は、セルを選択したときに候補の一覧を表示し、その中から選んで入力できるようにする仕組みです。部署名・ステータス・都道府県のように「入る値が決まっている列」で使うと、入力が速くなるうえ、「営業部」と「営業」といった表記ゆれや、半角・全角の混在を防げます。</p>
+  <p>設定は［データ］タブの［データの入力規則］から行います。あわせて、セルを選んだときの案内（入力時メッセージ）と、リストにない値が入力されたときの扱い（エラーメッセージ）も同じダイアログで設定できます。以下、手順は Windows 版の画面を基準にしています。Mac 版・Web 版でも［データ］タブの［データの入力規則］が入口ですが、ダイアログの構成や項目名が一部異なります。</p>
+</section>
+<section>
+  <h2>元データの置き方（4つのパターン）</h2>
+  <p>元データは、原則として1列に縦に並べ、見出し行は範囲に含めません（見出しまで含めると、見出し自体が候補に表示されます）。置き場所は、プルダウンを設定するシートでも、別のシートでも構いません。入力用シートをすっきりさせたい場合は、元データ専用のシートに分けるのが定番です。そのシートを見せたくない場合は、シートを非表示にして保護することもできます。</p>
+  <p>迷ったら、増減の可能性があるリストはテーブル化が無難です。範囲内のセルを選んで Ctrl+T を押せば、その場でテーブルに変換できます。テーブルを参照しておけば、項目の追加・削除のたびに入力規則を直しに行く必要がなくなります。</p>
+  <ul>
+    <li>セル範囲：シート上に項目を縦に並べ、その範囲を参照する基本形。項目の増減が少ないリスト向きです</li>
+    <li>テーブル：項目の一覧を Excel のテーブルにしておく形。項目を追加・削除するとプルダウンへ自動で反映されるため、増減があるリスト向きです</li>
+    <li>名前付き範囲：項目の範囲に名前を付けて、その名前で参照する形。範囲の場所を意識せずに指定できます</li>
+    <li>カンマ区切りで直接入力：項目をダイアログに直接書き込む形。「はい,いいえ,おそらく」のように、各項目を半角カンマで区切り、スペースは入れません。項目が少なく、変わらないリスト向きです</li>
+  </ul>
+</section>
+<section>
+  <h2>作成の手順（セル範囲を参照する例）</h2>
+  <p>ステータス列に「未対応・対応中・完了」のプルダウンを作る例で手順を見ます。元データは別シートに縦に並べてあるものとします。</p>
+  <ol>
+    <li>元データを用意する。新しいシートに、プルダウンに表示したい項目を1列に縦に入力する（見出し行は候補に含めない）</li>
+    <li>プルダウンを配置したいセル（複数セルでもよい）を選択する</li>
+    <li>［データ］タブの［データの入力規則］をクリックする</li>
+    <li>［設定］タブの［入力値の種類］で［リスト］を選ぶ</li>
+    <li>［元の値］ボックスをクリックし、元データの範囲（項目のセル範囲）をシート上でドラッグして選択する</li>
+    <li>セルを空のままにできる場合は［空白を無視する］にチェックを入れる</li>
+    <li>［ドロップダウン リストから選択する］にチェックが入っていることを確認する</li>
+    <li>必要に応じて、次節の入力時メッセージとエラーメッセージを設定する</li>
+    <li>［OK］をクリックする。セルを選ぶと右側に ▼ が表示され、クリックすると候補から選べる</li>
+  </ol>
+</section>
+<section>
+  <h2>入力時メッセージ</h2>
+  <p>［入力時メッセージ］タブでは、セルが選択されたときに表示する案内を設定できます。「セルを選択したときに入力時メッセージを表示する」にチェックを入れ、タイトルとメッセージ（最大225文字）を入力します。「リストから選んでください」「該当がない場合は直接入力してください」といった案内を出しておくと、初めて触る人でも迷いにくくなります。</p>
+</section>
+<section>
+  <h2>エラーメッセージと3つのスタイル</h2>
+  <p>［エラーメッセージ］タブでは、リストにない値が入力されたときの扱いを決めます。「無効なデータが入力されたらエラーメッセージを表示する」にチェックを入れ、スタイルと、タイトル・メッセージを設定します。タイトルやメッセージを入力しない場合、エラー時には既定の文面（タイトルは「Microsoft Excel」、本文は「入力した値は正しくありません。ユーザーの設定によって、セルに入力できる値が制限されています。」）が表示されるため、使う人に理由を伝えたければ自分で書いておくほうが親切です。スタイルの違いは次の3つです。</p>
+  <ul>
+    <li>停止：リストにない値の入力を確定できません。表記を完全にそろえたい列向きです</li>
+    <li>注意：メッセージは出ますが、「はい」を選べばリストにない値も入力できます。例外を許したい列向きです</li>
+    <li>情報：メッセージは出ますが、そのまま入力できます。注意喚起だけしたい列向きです</li>
+  </ul>
+</section>
+<section>
+  <h2>項目の変更と、プルダウンの削除</h2>
+  <p>項目を変更したいときは、まず作り方を確認します。プルダウンのあるセルを選んで［データの入力規則］を開き、［設定］タブの［元の値］を見ると、参照の形（カンマ区切りの文字列か、セル範囲か、名前か、テーブル列か）が分かります。</p>
+  <p>テーブルを参照している場合は、テーブルの項目を追加・削除するだけで自動的に反映されます。セル範囲を参照している場合は、元データの末尾に項目を足したうえで、［元の値］の範囲を選び直します。名前付き範囲の場合は、項目を足してから［数式］タブの［名前の管理］で参照範囲を広げます。カンマ区切りで直接入力した場合は、［元の値］の文字列自体を書き換えます。いずれの場合も、同じ入力規則が設定されたセルが複数あるときは、ダイアログの「同じ入力規則が設定されたすべてのセルに変更を適用する」にチェックを入れると、まとめて更新できます。</p>
+  <p>プルダウン自体を削除するには、対象のセルを選択し、［データの入力規則］を開いて［設定］タブの［すべてクリア］をクリックし、［OK］をクリックします。入力済みの値は消えず、入力規則だけが外れます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>申請書や管理表の「ステータス」「部署」「区分」のような列にプルダウンを置くと、入力する人によって表記がぶれなくなります。表記がそろっていれば、ピボットテーブルや COUNTIF などでの集計結果もそのまま信用でき、「営業部」と「営業」を別々に数えてしまうような事故が起きません。</p>
+  <p>共有ファイルでは、入力時メッセージに「どれを選ぶか」の判断基準まで書いておくと、迷いによる誤選択が減ります。逆に、自由入力を残したい列にはエラーメッセージのスタイルを「注意」や「情報」にしておくと、例外ケースで作業が止まりません。厳しく止める列と、緩く案内する列を使い分けるのが実務的です。</p>
+  <p>元データを別シートに分けておくと、項目の差し替えが元データ側の編集だけで済みます。部署名や商品区分のように組織変更で変わるリストほど、入力規則の中に直接書き込まず、シート上の表として持っておく価値があります。</p>
+</section>
+<section class="points-box">
+  <h2>作る前のチェックリスト</h2>
+  <ul>
+    <li>リストの項目に、表記ゆれや重複がないか（集計の軸になるため）</li>
+    <li>元データの置き方を決めたか（項目が増減するならテーブル化が管理しやすい）</li>
+    <li>見出し行をリスト範囲に含めていないか</li>
+    <li>［ドロップダウン リストから選択する］にチェックが入っているか</li>
+    <li>リストにない入力を止めるかどうか（エラーメッセージのスタイル）を決めたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/create-a-drop-down-list" target="_blank" rel="noopener">Microsoft Support</a>「ドロップダウン リストを作成する（元データの用意とテーブル化、データの入力規則の設定手順、入力メッセージ最大225文字、エラーメッセージのスタイル「停止／注意・警告／情報」と既定の文面）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/add-or-remove-items-from-a-drop-down-list" target="_blank" rel="noopener">Microsoft Support</a>「ドロップダウン リストの項目を追加または削除する（元の値の4パターン：コンマ区切りリスト・セル範囲・名前付き範囲・テーブル列、テーブルは自動反映、名前の管理での範囲変更、「同じ入力規則が設定されたすべてのセルに変更を適用する」）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/remove-a-drop-down-list" target="_blank" rel="noopener">Microsoft Support</a>「ドロップダウン リストを削除する（セルを選んで［データの入力規則］の［すべてクリア］で入力規則を外す手順）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
