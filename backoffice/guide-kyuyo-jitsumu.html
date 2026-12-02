@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>給与計算の実務の流れ｜勤怠の締めから控除・支払い・納付までの月次手順｜ビジぱぐ</title>
+<meta name="description" content="給与計算の月次の実務手順を解説します。勤怠の締めと集計、支給額の計算、社会保険料・雇用保険料・住民税・所得税の控除のタイミング、給与明細の交付と支払い、保険料と源泉所得税の納付、賃金台帳の記録まで、1か月の流れを整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/backoffice/guide-kyuyo-jitsumu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="給与計算の実務の流れ｜勤怠の締めから控除・支払い・納付までの月次手順｜ビジぱぐ">
+<meta property="og:description" content="給与計算の月次の実務手順を解説します。勤怠の締めと集計、支給額の計算、社会保険料・雇用保険料・住民税・所得税の控除のタイミング、給与明細の交付と支払い、保険料と源泉所得税の納付、賃金台帳の記録まで、1か月の流れを整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/backoffice/guide-kyuyo-jitsumu.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "バックオフィス実務", "item": "https://biz.pug-o.jp/backoffice/"}, {"@type": "ListItem", "position": 3, "name": "給与計算の実務の流れ"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/backoffice/">バックオフィス実務</a> ＞ 給与計算の実務の流れ</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">バックオフィス実務｜実務ガイド</p>
+  <h1>給与計算の実務の流れ</h1>
+  <p class="lead">給与計算の構造が「総支給額−控除額＝差引支給額」だと分かったら（基礎のページ参照）、次は月次の進め方です。控除する保険料・税金ごとに「何月分を、いつ差し引き、いつ納めるか」のタイミングが決まっている点が、実務の要点になります。</p>
+</section>
+<section>
+  <h2>月次処理の全体の流れ</h2>
+  <p>給与計算の月次処理は、勤怠の締めから始まり、納付で終わります。支払日から逆算して、各工程の期限を決めておくのが実務の型です。</p>
+  <ol>
+    <li>勤怠を締め、時間外・休日・深夜の労働時間を集計する</li>
+    <li>支給額（基本給・手当・割増賃金）を計算する</li>
+    <li>控除額（社会保険料・雇用保険料・住民税・所得税）を計算する</li>
+    <li>差引支給額を確定し、給与明細を作成する</li>
+    <li>支払日に振り込み、賃金台帳に記録する</li>
+    <li>控除した保険料と税金を、それぞれの期限までに納める</li>
+  </ol>
+</section>
+<section>
+  <h2>控除のタイミング（何月分をいつ差し引くか）</h2>
+  <p>控除項目ごとに、対象となる月と差し引く月が異なります。ここを取り違えると、入社月や退社月の計算で漏れが出ます。</p>
+  <ul>
+    <li>健康保険料・厚生年金保険料：その月に支払う給与から、前月分を差し引くことができます（日本年金機構の案内）。このため入社月の給与では控除がなく、翌月の給与から始まる形になります。納付期限は、対象月の翌月末日です</li>
+    <li>雇用保険料：その月に支払われる賃金に対してかかり、その月の給与から控除します</li>
+    <li>住民税：市区町村から通知された年税額を、6月から翌年5月までの12回に分けて控除します（特別徴収）</li>
+    <li>所得税：給与を支払うたびに源泉徴収税額表で税額を求めて控除し、原則として翌月10日までに納付します</li>
+  </ul>
+</section>
+<section>
+  <h2>退社月の控除で注意する点</h2>
+  <p>社会保険料は、資格喪失日（退職日の翌日）が属する月の前月分までかかります。たとえば月末に退職した場合は喪失日が翌月1日になるため、退職月分まで保険料がかかり、月末の前日に退職した場合は前月分までで止まります。最終給与から控除すべき月数が変わるため、退職日が決まった時点で確認しておく項目です。</p>
+</section>
+<section>
+  <h2>支払いと給与明細の交付</h2>
+  <p>支払いは、賃金支払いの5原則（通貨・直接・全額・毎月1回以上・一定期日）に沿って行い、銀行振込は本人の同意を得て行います。給与を支払う際は、所得税法に基づく支払明細書（給与明細）を交付します。振込手続きには銀行の受付期限があるため、支払日から逆算して計算の締め切りを設定します。</p>
+</section>
+<section>
+  <h2>賃金台帳の記録と保存</h2>
+  <p>労働基準法では、賃金台帳を調製し、賃金の支払いの都度、氏名、性別、賃金の計算期間、労働日数、労働時間数、支給項目ごとの金額などを記入することとされています。保存期間は原則5年間とされ、当分の間は3年間とする経過措置があります。源泉徴収簿と兼ねて使う場合は、税法上の保存期間（7年）にも注意が必要です。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>確認は「前月からの変更点」から入ると漏れが減ります。入退社、扶養の異動、住所の変更（住民税の通知に影響します）、標準報酬月額の改定などを先に洗い出し、該当者を重点的に見ます。料率や税額表は年度で変わるため、年度替わりに必ず最新のものへ差し替えてください。個別の判断に迷う場合は、年金事務所、税務署、社会保険労務士などへの確認が前提です。</p>
+</section>
+<section class="points-box">
+  <h2>月次処理のチェックリスト</h2>
+  <ul>
+    <li>給与の締め日・支払日と、勤怠データの提出期限を決めたか</li>
+    <li>社会保険料は「前月分を当月の給与から控除し、翌月末日までに納付する」流れを確認したか</li>
+    <li>住民税は、市区町村の通知額を6月から翌年5月までの特別徴収で控除しているか</li>
+    <li>所得税は、その年の源泉徴収税額表と、納付期限（原則として翌月10日）を確認したか</li>
+    <li>計算結果を賃金台帳に記録し、保存しているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/20121121.html" target="_blank" rel="noopener">日本年金機構</a>「納付期限（健康保険・厚生年金保険料の納付期限は対象月の翌月末日であること、給与からは前月分の保険料を差し引くことができること）」</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2110.htm" target="_blank" rel="noopener">国税庁</a>「No.2110 事業主がしなければならない源泉徴収（給与支払時の源泉徴収と納付の仕組み）」</li>
+    <li><a href="https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyungyosei05.html" target="_blank" rel="noopener">厚生労働省</a>「賃金の支払方法に関する法律上の定め（労働基準法第24条の賃金支払いの五原則と、明細書の交付）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/backoffice/">バックオフィス実務（カテゴリトップ）</a></li>
+      <li><a href="/backoffice/cards.html">バックオフィス実務 単語カード</a></li>
+      <li><a href="/backoffice/guide-nenmatsu-chosei.html">ガイド：年末調整の基礎</a></li>
+      <li><a href="/backoffice/guide-shakai-hoken.html">ガイド：社会保険の基礎（健康保険・厚生年金）</a></li>
+      <li><a href="/backoffice/guide-kyuyo-keisan.html">ガイド：給与計算の基礎</a></li>
+      <li><a href="/backoffice/guide-seikyusho.html">ガイド：請求書と領収書の基礎</a></li>
+      <li><a href="/backoffice/guide-gensen.html">ガイド：源泉徴収の基礎</a></li>
+      <li><a href="/backoffice/guide-nenmatsu-jitsumu.html">ガイド：年末調整の実務の流れ</a></li>
+      <li><a href="/backoffice/guide-shakai-hoken-tetsuzuki.html">ガイド：入社・退社時の社会保険・雇用保険の手続き</a></li>
+      <li><a href="/backoffice/guide-shiharai-kanri.html">ガイド：請求書と支払いの管理</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：日本年金機構・国税庁・厚生労働省｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
