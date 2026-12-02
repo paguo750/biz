@@ -416,6 +416,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://biz.pug-o.jp/management/column-handover.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/management/column-manual.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/management/column-review.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/management/column-goal.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://biz.pug-o.jp/manners/</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
