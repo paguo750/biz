@@ -606,6 +606,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://biz.pug-o.jp/startup/guide-jigyo-keikaku.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/startup/guide-shikin-chotatsu.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/startup/guide-kojin-vs-hojin.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/startup/guide-kyoninka.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://biz.pug-o.jp/about/</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.5</priority>
