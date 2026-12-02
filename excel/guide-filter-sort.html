@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フィルターと並べ替えの使い方｜条件で抽出する手順と複数キー・色での並べ替え｜ビジぱぐ</title>
+<meta name="description" content="Excelのフィルターと並べ替えを解説します。オートフィルターの設定と条件の指定（数値・文字列・日付・色）、複数列の条件の組み合わせ、複数キーでの並べ替え、ユーザー設定リストによる独自の順序、そして行がずれる事故を防ぐ注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-filter-sort.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="フィルターと並べ替えの使い方｜条件で抽出する手順と複数キー・色での並べ替え｜ビジぱぐ">
+<meta property="og:description" content="Excelのフィルターと並べ替えを解説します。オートフィルターの設定と条件の指定（数値・文字列・日付・色）、複数列の条件の組み合わせ、複数キーでの並べ替え、ユーザー設定リストによる独自の順序、そして行がずれる事故を防ぐ注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-filter-sort.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "フィルターと並べ替えの使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ フィルターと並べ替えの使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>フィルターと並べ替えの使い方</h1>
+  <p class="lead">フィルターは「条件に合う行だけを表示する」、並べ替えは「行の順序を入れ替える」機能です。どちらも表の見方を変える基本操作ですが、並べ替えはやり方を間違えると、行と列の対応が崩れる事故につながります。条件の指定方法と、安全な手順を押さえましょう。</p>
+</section>
+<section>
+  <h2>フィルターと並べ替えでできること</h2>
+  <p>フィルターは、条件に合わない行を一時的に隠す機能です。データ自体は削除されず、条件を外せば元の表示に戻ります。並べ替えは、行そのものの順序を指定した列の値の順に入れ替えます。こちらはデータの並びが実際に変わるため、フィルターより慎重な扱いが必要です。</p>
+  <p>使い分けの目安は、「一部だけ見たい」ときはフィルター、「順序を整えたい」ときは並べ替えです。両方を組み合わせることも多く、たとえば「未入金の行だけを抽出して、期限の近い順に並べる」といった使い方をします。</p>
+</section>
+<section>
+  <h2>フィルターの設定と条件の指定</h2>
+  <p>フィルターは、見出し行のある表に対して設定します。設定後は、各見出しの右端に表示される矢印ボタンから条件を指定します。</p>
+  <ol>
+    <li>表の中のセルをどれか1つクリックする</li>
+    <li>［データ］タブの［フィルター］をクリックする（ショートカットは Ctrl＋Shift＋L）</li>
+    <li>条件を付けたい列の見出しにある矢印ボタンをクリックする</li>
+    <li>値の一覧から、表示したい値だけにチェックを入れる。または［数値フィルター］［テキストフィルター］［日付フィルター］から条件を選んで指定する</li>
+    <li>［OK］をクリックすると、条件に合う行だけが表示される</li>
+  </ol>
+  <ul>
+    <li>数値フィルター：指定の値より大きい／小さい、範囲内、上位10件（トップ10）、平均より上・下、など</li>
+    <li>テキストフィルター：指定の文字列を含む／で始まる／で終わる／等しい、など</li>
+    <li>日付フィルター：今日、今週、今月、四半期など、今日を基準にした相対的な指定ができる</li>
+    <li>色でフィルター：セルの色やフォントの色が付いている行だけを表示する</li>
+    <li>検索ボックス：値の一覧の上にある検索欄に文字を入れると、候補を絞り込んでからチェックできる</li>
+  </ul>
+</section>
+<section>
+  <h2>複数列の条件の組み合わせ</h2>
+  <p>複数の列に条件を付けると、「すべての列の条件に合う行」だけが残ります。たとえば支店の列で「東京」を選び、状態の列で「未入金」を選べば、東京支店の未入金だけが表示されます。</p>
+  <p>1つの列の中で2つの条件を組み合わせたい場合は、その列の［カスタム オートフィルター］を使います。「両方を満たす（AND）」か「どちらかを満たす（OR）」かを選べます。たとえば金額が「10,000以上」かつ「50,000以下」という範囲指定は、ANDで組み合わせます。</p>
+</section>
+<section>
+  <h2>並べ替えの手順（複数キー）</h2>
+  <p>並べ替えは、［データ］タブの［並べ替え］から条件を組み立てる方法が基本です。1つのキーで足りる場合は、列を選んで［昇順］［降順］のボタンを押すだけでもできますが、複数キーの指定や事故防止の確認はダイアログ側で行います。</p>
+  <ol>
+    <li>表の中のセルをどれか1つクリックする</li>
+    <li>［データ］タブの［並べ替え］をクリックする</li>
+    <li>「最優先されるキー」で、基準にする列、［並べ替えのキー］（セルの値が基本）、［順序］（昇順・降順）を指定する</li>
+    <li>2つ目の条件がある場合は［レベルの追加］をクリックし、次の列と順序を指定する（例：部署の昇順→金額の降順）</li>
+    <li>「先頭行を見出しとして使用する」にチェックが入っていることを確認して［OK］をクリックする</li>
+  </ol>
+  <ul>
+    <li>並べ替えのキーには、セルの値のほかに、セルの色・フォントの色・セルのアイコンも選べる（色を付けた行を上へ集める、といった使い方ができる）</li>
+    <li>月名・曜日や「大・中・小」のような独自の順序で並べたい場合は、［順序］の［ユーザー設定リスト］で順序を定義する</li>
+    <li>数値と文字列が混ざった列では、文字列として保存された数値が後ろに固まるなど、意図と違う並びになることがある</li>
+  </ul>
+</section>
+<section>
+  <h2>行がずれる事故を防ぐ注意点</h2>
+  <p>並べ替えで最も多い事故は、1列だけが並び替わって、他の列との対応が崩れることです。列の一部だけを選択した状態で並べ替えると、「選択範囲を拡張しますか」という確認が表示されます。ここでは必ず拡張する側を選んでください。表の中のセルを1つ選んだ状態から操作すれば、通常は表全体が対象になります。</p>
+  <p>フィルターで一部の行が隠れている状態にも注意が必要です。並べ替えや貼り付けの結果が、見えている行だけに影響する操作があります。「行番号が飛び飛びになっている＝隠れた行がある」状態かどうかを、操作前に確認してください。</p>
+  <p>また、並べ替えた順序は元に戻せません。元の順序に意味がある表（入力順の履歴など）では、作業前に連番の列を1列追加しておくと、その列で並べ替えて元の順序に復元できます。</p>
+</section>
+<section>
+  <h2>フィルターのクリアと再適用</h2>
+  <p>条件だけを外して全行を再表示するには、［データ］タブの［クリア］を使います。フィルターの矢印ボタン自体を消すには、［フィルター］をもう一度クリックします。両者は別操作なので、「条件は残して表示だけ戻したい」のか「フィルター自体をやめたい」のかで使い分けてください。</p>
+  <p>フィルターを付けたまま元データを修正した場合は、結果が自動では変わらないことがあります。［並べ替えとフィルター］グループの［再適用］をクリックすると、現在の条件で抽出をやり直せます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>請求一覧から未入金だけを抽出する、タスク表を期限の近い順に並べる、名簿を部署→氏名の順に整える、といった日常の確認作業が主な使いどころです。抽出した行の合計が見たい場合は SUBTOTAL 関数、切り口ごとの集計が欲しい場合はピボットテーブルと組み合わせると、役割分担が明確になります（関連ガイド参照）。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>表に見出し行があり、途中に空白行・空白列がないか</li>
+    <li>並べ替えの範囲が、表全体に広がっているか（1列だけの並べ替えは行ずれの原因になります）</li>
+    <li>フィルターの条件が、数値・文字列・日付のどれで判定される列か把握したか</li>
+    <li>いま、フィルターで隠れている行がないか（行番号が飛び飛び・青字になっていないか）</li>
+    <li>元の並び順に戻す必要があるデータか（必要なら、先に連番の列を用意したか）</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/filter-data-in-a-range-or-table-in-excel" target="_blank" rel="noopener">Microsoft Support</a>「Excel で範囲またはテーブルのデータをフィルター処理する（オートフィルターの適用、テキスト・数値フィルター、再適用とクリア）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/sort-data-in-a-range-or-table-in-excel" target="_blank" rel="noopener">Microsoft Support</a>「Excel の範囲または表のデータを並べ替える（複数列の並べ替え、色やアイコンでの並べ替え、ユーザー設定リスト）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

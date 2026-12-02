@@ -121,6 +121,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://biz.pug-o.jp/excel/guide-pivot-advanced.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-filter-sort.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-chart-types.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/excel/guide-pdf-print.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://biz.pug-o.jp/excel/guide-absolute-reference.html</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>

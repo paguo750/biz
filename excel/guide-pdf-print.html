@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelのPDF化と複数シートの印刷｜ブック全体をまとめて出力する手順と注意点｜ビジぱぐ</title>
+<meta name="description" content="ExcelのPDF化と複数シート出力の手順を解説します。エクスポートと名前を付けて保存の2つの方法、オプションでの発行対象（ブック全体・選択したシート・選択範囲）の指定、複数シートをまとめて印刷・PDF化する方法、シートのグループ化の注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-pdf-print.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="ExcelのPDF化と複数シートの印刷｜ブック全体をまとめて出力する手順と注意点｜ビジぱぐ">
+<meta property="og:description" content="ExcelのPDF化と複数シート出力の手順を解説します。エクスポートと名前を付けて保存の2つの方法、オプションでの発行対象（ブック全体・選択したシート・選択範囲）の指定、複数シートをまとめて印刷・PDF化する方法、シートのグループ化の注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-pdf-print.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "ExcelのPDF化と複数シートの印刷・出力"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ ExcelのPDF化と複数シートの印刷・出力</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>ExcelのPDF化と複数シートの印刷・出力</h1>
+  <p class="lead">印刷設定の基本編では、1枚のシートをきれいに印刷する設定を扱いました。このページでは、その先の「PDFにして渡す」「複数シートをまとめて1つの文書にする」手順を扱います。PDFは印刷設定をもとに作られるため、設定ができていないシートはPDFでも同じように崩れます。出力の手順と、シートごとの確認ポイントを押さえましょう。</p>
+</section>
+<section>
+  <h2>PDF化の2つの方法</h2>
+  <p>ExcelからPDFを作る方法は2つあり、どちらでも同じPDFができます。専用のソフトやアドインは不要です。</p>
+  <ol>
+    <li>方法1（エクスポート）：［ファイル］タブ→［エクスポート］→［PDF/XPS ドキュメントの作成］→［PDF/XPS の作成］をクリックする</li>
+    <li>ファイル名と保存場所を指定する</li>
+    <li>必要に応じて［オプション］で発行対象やページ範囲を指定する（次節）</li>
+    <li>［発行］をクリックすると、PDFが作成される</li>
+    <li>方法2（名前を付けて保存）：［ファイル］タブ→［名前を付けて保存］で、ファイルの種類に［PDF (*.pdf)］を選んで保存しても同じ結果になる</li>
+  </ol>
+  <ul>
+    <li>最適化の選択肢：印刷品質を優先する場合は［標準（オンライン発行および印刷）］、ファイルサイズを優先する場合は［最小サイズ（オンライン発行）］を選ぶ</li>
+    <li>「発行後にファイルを開く」にチェックを入れておくと、作成直後にPDFが開き、その場で仕上がりを確認できる</li>
+  </ul>
+</section>
+<section>
+  <h2>発行対象の指定（オプション）が要所</h2>
+  <p>PDF化で最も多いつまずきが、「1シート分しかPDFになっていない」ことです。既定では、表示中（選択中）のシートだけが発行対象になります。複数シートを1つのPDFにまとめたいときは、［オプション］を開いて発行対象を切り替えます。</p>
+  <ul>
+    <li>選択したシート：選択中のシートだけを出力する（既定）</li>
+    <li>ブック全体：ブック内のすべてのシートを、1つのPDFに続けて出力する</li>
+    <li>選択範囲：あらかじめ選択したセル範囲だけを出力する</li>
+    <li>ページ範囲：出力するページ番号の範囲を指定する</li>
+  </ul>
+</section>
+<section>
+  <h2>複数シートをまとめて印刷する</h2>
+  <p>印刷でも考え方は同じです。印刷画面の［設定］で［ブック全体を印刷］を選ぶか、先にシートを選択しておきます。シート見出しを複数選ぶ方法は、必要なシートだけを対象にしたいときに使います。</p>
+  <ol>
+    <li>1つ目のシート見出しをクリックする</li>
+    <li>Ctrlキーを押しながら、対象にしたい他のシート見出しをクリックする（連続した範囲は、Shiftキーを押しながら末尾の見出しをクリック）</li>
+    <li>シートがグループ化された状態で［ファイル］タブ→［印刷］を開く</li>
+    <li>プレビューで、対象シートすべてのページが並んでいることを確認する</li>
+    <li>両面印刷や部数などは、この画面の［設定］とプリンターのプロパティで指定する。1部ごとにそろえて出す場合は［部単位で印刷］を選ぶ</li>
+    <li>印刷が終わったら、シート見出しを右クリックして［シートのグループ解除］を行う</li>
+  </ol>
+</section>
+<section>
+  <h2>シートのグループ化で気をつけること</h2>
+  <p>複数シートを選択した状態（グループ化）は、印刷とPDF化では便利ですが、そのまま編集すると危険です。グループ化中にセルへ入力や書式変更を行うと、選択中のすべてのシートに同じ変更が入ります。出力が終わったら、必ずグループ解除してください。グループ化されているかどうかは、タイトルバーに「グループ」と表示されることで確認できます。</p>
+</section>
+<section>
+  <h2>PDF化・複数シート出力の注意点</h2>
+  <p>ページ設定（向き・余白・拡大縮小・改ページ）はシートごとに保持されます。ブック全体をPDFにすると、シートごとに体裁がバラバラなまま1つの文書になります。出力前に、シートごとにプレビューを確認してください。設定の直し方は印刷設定の基本編（関連ガイド）で扱っています。</p>
+  <p>非表示にしたシートは、印刷・PDFの対象になりません。「出ていないシートがある」ときは、非表示になっていないかを確認してください。逆に、作業用シートを出力量から外したいときは、非表示にするか、発行対象を「選択したシート」にして必要なシートだけを選ぶ方法が確実です。</p>
+  <p>また、Microsoftの案内では、スプレッドシートをPDFに変換すると、シート内の内部リンクは変換の過程で失われるとされています。リンクでシート間を移動する前提の資料は、PDFではその動きが再現されません。数式も計算結果の値として固定されるため、渡す前の数値の確定も合わせて確認してください。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>月次資料のように「集計シート＋明細シート」で構成されるブックは、ブック全体を1つのPDFにまとめて送ると、受け取る側がファイル1つで全体を確認できます。逆に、請求書のように特定のシートだけを渡す場合は、発行対象を「選択したシート」にして、作業用シートや内部向けの数値が混ざらないようにします。PDFは「相手の環境でも同じ見た目で表示される」ことが目的なので、発行後に自分で開いて全ページを確認するところまでを手順に含めてください。</p>
+</section>
+<section class="points-box">
+  <h2>出力前のチェックリスト</h2>
+  <ul>
+    <li>各シートの印刷設定（印刷範囲・タイトル行・改ページ）が済んでいるか</li>
+    <li>発行対象（ブック全体／選択したシート／選択範囲）を間違えていないか</li>
+    <li>出力したくないシート（作業用・メモ用のシート）が含まれていないか</li>
+    <li>シートをグループ化したまま編集していないか（複数シートが同時に書き換わります）</li>
+    <li>発行したPDFを実際に開いて、全ページを確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/office/d85416c5-7d77-4fd6-a216-6f4bf7c7c110" target="_blank" rel="noopener">Microsoft Support</a>「Office デスクトップ アプリで PDF または XPS に保存または変換する（ExcelのPDF保存手順、オプションでの発行対象の指定、内部リンクに関する注意）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

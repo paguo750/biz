@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>円グラフと複合グラフの使い方｜構成比の見せ方と第2軸を使うときの注意点｜ビジぱぐ</title>
+<meta name="description" content="Excelの円グラフと複合グラフを解説します。構成比を見せる円グラフが向く条件と向かない場面、補助縦棒付き円グラフとドーナツグラフの使い分け、棒グラフと折れ線グラフを組み合わせる複合グラフと第2軸の設定手順、誤解を招かない作り方まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-chart-types.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="円グラフと複合グラフの使い方｜構成比の見せ方と第2軸を使うときの注意点｜ビジぱぐ">
+<meta property="og:description" content="Excelの円グラフと複合グラフを解説します。構成比を見せる円グラフが向く条件と向かない場面、補助縦棒付き円グラフとドーナツグラフの使い分け、棒グラフと折れ線グラフを組み合わせる複合グラフと第2軸の設定手順、誤解を招かない作り方まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-chart-types.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "円グラフと複合グラフの使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 円グラフと複合グラフの使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>円グラフと複合グラフの使い方</h1>
+  <p class="lead">基本編では棒グラフと折れ線グラフを扱いました。このページでは、「全体に対する割合」を見せる円グラフと、単位の違う2つの系列を1枚に収める複合グラフ（第2軸）を扱います。どちらも便利な反面、使い方を間違えると読み手に誤解を与えやすい種類です。向く場面と注意点を押さえましょう。</p>
+</section>
+<section>
+  <h2>円グラフが向く場面・向かない場面</h2>
+  <p>円グラフは、1つの系列の内訳を「全体を100としたときの割合」で見せるためのグラフです。Microsoftの案内でも、円グラフが適するのは「データ系列が1つだけ」「0以下の値がない」「項目数が7つ以下」の場合とされています。</p>
+  <ul>
+    <li>向く場面：費目別の支出構成、売上の商品カテゴリ別構成比など、合計に意味がある内訳を見せるとき</li>
+    <li>向かない場面：月ごとの推移（折れ線グラフの担当）、項目が10個以上ある内訳、数％差の僅差を比べたいとき（円の角度では読み取りにくい）</li>
+    <li>合計が全体にならないデータ（複数回答のアンケート結果など）は、割合の前提が崩れるため円グラフにしない</li>
+  </ul>
+</section>
+<section>
+  <h2>円グラフの作り方と仕上げ</h2>
+  <p>データは「項目名の列＋数値の列」の1系列だけを用意します。項目はあらかじめ大きい順に並べ替えておくと、円の並びが読みやすくなります。</p>
+  <ol>
+    <li>見出しを含めて、項目名と数値の範囲を選択する</li>
+    <li>［挿入］タブの［円またはドーナツ グラフの挿入］をクリックし、［円］を選ぶ</li>
+    <li>グラフを選択し、［グラフのデザイン］タブの［グラフ要素の追加］→［データ ラベル］で、パーセンテージ表示を追加する</li>
+    <li>凡例とデータラベルを見比べて、項目と割合の対応が追えるか確認する</li>
+  </ol>
+</section>
+<section>
+  <h2>補助円・補助縦棒付き円グラフとドーナツグラフ</h2>
+  <p>小さい項目が多い場合は、［補助縦棒付き円グラフ］や［補助円グラフ付き円グラフ］が使えます。小さい項目群を「その他」として本体の円から切り出し、その内訳を横の補助グラフで見せる形です。切り出す項目の範囲は、グラフの書式設定で調整できます。</p>
+  <p>ドーナツグラフは、円グラフの中央が空いた形です。中央の余白に合計値やタイトルを置けるほか、複数の系列を同心円で重ねられる点が円グラフと異なります。ただし系列が増えると読み取りは難しくなるため、実務では1系列で使うことが多い種類です。</p>
+</section>
+<section>
+  <h2>複合グラフと第2軸の考え方</h2>
+  <p>複合グラフは、棒グラフと折れ線グラフのように、種類の違う系列を1つのグラフに重ねたものです。代表例は「売上金額は棒グラフ、受注件数や構成比は折れ線」という組み合わせです。</p>
+  <p>ここで問題になるのが軸です。金額（数百万円単位）と件数（数十件単位）を同じ縦軸で描くと、小さい方の系列が軸の底に張り付いて読めなくなります。そこで、小さい方の系列を右側の別の縦軸（第2軸）で描きます。第2軸は「単位や桁が違う系列を、同じ画面で読めるようにする」ための仕組みです。</p>
+  <ol>
+    <li>見出しを含めて、項目・系列の範囲を選択する</li>
+    <li>［挿入］タブの［複合グラフの挿入］をクリックし、［ユーザー設定の複合グラフを作成する］を選ぶ</li>
+    <li>系列ごとにグラフの種類を指定する（金額は集合縦棒、件数は折れ線、など）</li>
+    <li>単位や桁が違う系列の［第 2 軸］にチェックを入れる</li>
+    <li>［OK］をクリックし、左右の軸と系列の対応を確認する</li>
+  </ol>
+</section>
+<section>
+  <h2>後から複合グラフに変える・第2軸を足す</h2>
+  <p>すでに通常のグラフを作ってある場合は、作り直さなくても変更できます。グラフを選んで［グラフのデザイン］タブの［グラフの種類の変更］を開き、左の一覧で［組み合わせ］を選ぶと、系列ごとの種類と第2軸の有無を設定し直せます。</p>
+  <p>単独の系列だけを第2軸へ移すこともできます。対象の系列を選んで［選択対象の書式設定］を開き、［系列のオプション］の［使用する軸］で［第 2 軸］を選ぶ方法です。</p>
+</section>
+<section>
+  <h2>誤解を招かない作り方</h2>
+  <p>第2軸のあるグラフは、左右の目盛りの取り方しだいで印象が変わります。どちらの軸がどの系列のものか、軸ラベルに単位まで書いて明示してください。軸ラベルがない第2軸グラフは、読み手が数値を取り違える典型的なパターンです。</p>
+  <p>円グラフは3-Dにしないことが原則です。手前の扇形が実際より大きく見え、比率がゆがんで伝わります。扇形の切り離し（引き出し）も、強調したい1つだけにとどめます。どちらのグラフでも、正確な数値は表と併記し、グラフは傾向と構成をつかむために使う、という役割分担は基本編と同じです。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>円グラフは、経費の費目別構成や、売上に占めるカテゴリ別の割合を役員報告などで見せる場面に向きます。複合グラフは、月次の売上金額（棒）と受注件数（折れ線・第2軸）のように、「金額と件数の動きを並べて見たい」月次資料で使われます。どちらも、棒・折れ線の基本編と組み合わせて、伝えたい内容から種類を選ぶのが手順です。</p>
+</section>
+<section class="points-box">
+  <h2>作る前のチェックリスト</h2>
+  <ul>
+    <li>円グラフの項目数が多すぎないか（目安は7つ以下。細かい項目は「その他」にまとめたか）</li>
+    <li>円グラフの数値が、合計すると全体になる1系列のデータか（マイナスや0が混ざっていないか）</li>
+    <li>複合グラフで第2軸を使う理由（単位や桁が違う）がはっきりしているか</li>
+    <li>左右どちらの軸がどの系列に対応するか、軸ラベルで明示したか</li>
+    <li>円グラフを3-Dにしていないか（比率がゆがんで見えます）</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/add-a-pie-chart" target="_blank" rel="noopener">Microsoft Support</a>「円グラフを追加する（円グラフ用のデータの条件、補助円グラフ付き円グラフ・補助縦棒グラフ付き円グラフ）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

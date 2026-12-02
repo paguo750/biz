@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ピボットテーブルの応用｜日付のグループ化・スライサー・ピボットグラフの使い方｜ビジぱぐ</title>
+<meta name="description" content="ピボットテーブルの応用機能を解説します。日付や数値をまとめるグループ化、ボタンで絞り込むスライサー、集計結果をそのまま図にするピボットグラフ、元データをテーブル化して更新範囲を自動で広げる方法まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-pivot-advanced.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="ピボットテーブルの応用｜日付のグループ化・スライサー・ピボットグラフの使い方｜ビジぱぐ">
+<meta property="og:description" content="ピボットテーブルの応用機能を解説します。日付や数値をまとめるグループ化、ボタンで絞り込むスライサー、集計結果をそのまま図にするピボットグラフ、元データをテーブル化して更新範囲を自動で広げる方法まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-pivot-advanced.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</h1>
+  <p class="lead">基本編で作ったピボットテーブルには、実務の資料づくりを楽にする応用機能が3つあります。日付を月・四半期にまとめる「グループ化」、クリックで絞り込む「スライサー」、集計と連動する「ピボットグラフ」です。あわせて、元データの行が増えても集計範囲が自動で広がる下準備も押さえましょう。</p>
+</section>
+<section>
+  <h2>応用機能でできること</h2>
+  <p>基本編では、フィールドの配置、集計方法の変更、データの更新までを扱いました。応用編で足すのは「まとめる（グループ化）」「絞り込む（スライサー）」「図にする（ピボットグラフ）」の3機能です。</p>
+  <p>いずれも元データそのものは変更されません。集計の見せ方だけが変わるため、試して合わなければ戻す、という使い方ができます。</p>
+</section>
+<section>
+  <h2>日付や数値をグループ化する</h2>
+  <p>グループ化は、ピボットテーブル内の項目を一定の単位でまとめる機能です。日付なら月・四半期・年、数値なら金額帯や年齢層のような階級にまとめられます。日次の明細をそのまま並べると行が多すぎて読めない、というときに使う機能です。</p>
+  <ol>
+    <li>ピボットテーブル内の、日付が表示されているセルをどれか1つ右クリックする</li>
+    <li>［グループ化］を選ぶ</li>
+    <li>［基準］で単位を選ぶ（日、月、四半期、年など。複数を同時に選ぶこともできる）</li>
+    <li>必要に応じて、［開始の値］と［末尾の値］で対象期間を調整する</li>
+    <li>［OK］をクリックすると、選んだ単位でまとまった集計になる</li>
+  </ol>
+  <ul>
+    <li>数値のグループ化：金額や年齢などの数値セルで同じ操作をすると、開始値・終了値・間隔を指定して階級分けができる</li>
+    <li>項目の手動グループ化：文字列の項目は、Ctrlキーを押しながら複数選択して右クリック→［グループ化］で、任意の組み合わせを1つのグループにできる。グループ名は後から編集できる</li>
+    <li>解除：グループ内のセルを右クリックして［グループ化の解除］を選ぶ</li>
+  </ul>
+</section>
+<section>
+  <h2>グループ化できないときの確認点</h2>
+  <p>日付のグループ化でつまずく原因の多くは、元データ側にあります。日付の列に、文字列として入力された日付、空白セル、文字のメモが混ざっていると、グループ化ができません。元データの該当列を整えてから、ピボットテーブルを［更新］して、もう一度試してください。</p>
+  <p>最近のExcelでは、日付フィールドを行や列に入れると、年・四半期・月へ自動でグループ化されることがあります。フィールド一覧に「年」「四半期」といった項目が増えていたら、それが自動グループ化された状態です。単位を変えたい場合は、上記の手順で設定し直します。</p>
+</section>
+<section>
+  <h2>スライサーでボタン絞り込み</h2>
+  <p>スライサーは、絞り込みの条件をボタンとしてシート上に置く機能です。フィルターエリアと違い、「いま何で絞り込んでいるか」が常に目で見えるため、資料を受け取る側にも状態が伝わります。</p>
+  <ol>
+    <li>ピボットテーブル内のセルをどれか1つクリックする</li>
+    <li>［ピボットテーブル分析］タブの［スライサーの挿入］をクリックする</li>
+    <li>ボタンにしたいフィールド（支店、商品など）にチェックを入れて［OK］をクリックする</li>
+    <li>スライサー上のボタンをクリックすると、その項目だけに絞り込まれる</li>
+    <li>複数選ぶときは、スライサー右上の［複数選択］ボタンを押すか、Ctrlキーを押しながらクリックする</li>
+    <li>絞り込みをやめるときは、スライサー右上の［フィルターのクリア］をクリックする</li>
+  </ol>
+</section>
+<section>
+  <h2>スライサーを複数のピボットテーブルで共有する</h2>
+  <p>同じ元データから作ったピボットテーブルが複数ある場合、1つのスライサーを［レポート接続］で複数に接続できます。たとえば「支店別売上」と「支店別件数」の2つの集計を、1つの支店ボタンで同時に切り替える、といった使い方ができます。接続できるのは、同じデータソースを共有するピボットテーブル同士に限ります。</p>
+</section>
+<section>
+  <h2>ピボットグラフで集計を図にする</h2>
+  <p>ピボットグラフは、ピボットテーブルの集計結果をそのままグラフにしたものです。作り方は、ピボットテーブル内のセルを選んで［ピボットテーブル分析］タブの［ピボットグラフ］をクリックし、種類を選ぶだけです。</p>
+  <p>通常のグラフとの違いは、元のデータが「元の表」ではなく「ピボットテーブル」であることです。スライサーやフィルターで集計を絞り込むとグラフも連動して変わります。逆に、グラフ側で項目の展開・折りたたみを操作すると、ピボットテーブル側も連動するため、資料の見せ方を固定したい場合は操作に注意してください。グラフの種類の選び方自体は、通常のグラフと同じ考え方です。</p>
+</section>
+<section>
+  <h2>元データをテーブル化して更新を楽にする</h2>
+  <p>ピボットテーブルの弱点は、元データに行を追加しても、集計の対象範囲が自動では広がらないことです。更新のたびに［データ ソースの変更］で範囲を選び直す手間は、元データを「テーブル」にしておくと解消できます。</p>
+  <ol>
+    <li>元データの範囲内のセルをどれか1つクリックする</li>
+    <li>［挿入］タブの［テーブル］をクリックする</li>
+    <li>範囲が正しいことと、「先頭行をテーブルの見出しとして使用する」にチェックが入っていることを確認して［OK］をクリックする</li>
+    <li>ピボットテーブルを作り直すか、［データ ソースの変更］で参照先をテーブル名に切り替える</li>
+    <li>以後は、テーブルの末尾に行を追加すれば範囲が自動で広がり、ピボットテーブルは［更新］だけで新しい行を含む</li>
+  </ol>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>日次の売上明細から月別・四半期別の推移表を作る作業は、グループ化を使えば明細を加工せずに済みます。元データをテーブル化しておけば、翌月分の明細を貼り足して更新するだけで、同じ集計表が維持できます。</p>
+  <p>会議資料では、スライサーで支店や商品を切り替えながらピボットグラフを見せる使い方ができます。「支店Aだけではどうか」という質問にも、その場で切り替えて答えられます。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>日付の列に、文字列のままの日付や空白が混ざっていないか（グループ化できない原因になります）</li>
+    <li>グループ化の単位（月／四半期／年）が、資料で見せたい粒度と合っているか</li>
+    <li>スライサーで絞り込む項目が、会議で実際に切り替えたい切り口か</li>
+    <li>元データをテーブル化したか（更新のたびに範囲を選び直さなくて済みます）</li>
+    <li>ピボットグラフの種類が、伝えたい内容（比較か推移か）と合っているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/group-or-ungroup-data-in-a-pivottable" target="_blank" rel="noopener">Microsoft Support</a>「ピボットテーブルでデータをグループ化またはグループ化解除する（日付・数値のグループ化、選択項目のグループ化、解除の手順）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/use-slicers-to-filter-data" target="_blank" rel="noopener">Microsoft Support</a>「スライサーを使用してデータをフィルター処理する（スライサーの作成、複数選択、レポート接続による共有）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
