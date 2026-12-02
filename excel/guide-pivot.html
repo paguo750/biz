@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ピボットテーブルの作り方｜集計の手順と、行・列・値・フィルターの置き方｜ビジぱぐ</title>
+<meta name="description" content="ピボットテーブルの作成手順を、売上データの集計を例に解説します。元データの整え方、行・列・値・フィルターの4エリアへのフィールドの置き方、集計方法の変更と更新の注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-pivot.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="ピボットテーブルの作り方｜集計の手順と、行・列・値・フィルターの置き方｜ビジぱぐ">
+<meta property="og:description" content="ピボットテーブルの作成手順を、売上データの集計を例に解説します。元データの整え方、行・列・値・フィルターの4エリアへのフィールドの置き方、集計方法の変更と更新の注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-pivot.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "ピボットテーブルの作り方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ ピボットテーブルの作り方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>ピボットテーブルの作り方</h1>
+  <p class="lead">ピボットテーブルは、明細データから「担当者別」「月別」といった集計表を、数式を書かずに作れる機能です。フィールドをドラッグして置き場所を変えるだけで、切り口の違う集計に作り替えられます。作成の手順と、4つのエリアの考え方を押さえましょう。</p>
+</section>
+<section>
+  <h2>ピボットテーブルでできること</h2>
+  <p>ピボットテーブルは、大量の明細データを計算・集計・分析するための機能です。たとえば日々の売上明細（日付・担当者・支店・商品・金額）から、担当者別の合計、支店×月のクロス集計などを、その場で作れます。</p>
+  <p>元データそのものは変更されません。集計の切り口を変えたくなったら、フィールドの配置を変えるだけでよいので、「まず全体像をつかんでから、気になる切り口で見直す」という使い方に向いています。</p>
+</section>
+<section>
+  <h2>元データを整える</h2>
+  <p>作成がうまくいくかどうかは、元データの形でほぼ決まります。Microsoft の案内でも、データは列にまとめ、見出し行は1行だけにする形式が前提とされています。</p>
+  <ul>
+    <li>見出しは1行だけにし、すべての列に見出しを付ける（見出しのない列があると作成できません）</li>
+    <li>途中に空白の行や列を入れない（範囲の自動判定がそこで止まってしまいます）</li>
+    <li>1つの列には1種類のデータだけを入れる（日付の列に文字メモを混ぜない、金額の列は数値にする）</li>
+    <li>小計行や合計行をデータの中にはさまず、明細だけの表にする</li>
+  </ul>
+</section>
+<section>
+  <h2>作成の手順</h2>
+  <p>売上明細の表から、ピボットテーブルを新規シートに作る流れです。</p>
+  <ol>
+    <li>元データの中のセルをどれか1つクリックする（全体を選択する必要はありません）</li>
+    <li>［挿入］タブの［ピボットテーブル］をクリックする</li>
+    <li>表示された範囲が表全体を含んでいるか確認する</li>
+    <li>配置先は［新規ワークシート］を選んで［OK］をクリックする</li>
+    <li>新しいシートに空のピボットテーブルと、右側に［ピボットテーブルのフィールド］ウィンドウが表示される</li>
+    <li>フィールド名のチェックボックスをオンにするか、フィールドを下部のエリアへドラッグして配置する</li>
+  </ol>
+</section>
+<section>
+  <h2>4つのエリアへの置き方</h2>
+  <p>フィールドの置き場所は、行・列・値・フィルターの4エリアです。チェックボックスで追加すると、数値以外のフィールドは［行］、数値フィールドは［値］へ自動で入ります。意図と違う場所に入ったら、目的のエリアへドラッグし直してください。</p>
+  <ul>
+    <li>行：値ごとに1行ずつ並べる項目（担当者、商品など、集計の縦の切り口）</li>
+    <li>列：値ごとに1列ずつ並べる項目（支店、月など、横方向に比べたい切り口）</li>
+    <li>値：各セルに表示する集計結果（金額の合計、件数の個数など）</li>
+    <li>フィルター：表全体を絞り込む条件（特定の商品だけ、特定の期間だけ、など）</li>
+  </ul>
+</section>
+<section>
+  <h2>集計方法の変更と、データの更新</h2>
+  <p>［値］エリアに入れた数値フィールドは、既定では合計（SUM）で集計されます。ただし Excel がデータをテキストとして解釈すると個数（COUNT）になるため、「金額なのに件数になっている」ときは、列に文字や空白が混ざっていないかを確認してください。集計方法を変えるには、フィールド名の横の矢印から［値フィールドの設定］を開き、［集計方法］で平均・最大・個数などを選びます。</p>
+  <p>元データに新しい行を追加しても、ピボットテーブルは自動では変わりません。ピボットテーブル内を右クリックして［更新］を選ぶ（複数ある場合は［ピボットテーブル分析］タブの［すべて更新］）と、最新のデータで集計し直されます。会議前に数字を確定させるタイミングでは、更新を忘れないようにしましょう。</p>
+  <p>応用として、同じフィールドを［値］エリアに2回入れることもできます。片方を合計、もう片方を［値フィールドの設定］の［計算の種類］で「総計に対する比率」にすれば、金額と構成比を並べて表示できます。売上構成比のような資料では、比率を別の列で計算し直す手間が省けます。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>月次の売上報告では、明細を貼るだけで担当者別・支店別の合計が出るため、集計用の数式を毎月組み直す手間が減ります。アンケート結果の集計（年代×回答のクロス集計）や、勤怠・工数データの部署別合計など、「明細はあるが、切り口ごとの合計が欲しい」場面全般に使えます。</p>
+  <p>フィルターエリアを使えば、同じピボットテーブルから「商品Aだけ」「第2四半期だけ」の集計を切り替えて見せられるので、会議で質問が出たときにその場で切り口を変えて答える、といった使い方もできます。</p>
+</section>
+<section class="points-box">
+  <h2>作る前のチェックリスト</h2>
+  <ul>
+    <li>元データの見出しは1行だけか、見出しのない列はないか</li>
+    <li>データの途中に空白行・空白列や小計行が入っていないか</li>
+    <li>金額や数量の列に、文字や余分な空白が混ざっていないか</li>
+    <li>集計結果が「合計」になっているか（意図せず「個数」になっていないか）</li>
+    <li>元データを直したあと、ピボットテーブルの［更新］を実行したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/create-a-pivottable-to-analyze-worksheet-data" target="_blank" rel="noopener">Microsoft Support</a>「ピボットテーブルを作成してワークシート データを分析する（作成手順、フィールドの配置、集計方法と更新）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/sum-values-in-a-pivottable" target="_blank" rel="noopener">Microsoft Support</a>「ピボットテーブルで値を合計する（集計方法の種類と変更手順）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

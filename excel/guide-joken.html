@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>条件付き書式の使い方｜セルの値で色を変える基本ルールと注意点｜ビジぱぐ</title>
+<meta name="description" content="条件付き書式の基本を解説します。セルの値に応じて自動で色を変える仕組み、セルの強調表示ルールの手順、データ バーやカラー スケールなどのルールの種類、ルールの管理と優先順位、使うときの注意点まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-joken.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="条件付き書式の使い方｜セルの値で色を変える基本ルールと注意点｜ビジぱぐ">
+<meta property="og:description" content="条件付き書式の基本を解説します。セルの値に応じて自動で色を変える仕組み、セルの強調表示ルールの手順、データ バーやカラー スケールなどのルールの種類、ルールの管理と優先順位、使うときの注意点まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-joken.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "条件付き書式の使い方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 条件付き書式の使い方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>条件付き書式の使い方</h1>
+  <p class="lead">条件付き書式は、セルの値が条件に合ったときだけ、色やアイコンなどの書式を自動で変える機能です。「目標を超えた売上だけ目立たせたい」「期限を過ぎた行に気づきたい」といった確認作業を、目視の読み取りから自動の色分けに変えられます。</p>
+</section>
+<section>
+  <h2>条件付き書式でできること</h2>
+  <p>条件付き書式では、値に基づくルールを作り、条件を満たしたセルにだけ書式を適用します。セルの値を書き換えれば書式も自動で付け替わるため、一度設定しておけば、その後の確認は色を見るだけで済みます。</p>
+  <p>設定は［ホーム］タブの［条件付き書式］から行います。用意されたルールを選ぶだけでも使えますし、［新しいルール］から数式を使った独自の条件も作れます。ここではまず、用意されたルールの使い方を中心に説明します。</p>
+</section>
+<section>
+  <h2>基本の手順（指定の値より大きいセルに色を付ける）</h2>
+  <p>売上が10万円を超えたセルに色を付ける例で、手順を見ます。</p>
+  <ol>
+    <li>色を付けたい範囲（売上の列など）を選択する</li>
+    <li>［ホーム］タブの［条件付き書式］をクリックする</li>
+    <li>［セルの強調表示ルール］から［指定の値より大きい］を選ぶ</li>
+    <li>左の欄に基準の値（例：100000）を入力する</li>
+    <li>右の欄で書式（「濃い赤の文字、明るい赤の背景」など）を選ぶ。用意された色以外は［ユーザー設定の書式］から指定できる</li>
+    <li>［OK］をクリックすると、条件に合うセルにだけ色が付く</li>
+  </ol>
+</section>
+<section>
+  <h2>用意されているルールの種類</h2>
+  <p>目的に合ったルールを選ぶのが近道です。代表的なものは次のとおりです。</p>
+  <ul>
+    <li>セルの強調表示ルール：指定の値より大きい／小さい／範囲内／等しい、特定の文字列を含む、日付、重複する値、など値の条件で色を付ける</li>
+    <li>上位/下位ルール：上位・下位の数件や上位10％、平均より上・下の値に色を付ける</li>
+    <li>データ バー：値の大きさに比例した棒をセル内に表示し、大小をひと目で比べられるようにする</li>
+    <li>カラー スケール：最小値から最大値までを色のグラデーションで塗り分け、分布を見る</li>
+    <li>アイコン セット：しきい値に応じて矢印や信号などのアイコンを表示する</li>
+  </ul>
+</section>
+<section>
+  <h2>ルールの管理と優先順位</h2>
+  <p>設定したルールは［条件付き書式］の［ルールの管理］で一覧でき、条件や書式の編集、削除ができます。適用範囲もここで確認・変更できるため、「色が付かない」「関係ないセルに色が付く」ときは、まずルールの管理で適用先の範囲がずれていないかを確認してください。</p>
+  <p>同じセルに複数のルールが重なった場合は、一覧の上にあるルールが優先されます。並び順はルールの管理で変更でき、条件が成立した時点でそれより下のルールを評価しない「条件が真の場合は停止」も設定できます。不要になったルールは［ルールのクリア］で、選択したセルまたはシート全体からまとめて消せます。</p>
+  <p>なお、しきい値や色は作って終わりではなく、後から調整できます。ルールの管理で対象のルールを選んで編集すれば、比較の条件（以上／より大きい、など）、基準の値、色やアイコンを変更できます。運用しながら「この基準では色が付きすぎる」と感じたら、条件のほうを見直すのが基本です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>使いどころは「たくさんの中から、見るべき行だけを浮かび上がらせる」場面です。たとえば請求管理表で支払期限が過ぎた行に色を付ける、予算と実績の表で予算超過のセルだけを目立たせる、在庫表で残数が基準を下回ったら色を変える、といった使い方ができます。</p>
+  <p>重複チェックにも向いています。名簿やコードの列に「重複する値」のルールを付けておくと、同じ値が2回以上入力されたセルに色が付くため、二重登録に気づきやすくなります。データを選んだときに右下に出るクイック分析（Ctrl＋Q）からも一部の書式をすぐ設定できるので、使い捨ての確認ならそちらも手軽です。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>色を付けるルールを増やしすぎると、かえって何が重要なのか分からなくなります。1つの表では「異常を知らせる色は1種類まで」など、意味と色の対応を決めておくと、見る人にも伝わりやすくなります。また、色だけに頼ると、印刷や色の見え方によっては伝わらないことがあるため、重要な判定は「要確認」などの文字と併用するのが安全です。</p>
+  <p>手作業で塗った色（通常の塗りつぶし）と条件付き書式の色は別物です。条件付き書式の色は値が変われば自動で消えますが、手作業の色は残り続けます。「色が付いているのに条件に合っていない」セルがあるときは、手作業の塗りつぶしが残っていないかも確認してください。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>ルールを適用する範囲を先に正しく選択したか</li>
+    <li>基準の値や日付が、意図した条件（以上／より大きい、など）になっているか</li>
+    <li>色の意味を決めたか（例：赤は要確認だけに使う）</li>
+    <li>複数のルールが重なる場合、ルールの管理で優先順位を確認したか</li>
+    <li>値を変えたときに色が正しく付け替わるか、試しに1件変更して確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel" target="_blank" rel="noopener">Microsoft Support</a>「Use conditional formatting to highlight information（条件付き書式の適用方法とクイック分析）※英語ページ」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/highlight-patterns-and-trends-with-conditional-formatting-in-excel-for-mac" target="_blank" rel="noopener">Microsoft Support</a>「条件付き書式を使用してパターンおよび傾向を強調表示する（強調表示ルール、データ バー、カラー スケール、アイコン セットの使い分け）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル</a></li>
+      <li><a href="/excel/">Excel・業務効率化（カテゴリトップ）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
