@@ -201,6 +201,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-keihi-seisan.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-denshi-choubo-hozon.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-keiyakusho-check.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/backoffice/guide-nenmatsu-calendar.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://biz.pug-o.jp/ai/</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
