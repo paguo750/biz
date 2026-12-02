@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで長い資料を要約する｜要点の抜き出し方と、元資料との照合手順｜ビジぱぐ</title>
+<meta name="description" content="AIを使って長い資料や報告書を要約する進め方を解説します。資料を区切って入力する方法、要点の出し方の指定、数字や固有名詞を元資料と照合する確認作業まで、手順として整理しました。特定のサービスの推奨は行いません。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-summary.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="AIで長い資料を要約する｜要点の抜き出し方と、元資料との照合手順｜ビジぱぐ">
+<meta property="og:description" content="AIを使って長い資料や報告書を要約する進め方を解説します。資料を区切って入力する方法、要点の出し方の指定、数字や固有名詞を元資料と照合する確認作業まで、手順として整理しました。特定のサービスの推奨は行いません。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-summary.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "AIで長い資料を要約する進め方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ AIで長い資料を要約する進め方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
+  <h1>AIで長い資料を要約する進め方</h1>
+  <p class="lead">長い資料の要約は、AIが得意とされる用途のひとつですが、進め方を誤ると「結論の取り違え」や「数字の誤り」がそのまま残ります。このページでは、資料を区切って入力し、形式を指定して要点を出させ、最後に元資料と照合する、という手順に絞って整理します。文章の書き方そのものは「AIで文章作成を補助する進め方」のページで扱います。</p>
+</section>
+<section>
+  <h2>全体の流れ</h2>
+  <p>進め方は4段階です。資料を読み取り可能な単位に区切り、目的に合わせた形式を指定して要約させ、出てきた要点を元資料と照合し、必要な部分は原文に戻って読みます。要約は「読む範囲を絞るための下ごしらえ」と位置づけるのが前提です。</p>
+  <p>デジタル庁の生成AIガイドラインでも、長文の要約は生成AIの活用例として整理されています。一方で、要約には元の情報の取捨選択が入るため、重要な判断に使う部分ほど、原文での確認が欠かせません。</p>
+  <ol>
+    <li>要約の目的（何を知りたいか）を決める</li>
+    <li>資料を章・見出しの単位に区切る</li>
+    <li>区切りごとに、形式を指定して要約させる</li>
+    <li>数字・固有名詞・結論を元資料と照合する</li>
+    <li>判断に使う部分は原文に戻って読む</li>
+  </ol>
+</section>
+<section>
+  <h2>入力の区切り方</h2>
+  <p>長い資料を一度に丸ごと入力すると、後半の扱いが薄くなったり、章をまたいだ混同が起きたりします。章や見出しの単位に区切り、区切りごとに要約を作ってから、全体の要点にまとめ直す二段構えが安定します。</p>
+  <p>社外秘の資料、顧客情報や個人情報を含む資料は、所属組織のルールで入力が認められた範囲でのみ扱います。入力してよい情報の線引きは「生成AIを仕事で使うときの注意点」のページに整理しています。</p>
+  <ul>
+    <li>区切りの単位：章・見出し・議題ごと</li>
+    <li>各区切りに番号や見出しを付け、対応関係を残す</li>
+    <li>表や数値表は、要約とは別に原文で確認する前提にする</li>
+    <li>機密・個人情報を含む部分は入力しない、または認められた環境でのみ扱う</li>
+  </ul>
+</section>
+<section>
+  <h2>要点の出し方の指定</h2>
+  <p>指示では、要約の「形式」と「残すべき要素」を指定します。たとえば「結論・根拠・数字は原文の表記のまま残す」「1項目1行の箇条書きにする」のように指定すると、後工程の照合がしやすくなります。</p>
+  <p>逆に、要約の段階で言い換えを広げると、元の表現とのずれに気づきにくくなります。数字・日付・固有名詞・固有の用語は原文どおりに残すよう区切るのが、実務上の安全な指定です。</p>
+</section>
+<section>
+  <h2>元資料との照合（ここが品質を決める）</h2>
+  <p>照合で優先するのは、数字、固有名詞、結論の向きの3点です。特に「増えた／減った」「できる／できない」のような結論の反転は、要約で起きると影響が大きいため、結論文は原文の文と並べて確認します。</p>
+  <p>照合は全量でなくても構いません。要約のうち、会議や報告で実際に使う部分、判断の根拠になる部分に絞って原文と照合する、という強弱の付け方が現実的です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>この手順を型にすると、長い資料への向き合い方は「全部を読む」か「読まない」かの二択から、「要約で全体像をつかみ、必要な部分だけ原文を深く読む」形に変わります。読むべき範囲を絞ることが、要約の実務上の価値です。</p>
+  <p>要約の精度は、入力の区切り方と形式の指定でほぼ決まります。うまくいかない場合は、資料の区切りと指示の形式を見直すのが先で、要約そのものを判断材料として鵜呑みにしないことが前提です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>要約で知りたいこと（目的）を先に決めたか</li>
+    <li>資料に機密情報・個人情報が含まれていないか、入力してよい範囲か確認したか</li>
+    <li>資料を章や段落の単位に区切って入力したか</li>
+    <li>数字・日付・固有名詞を、元資料と照合したか</li>
+    <li>結論にあたる部分は、要約だけでなく原文も読んだか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/f8e1c3b8/20260612_resources_standard_guidelines_guideline_03.pdf" target="_blank" rel="noopener">デジタル庁</a>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（長文の要約や報告書の要点要約が生成AIの活用例として整理されていること）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/">AI活用（カテゴリトップ）</a></li>
+      <li><a href="/ai/cards.html">AI活用 単語カード</a></li>
+      <li><a href="/ai/drill.html">AI活用 一問一答ドリル</a></li>
+      <li><a href="/ai/compare.html">AIサービス比較</a></li>
+      <li><a href="/ai/guide-prompt.html">解説：プロンプトの型</a></li>
+      <li><a href="/ai/guide-safety.html">解説：AI活用の注意点</a></li>
+      <li><a href="/ai/guide-ai-meeting.html">ガイド：AIで議事録を作る進め方</a></li>
+      <li><a href="/ai/guide-ai-writing.html">ガイド：AIで文章作成を補助する進め方</a></li>
+      <li><a href="/ai/guide-ai-research.html">ガイド：AIで調べものをする進め方</a></li>
+      <li><a href="/ai/guide-ai-brainstorm.html">ガイド：AIでアイデア出し・壁打ちをする進め方</a></li>
+      <li><a href="/ai/guide-ai-check.html">ガイド：AIの出力をチェックする手順</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：デジタル庁｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

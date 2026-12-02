@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの出力チェックリスト｜事実・数字・固有名詞・出典を確認する手順｜ビジぱぐ</title>
+<meta name="description" content="AIの出力を業務で使う前に確認する手順を、チェックリストとして整理しました。事実関係の確認、数字の照合、固有名詞の表記、出典の実在確認、対外発信前の最終確認まで、項目ごとに確認のやり方を解説します。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-check.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="AIの出力チェックリスト｜事実・数字・固有名詞・出典を確認する手順｜ビジぱぐ">
+<meta property="og:description" content="AIの出力を業務で使う前に確認する手順を、チェックリストとして整理しました。事実関係の確認、数字の照合、固有名詞の表記、出典の実在確認、対外発信前の最終確認まで、項目ごとに確認のやり方を解説します。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-check.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "AIの出力をチェックする手順"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ AIの出力をチェックする手順</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
+  <h1>AIの出力をチェックする手順</h1>
+  <p class="lead">AIの出力は、そのまま使うのではなく、確認を通して初めて業務で使える状態になります。このページでは、確認の項目を「事実」「数字」「固有名詞」「出典」「文章としての仕上がり」に分け、それぞれの確認のやり方を手順として整理します。入力時の注意点全般は「生成AIを仕事で使うときの注意点」のページで扱い、ここでは出力側の確認に絞ります。</p>
+</section>
+<section>
+  <h2>チェックの全体像</h2>
+  <p>確認の手間を抑えるには、全部を同じ濃さで読むのではなく、誤りの影響が大きい項目から確認します。優先順位は、事実関係と数字、固有名詞、出典、文章の自然さの順です。</p>
+  <ul>
+    <li>事実：出来事・制度・手順の記述が正しいか</li>
+    <li>数字：金額・日付・数量・割合が元の資料と一致するか</li>
+    <li>固有名詞：人名・組織名・製品名の表記が正しいか</li>
+    <li>出典：示された資料が実在し、内容が一致するか</li>
+    <li>文章：表記ルール・敬称・読み手への適合</li>
+  </ul>
+</section>
+<section>
+  <h2>事実と数字の照合手順</h2>
+  <p>事実と数字は、AIの出力の中で最も誤りが混ざりやすい部分です。確認は、出力の文を読むのではなく、元の資料の該当箇所と並べて突き合わせる形で行います。</p>
+  <ol>
+    <li>出力から、数字と固有名詞を抜き出す</li>
+    <li>元の資料の該当箇所を開き、1件ずつ照合する</li>
+    <li>時点のずれ（年度・日付）がないか確認する</li>
+    <li>食い違いがあれば、元の資料に合わせて直す</li>
+    <li>元の資料で確認できない内容は、使わないか、確認できる形に書き換える</li>
+  </ol>
+</section>
+<section>
+  <h2>固有名詞と出典の確認</h2>
+  <p>固有名詞は、似た名前への置き換わりや、かな・漢字の表記の誤りが起きやすい箇所です。特に人名と組織名は、公式な表記と照合します。</p>
+  <p>出典の確認では、資料名が実在するかだけでなく、開いた先の内容が出力の記述と一致するかまで見ます。実在しない資料名や、内容の合わない引用は、ハルシネーション（もっともらしい誤情報）の典型的な現れ方です。</p>
+</section>
+<section>
+  <h2>文章としての確認</h2>
+  <p>事実の確認が済んだら、文章としての仕上がりを見ます。自社の表記ルール（用語・数字の書き方・敬称）とのずれ、読み手に合わない丁寧さや専門用語の多さは、この段階で直します。</p>
+  <p>一般論の文章は、誰が書いても同じ内容になりがちです。自社・自分の具体的な事実や視点が入っているかも、対外発信では確認の対象です。なければ、事実の範囲で人が書き足します。</p>
+</section>
+<section>
+  <h2>チェックを型にする</h2>
+  <p>この確認は、文章作成や議事録、要約など、AIの用途ごとに共通する工程です。用途が増えても確認の型は共通なので、チェックリストとして手元に置き、対外発信の前に必ず通す運用にすると、確認漏れが減ります。</p>
+  <p>IPAのサイトで公開された「テキスト生成AIの導入・運用ガイドライン」でも、出力結果の確認を含む運用面の整理が行われています。確認を個人の注意に頼らず、手順として決めておくことが、実務上の備えになります。</p>
+</section>
+<section class="points-box">
+  <h2>対外発信前の最終チェック</h2>
+  <ul>
+    <li>数字（金額・日付・割合）を、元の資料と1件ずつ照合したか</li>
+    <li>固有名詞（人名・会社名・製品名）の表記が正しいか確認したか</li>
+    <li>AIが示した出典・資料が実在し、内容が一致するか開いて確認したか</li>
+    <li>「決定」と「意見」の取り違えなど、意味の反転がないか確認したか</li>
+    <li>送信・公開の前に、作成者以外の目でも一度確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/f8e1c3b8/20260612_resources_standard_guidelines_guideline_03.pdf" target="_blank" rel="noopener">デジタル庁</a>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（ハルシネーションへの留意と、出力の確認を前提とする整理）」</li>
+    <li><a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2024/f55m8k0000003spo-att/f55m8k0000003svn.pdf" target="_blank" rel="noopener">独立行政法人情報処理推進機構（IPA）</a>「「テキスト生成AIの導入・運用ガイドライン」（産業サイバーセキュリティセンター中核人材育成プログラムの成果物。出力結果の確認など、導入・運用の手順の整理）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/">AI活用（カテゴリトップ）</a></li>
+      <li><a href="/ai/cards.html">AI活用 単語カード</a></li>
+      <li><a href="/ai/drill.html">AI活用 一問一答ドリル</a></li>
+      <li><a href="/ai/compare.html">AIサービス比較</a></li>
+      <li><a href="/ai/guide-prompt.html">解説：プロンプトの型</a></li>
+      <li><a href="/ai/guide-safety.html">解説：AI活用の注意点</a></li>
+      <li><a href="/ai/guide-ai-meeting.html">ガイド：AIで議事録を作る進め方</a></li>
+      <li><a href="/ai/guide-ai-writing.html">ガイド：AIで文章作成を補助する進め方</a></li>
+      <li><a href="/ai/guide-ai-summary.html">ガイド：AIで長い資料を要約する進め方</a></li>
+      <li><a href="/ai/guide-ai-research.html">ガイド：AIで調べものをする進め方</a></li>
+      <li><a href="/ai/guide-ai-brainstorm.html">ガイド：AIでアイデア出し・壁打ちをする進め方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：デジタル庁・独立行政法人情報処理推進機構（IPA）｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
