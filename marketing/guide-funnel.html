@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ファネルの設計と見方｜段階ごとの転換率と、詰まりの見つけ方｜ビジぱぐ</title>
+<meta name="description" content="ファネル（購買プロセス）の設計と見方を解説します。段階の定義の決め方、各段階で見る指標、転換率の計算の型、数字の詰まりから直す場所を特定する進め方まで整理しました。特定のツールの推奨は行いません。">
+<link rel="canonical" href="https://biz.pug-o.jp/marketing/guide-funnel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="ファネルの設計と見方｜段階ごとの転換率と、詰まりの見つけ方｜ビジぱぐ">
+<meta property="og:description" content="ファネル（購買プロセス）の設計と見方を解説します。段階の定義の決め方、各段階で見る指標、転換率の計算の型、数字の詰まりから直す場所を特定する進め方まで整理しました。特定のツールの推奨は行いません。">
+<meta property="og:url" content="https://biz.pug-o.jp/marketing/guide-funnel.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "マーケティング基礎", "item": "https://biz.pug-o.jp/marketing/"}, {"@type": "ListItem", "position": 3, "name": "ファネル（購買プロセス）の設計と見方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/marketing/">マーケティング基礎</a> ＞ ファネル（購買プロセス）の設計と見方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">マーケティング基礎｜実務ガイド</p>
+  <h1>ファネル（購買プロセス）の設計と見方</h1>
+  <p class="lead">ファネルは、見込み客が認知から購入までの段階を進むにつれて絞られていく様子を、漏斗（ろうと）に見立てた考え方です。実務で役立つのは図そのものではなく、「どの段階でどれだけ落ちているか」を数字で言えることです。段階の定義の決め方と、転換率から詰まりを見つける進め方を整理します。</p>
+</section>
+<section>
+  <h2>ファネルとは何か</h2>
+  <p>ファネルは、認知→興味→検討→購入のように段階を並べ、各段階の人数（件数）が減っていく構造を表したものです。減ること自体は異常ではありません。全員が買うことはないため、問題は「減り方の偏り」です。特定の段階だけ極端に落ちているなら、そこに情報不足や手続きの煩雑さなどの理由がある可能性が高くなります。</p>
+  <p>カスタマージャーニーが顧客の行動と感情を描く地図だとすれば、ファネルはその各段階に数字を置いたものです。ジャーニーで「ここが不安の強い段階だ」と当たりを付け、ファネルの数字で「実際に落ちているか」を確かめる、という組み合わせで使います。</p>
+</section>
+<section>
+  <h2>段階の定義を決める</h2>
+  <p>段階は、数えられる行動で定義します。「興味を持った人」は数えられませんが、「商品ページを見た人」「資料を請求した人」「見積もりを依頼した人」は数えられます。自社の販売の流れに沿って、記録が残る行動を段階の境目に置くことが先決です。</p>
+  <p>段階の数は4〜6程度が扱いやすい範囲です。多すぎると集計が続かず、少なすぎると詰まりの場所が特定できません。店舗販売なら来店を、Web販売ならカート投入や問い合わせを境目にするなど、販売形態に合わせて置き換えてください。</p>
+</section>
+<section>
+  <h2>各段階で見る指標</h2>
+  <p>各段階では、件数そのものと、次の段階への転換率をセットで見ます。見る指標の例は次のとおりです。</p>
+  <ul>
+    <li>認知：広告の表示回数、SNSの投稿が届いた人数など、接点の量</li>
+    <li>興味：サイト訪問数、商品ページの閲覧数</li>
+    <li>検討：資料請求数、問い合わせ数、見積もり依頼数</li>
+    <li>購入：注文件数、契約件数</li>
+    <li>転換率：各段階の件数÷1つ前の段階の件数（段階ごとに計算する）</li>
+  </ul>
+</section>
+<section>
+  <h2>転換率の計算と、詰まりの見つけ方</h2>
+  <p>転換率は「次の段階の件数÷その段階の件数」で計算します。例えば、説明のための一例として、商品ページの閲覧が月1,000件、問い合わせが20件なら、この段階の転換率は2%です。問い合わせ20件から購入が10件なら50%です。数字そのものの良し悪しは業種や価格帯で大きく異なるため、他社の数字と比べるより、自社の過去の同じ段階と比べることが基本になります。</p>
+  <p>詰まりの見つけ方は、転換率が前月や前年同月と比べて下がった段階、または前後の段階と比べて極端に低い段階を探すことです。原因は段階ごとに異なります。閲覧→問い合わせが低いなら、ページの情報や問い合わせ導線の問題かもしれませんし、見積もり→購入が低いなら、価格の見せ方や検討材料の不足かもしれません。数字は「直す場所の当たり」を付ける道具であり、原因の断定は、実際の顧客の声や現場の記録と合わせて行います。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>ファネルが決まると、施策の議論が「どの段階への施策か」で整理できます。認知が足りなければ広告やSNS（ガイド「広告の種類と仕組み」）、検討で落ちるならランディングページの改善（ガイド「ランディングページの作り方」）、という具合です。アクセス解析（ガイド「アクセス解析の見方」）の数字も、ファネルの段階に当てはめて読むと意味が取りやすくなります。</p>
+  <p>注意点として、ファネルの数字だけを追うと、段階の定義を操作して数字を良く見せるような本末転倒が起きます。定義は一度決めたら変えず、変える場合は変えた月を記録して、比較の前提をそろえることが大切です。</p>
+</section>
+<section class="points-box">
+  <h2>設計前のチェックリスト</h2>
+  <ul>
+    <li>段階を「数えられる行動」で定義したか（訪問、問い合わせ、見積もり、購入など）</li>
+    <li>各段階の数字を、同じ期間・同じ対象でそろえて集計できるか</li>
+    <li>転換率（次の段階へ進んだ割合）を段階ごとに計算したか</li>
+    <li>一番落ちている段階を特定し、直す順番を決めたか</li>
+    <li>数字の定義（何をもって1件とするか）を関係者で共有したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://j-net21.smrj.go.jp/" target="_blank" rel="noopener">中小企業基盤整備機構「J-Net21」</a>「中小企業の集客・販路開拓・経営指標に関する実務解説を掲載する公的ポータル」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/marketing/">マーケティング基礎（カテゴリトップ）</a></li>
+      <li><a href="/marketing/cards.html">マーケティング基礎 単語カード</a></li>
+      <li><a href="/marketing/drill.html">マーケティング基礎 一問一答ドリル</a></li>
+      <li><a href="/marketing/guide-sns-unyo.html">ガイド：SNS運用の基礎</a></li>
+      <li><a href="/marketing/guide-kokoku-shurui.html">ガイド：広告の種類と仕組み</a></li>
+      <li><a href="/marketing/guide-seo-basics.html">ガイド：SEOの基礎</a></li>
+      <li><a href="/marketing/guide-access-analytics.html">ガイド：アクセス解析の見方</a></li>
+      <li><a href="/marketing/guide-persona.html">ガイド：ペルソナの作り方</a></li>
+      <li><a href="/marketing/guide-kyougou-chousa.html">ガイド：競合調査の進め方</a></li>
+      <li><a href="/marketing/guide-sns-review.html">ガイド：SNS運用の効果測定と改善</a></li>
+      <li><a href="/marketing/guide-landing-page.html">ガイド：ランディングページの作り方</a></li>
+      <li><a href="/marketing/guide-email-marketing.html">ガイド：メールマーケティングの基本設計</a></li>
+      <li><a href="/marketing/guide-cpa-roas.html">ガイド：広告の費用対効果の見方</a></li>
+      <li><a href="/marketing/guide-customer-survey.html">ガイド：顧客アンケートの作り方</a></li>
+      <li><a href="/marketing/guide-repeat-purchase.html">ガイド：リピート・継続購入の考え方</a></li>
+      <li><a href="/marketing/guide-review-response.html">ガイド：口コミ・レビューへの向き合い方</a></li>
+      <li><a href="/marketing/guide-campaign-design.html">ガイド：キャンペーン・セールの設計</a></li>
+      <li><a href="/marketing/guide-local-business.html">ガイド：地域ビジネスの集客の基本</a></li>
+      <li><a href="/marketing/guide-price-display.html">ガイド：価格表示のルール</a></li>
+      <li><a href="/marketing/guide-customer-journey.html">ガイド：カスタマージャーニーの描き方</a></li>
+      <li><a href="/marketing/guide-referral.html">ガイド：紹介が生まれる仕組みの作り方</a></li>
+      <li><a href="/marketing/guide-ltv.html">ガイド：LTV（顧客生涯価値）の見方と使い方</a></li>
+      <li><a href="/marketing/guide-public-relations.html">ガイド：プレスリリースの作り方と広報の基本</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：中小企業基盤整備機構「J-Net21」｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

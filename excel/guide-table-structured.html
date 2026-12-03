@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テーブル機能と構造化参照の使い方｜表をテーブル化する手順と数式の書き方｜ビジぱぐ</title>
+<meta name="description" content="Excelのテーブル機能の作り方と、列名で参照する構造化参照の書き方を整理しました。集計行の追加、データ追加時の自動拡張、通常のセル参照との違いと注意点まで、実務の手順で解説します。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-table-structured.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="テーブル機能と構造化参照の使い方｜表をテーブル化する手順と数式の書き方｜ビジぱぐ">
+<meta property="og:description" content="Excelのテーブル機能の作り方と、列名で参照する構造化参照の書き方を整理しました。集計行の追加、データ追加時の自動拡張、通常のセル参照との違いと注意点まで、実務の手順で解説します。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-table-structured.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "テーブル機能と構造化参照（テーブル化・集計行・列名での参照）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</h1>
+  <p class="lead">売上表や名簿を作るとき、範囲をそのつど選び直したり、行を追加するたびに数式の範囲を直したりしていませんか。Excelの「テーブル」機能を使うと、表全体が1つの部品として扱われ、行の追加に数式が自動でついてきます。さらに数式では「B2:B50」のようなセル番地ではなく「売上表[金額]」のように列名で参照でき、何を集計しているかが読みやすくなります。このページでは、テーブル化の手順と構造化参照の書き方を整理します。</p>
+</section>
+<section>
+  <h2>テーブル機能でできること</h2>
+  <p>テーブルは、見出し付きの表全体を1つの「テーブル」として登録する機能です。テーブル化すると、見出し行にフィルターが付き、行ごとに色が交互に変わる書式が自動で付きます。それだけなら見た目の話ですが、実務で効くのは「データの追加に強い」点です。テーブルのすぐ下の行に入力すると、テーブル範囲が自動で広がり、数式や書式もそのまま引き継がれます。</p>
+  <p>もう1つが、このページの後半で扱う構造化参照です。テーブルの中のデータは、列名やテーブル名を使って数式に書けます。範囲の番地を数え直す必要がなくなり、行が増えても参照がずれません。ピボットテーブルの元データにしておくと、範囲の再指定も不要になります。</p>
+</section>
+<section>
+  <h2>表をテーブル化する手順</h2>
+  <p>手順は2通りあります。リボンから作る方法と、ショートカットで作る方法です。どちらでも結果は同じなので、手に馴染む方で構いません。</p>
+  <ol>
+    <li>表の中のセルをどれか1つクリックする（表全体を選択しておく必要はない）</li>
+    <li>［挿入］タブ→［テーブル］をクリックする（ショートカットはCtrl＋T）</li>
+    <li>範囲が自動で認識されるので、表全体が含まれているか確認する</li>
+    <li>［先頭行をテーブルの見出しとして使用する］にチェックが入っていることを確認する</li>
+    <li>［OK］をクリックするとテーブル化され、［テーブルデザイン］タブが表示される</li>
+    <li>［テーブルデザイン］タブ左端の［テーブル名］に、内容が分かる名前を付ける（例：売上表）</li>
+  </ol>
+  <ul>
+    <li>解除したいとき：テーブル内のセルを選び、［テーブルデザイン］タブ→［範囲に変換］で通常の表に戻せる（書式は残る）</li>
+    <li>書式を変えたいとき：［テーブルデザイン］タブのスタイル一覧から選ぶ。色を付けたくない場合は一番薄いスタイルや「なし」を選べる</li>
+  </ul>
+</section>
+<section>
+  <h2>集計行を追加する</h2>
+  <p>テーブルの末尾には「集計行」を追加でき、列ごとに合計・平均・個数などをプルダウンで切り替えて表示できます。集計行の数式は自動でSUBTOTAL関数（集計方法109＝合計など）になり、フィルターで絞り込んだ結果にも連動します。フィルターに連動する集計を自前で書くより、集計行を使う方が手間がありません。</p>
+  <p>追加は、テーブル内のセルを選んだ状態で［テーブルデザイン］タブの［集計行］にチェックを入れるだけです。集計行のセルをクリックすると右側にプルダウンが出て、合計・平均・数値の個数・最大・最小などから選べます。</p>
+  <ol>
+    <li>テーブル内のセルをどれか1つクリックする</li>
+    <li>［テーブルデザイン］タブ→［集計行］にチェックを入れる</li>
+    <li>末尾に集計行が追加されるので、集計したい列の集計行セルをクリックする</li>
+    <li>プルダウンから合計・平均・数値の個数などを選ぶ</li>
+  </ol>
+</section>
+<section>
+  <h2>構造化参照の書き方</h2>
+  <p>構造化参照は、テーブルの部品を名前で指す書き方です。基本形は「テーブル名[列名]」で、たとえばテーブル名「売上表」の「金額」列全体は「売上表[金額]」と書きます。合計なら「=SUM(売上表[金額])」です。数式を入力中にテーブル名を打ち始めると候補が表示され、列名も一覧から選べるため、打ち間違いは起きにくくなっています。</p>
+  <p>列だけでなく、テーブルの部分を指定する記号もあります。見出し行や集計行を含めるかどうかを、[#見出し]・[#データ]・[#集計]・[#すべて]で切り替えます。行方向の計算では「@」を使い、「=[@単価]*[@数量]」のように、その行の値を指す書き方をします。テーブル内に計算列を作ると、この数式が列全体に自動で広がります。</p>
+  <ul>
+    <li>売上表[金額]：金額列のデータ部分（見出し・集計行は含まない）</li>
+    <li>売上表[#すべて]：見出し・データ・集計行を含むテーブル全体</li>
+    <li>売上表[[#見出し],[金額]]：金額列の見出しセルだけ、のように部分を組み合わせて指定できる</li>
+    <li>=[@単価]*[@数量]：同じ行の単価と数量（計算列で使う形）</li>
+  </ul>
+</section>
+<section>
+  <h2>通常のセル参照との違い</h2>
+  <p>構造化参照には、セル番地の参照と違うクセが2つあります。1つ目は、数式を横にコピーしても列の指定がずれないことです。「売上表[金額]」を横にコピーしても「売上表[数量]」には変わりません。列ごとに違う列を参照したい場合は、それぞれ書き分ける必要があります。2つ目は、テーブル名や列名を変更すると、使っている数式側も自動で追随することです。列名を「金額」から「売上金額」に変えても、数式は自動で書き換わります。</p>
+  <p>逆に、テーブルを削除したり範囲に変換したりすると、構造化参照は通常のセル参照に置き換わります。共有相手が古いExcelを使っている場合は、テーブル機能自体がExcel 2007以降の機能である点も確認しておくと安全です。</p>
+</section>
+<section>
+  <h2>つまずきやすい点と注意点</h2>
+  <p>よくある失敗は、見出しに数式や空白が入っている表をテーブル化しようとするケースです。見出し行のセルが空白だと自動で「列1」のような名前が付き、構造化参照が分かりにくくなります。テーブル化の前に、見出しは重複のない文字列に整えておくのが先決です。</p>
+  <p>また、テーブル内ではセルの結合ができません。レイアウト目的で結合した表は、先に結合を解除してからテーブル化してください。印刷や提出が目的の「見せる表」と、集計に使う「データの表」は分けて考え、テーブル化するのはデータ側、という線引きも有効です。</p>
+  <ul>
+    <li>見出しの重複・空白は先に直す（構造化参照の読みやすさに直結する）</li>
+    <li>テーブル名は日本語でも付けられるが、スペースは使えない</li>
+    <li>フィルターで非表示の行も、SUMなどの通常の集計では対象に含まれる。絞り込みに連動させたいなら集計行かSUBTOTALを使う</li>
+  </ul>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>表の先頭行に見出しがあり、途中に空白行・空白列が入っていないか</li>
+    <li>同じ列に数値と文字列が混在していないか（集計や並べ替えでずれる原因になる）</li>
+    <li>テーブルに付ける名前を決めたか（「売上表」など、内容が分かる名前が後で効く）</li>
+    <li>すでに結合セルが含まれていないか（テーブル化できない・崩れる原因になる）</li>
+    <li>テーブル化はExcel 2007以降の機能で、古い形式（.xls）では使えないことを知っているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/create-and-format-tables" target="_blank" rel="noopener">Microsoft Support</a>「テーブルの作成と書式設定（テーブル化の手順、集計行、範囲への変換）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/using-structured-references-with-excel-tables" target="_blank" rel="noopener">Microsoft Support</a>「Excel テーブルでの構造化参照の使用（指定子の種類と書き方）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-workday.html">解説：営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</a></li>
+      <li><a href="/excel/guide-if-ifs.html">解説：IF関数とIFS関数（条件で表示を切り替える）</a></li>
+      <li><a href="/excel/guide-formula-errors.html">解説：数式エラーの読み方と直し方（エラー値の種類と切り分け）</a></li>
+      <li><a href="/excel/guide-named-ranges.html">解説：名前の定義と名前付き範囲（名前マネージャー・スコープ・数式での利用）</a></li>
+      <li><a href="/excel/guide-pivot-value-patterns.html">解説：ピボットテーブルの値フィールド設定（集計方法・計算の種類）</a></li>
+      <li><a href="/excel/guide-paste-special.html">解説：形式を選択して貼り付け（値貼り付け・演算・行/列の入れ替え）</a></li>
+      <li><a href="/excel/guide-goal-seek.html">解説：ゴールシークとWhat-If分析（逆算・シナリオ・データテーブル）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

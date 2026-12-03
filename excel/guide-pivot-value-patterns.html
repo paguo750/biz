@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ピボットテーブルの値フィールド設定｜集計方法の変更と割合・累計などの計算の種類｜ビジぱぐ</title>
+<meta name="description" content="ピボットテーブルの「値フィールドの設定」を使いこなすためのガイドです。合計・個数・平均などの集計方法の選び方と、総計に対する割合・累計・差分といった「計算の種類」の使い方を、実務パターンで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-pivot-value-patterns.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="ピボットテーブルの値フィールド設定｜集計方法の変更と割合・累計などの計算の種類｜ビジぱぐ">
+<meta property="og:description" content="ピボットテーブルの「値フィールドの設定」を使いこなすためのガイドです。合計・個数・平均などの集計方法の選び方と、総計に対する割合・累計・差分といった「計算の種類」の使い方を、実務パターンで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-pivot-value-patterns.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "ピボットテーブルの値フィールド設定（集計方法・計算の種類）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ ピボットテーブルの値フィールド設定（集計方法・計算の種類）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>ピボットテーブルの値フィールド設定（集計方法・計算の種類）</h1>
+  <p class="lead">ピボットテーブルは置いて終わりではなく、「値」の集計のしかたを変えることで見えるものが変わります。金額の合計だけでなく、総計に対する割合（構成比）、月ごとの累計、前月との差分といった形は、すべて「値フィールドの設定」から作れます。同じフィールドを2回入れて、片方を合計・もう片方を割合にするのが定番の型です。このページでは、集計方法と計算の種類の使い分けを実務パターンで整理します。</p>
+</section>
+<section>
+  <h2>値フィールドの設定を開く</h2>
+  <p>値エリアに入れたフィールドは、初期状態では数値なら「合計」、文字列や空白を含む列は「個数」で集計されます。この集計のしかたを変える画面が「値フィールドの設定」です。ピボットテーブル内の値のセルを右クリックして［値フィールドの設定］を選ぶか、フィールドリストの値エリアでフィールド名のプルダウンから開きます。</p>
+  <p>設定画面は大きく2つのタブに分かれます。「集計方法」タブでは合計・個数・平均などの基本集計を選び、「計算の種類」タブでは割合・累計・差分のような、集計した値同士の再計算を指定します。まず集計方法で土台を作り、必要なら計算の種類で見せ方を変える、という順番で考えます。</p>
+  <ol>
+    <li>ピボットテーブル内の、設定を変えたい値のセルを右クリックする</li>
+    <li>［値フィールドの設定］を選ぶ</li>
+    <li>［集計方法］タブで合計・個数・平均など選ぶ</li>
+    <li>割合や累計にしたい場合は［計算の種類］タブで種類を選ぶ</li>
+    <li>［表示形式］から桁区切りや小数点の桁数を設定し、［OK］をクリックする</li>
+  </ol>
+</section>
+<section>
+  <h2>集計方法の選び方</h2>
+  <p>集計方法は「何を代表値とするか」の選択です。金額や数量は合計、受注件数や来客数は個数、単価や達成率は平均、というように、列の意味に合わせて選びます。最大・最小は「一番大きい取引先」「最速の処理時間」のような極端値を見たいときに使います。</p>
+  <p>注意したいのは「個数」と「数値の個数」の違いです。「個数」は空白以外のセル（文字列含む）の件数、「数値の個数」は数値が入ったセルだけの件数です。また、数値の列なのに初期表示が「個数」になった場合は、列の中に空白や文字列が混ざっているサインです。元データを整えると「合計」に戻ります。</p>
+  <ul>
+    <li>合計：金額・数量の総量を見る</li>
+    <li>個数：行数ベースの件数を見る（文字列の列はこれになる）</li>
+    <li>平均：単価・1件あたりの水準を見る。ただし「平均の平均」は全体平均と一致しない点に注意</li>
+    <li>最大・最小：外れ値やトップ・ワーストの確認に使う</li>
+    <li>積：各値を掛け合わせる。実務で使う場面は限られる</li>
+  </ul>
+</section>
+<section>
+  <h2>計算の種類で割合を出す（構成比のパターン）</h2>
+  <p>「計算の種類」でよく使うのが割合です。「総計に対する割合」は全体の中での構成比、「列集計に対する割合」「行集計に対する割合」は、それぞれ列方向・行方向の小計を100%とした割合です。たとえば行に商品カテゴリ、列に月を置いた表で「列集計に対する割合」を選ぶと、月ごとのカテゴリ別構成比が出ます。</p>
+  <p>実務の定番は、同じフィールドを値エリアに2回入れる型です。1つ目は「合計」のまま金額を、2つ目は計算の種類を「総計に対する割合」にして構成比を並べます。フィールドリストで同じ列をもう一度値エリアへドラッグするだけで追加できます。</p>
+  <ol>
+    <li>フィールドリストから、割合も見たい列を値エリアにもう1つドラッグする</li>
+    <li>追加された側の値セルを右クリックし、［値フィールドの設定］を開く</li>
+    <li>［計算の種類］タブで「総計に対する割合」などを選ぶ</li>
+    <li>［表示形式］でパーセント表示と小数桁を整える</li>
+    <li>フィールド名を「構成比」のように分かりやすい表示名に変える（設定画面の［表示名］）</li>
+  </ol>
+</section>
+<section>
+  <h2>累計と差分を使うパターン</h2>
+  <p>月次の推移を見る表では、「累計」と「差分」が効きます。計算の種類で「累計」を選び、基準フィールドに月を指定すると、月を追うごとに積み上がる売上累計になります。年度の進捗確認にそのまま使える形です。「差分」は、基準フィールドの前の項目との差を表示するもので、前月比の金額差を出すのに使います。「差分の割合」にすると、前月比の増減率になります。</p>
+  <p>どちらの場合も、基準フィールド（月など）が時系列順に並んでいることが前提です。並びが崩れていると累計も差分も意味を失うため、フィールドの並べ替えを確認してから使ってください。最初の項目は比較相手がないため、差分では空白になります。</p>
+  <ul>
+    <li>累計：年度累計の進捗、目標に対する消化ペースの確認</li>
+    <li>差分：前月との金額差（増えた・減ったの絶対額）</li>
+    <li>差分の割合：前月比の増減率</li>
+    <li>基準値に対する割合・差分：特定の月（例：4月）を100・基準として他月と比較する</li>
+  </ul>
+</section>
+<section>
+  <h2>順位と指数、その他の計算の種類</h2>
+  <p>「昇順ランク」「降順ランク」を選ぶと、値の大きさから順位を表示できます。支店別売上のランキング表などが、並べ替えをしなくても作れます。同じ値の場合は同じ順位が付きます。</p>
+  <p>「指数」は、全体の中での相対的な大きさを（その値×総計）÷（行の総計×列の総計）で表すもので、行と列の両方に項目があるクロス集計で、どの組み合わせが全体傾向より強いかを見る指標です。使う場面は限られますが、計算の種類の一覧に並んでいるため、存在だけ知っておくと混乱しません。</p>
+</section>
+<section>
+  <h2>つまずきやすい点と注意点</h2>
+  <p>割合の数字が想定と違う場合、多くは分母の取り違えです。「総計に対する割合」と「列集計に対する割合」は、表の形が同じでも意味が異なります。レポートに使う前に、1つのセルを手計算と照合してください。</p>
+  <p>また、値の表示形式は元の表の書式を引き継ぎません。金額に桁区切りが付かない、割合が0.35のように小数で出る、といった場合は、セルの書式設定ではなく値フィールドの設定の［表示形式］から直します。最後に、平均の落とし穴として、月別平均をさらに平均すると件数の重みが消えて全体平均とずれます。全体の平均が欲しい場合は、元データ側のフィールドを直接「平均」で集計し直してください。</p>
+  <ul>
+    <li>割合は分母（総計・行・列）を必ず確認する</li>
+    <li>表示形式はフィールド側で設定する（セルの書式設定では保持されないことがある）</li>
+    <li>平均の再平均はしない。必要な代表値は集計方法から選び直す</li>
+  </ul>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>知りたいのが「大きさ（合計）」「件数（個数）」「水準（平均）」のどれかを先に決めたか</li>
+    <li>割合を出す場合、分母が総計・行・列のどれなのかを決めたか</li>
+    <li>同じフィールドを2回使って「金額と構成比」を並べる型を知っているか</li>
+    <li>元データに空白や文字列が混ざっていると「個数」に寄ってしまうことを知っているか</li>
+    <li>値の表示形式（桁区切り・小数）はフィールド側で設定するものだと理解したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/calculate-values-in-a-pivottable" target="_blank" rel="noopener">Microsoft Support</a>「ピボットテーブルで値を計算する（集計方法と計算の種類の一覧）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/subtotal-and-total-fields-in-a-pivottable" target="_blank" rel="noopener">Microsoft Support</a>「ピボットテーブルの小計と総計のフィールド（小計・総計の表示切り替え）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/drill.html">Excelショートカットキー 一問一答ドリル</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-workday.html">解説：営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</a></li>
+      <li><a href="/excel/guide-if-ifs.html">解説：IF関数とIFS関数（条件で表示を切り替える）</a></li>
+      <li><a href="/excel/guide-formula-errors.html">解説：数式エラーの読み方と直し方（エラー値の種類と切り分け）</a></li>
+      <li><a href="/excel/guide-table-structured.html">解説：テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</a></li>
+      <li><a href="/excel/guide-named-ranges.html">解説：名前の定義と名前付き範囲（名前マネージャー・スコープ・数式での利用）</a></li>
+      <li><a href="/excel/guide-paste-special.html">解説：形式を選択して貼り付け（値貼り付け・演算・行/列の入れ替え）</a></li>
+      <li><a href="/excel/guide-goal-seek.html">解説：ゴールシークとWhat-If分析（逆算・シナリオ・データテーブル）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

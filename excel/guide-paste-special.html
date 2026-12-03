@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形式を選択して貼り付けの使い方｜値の固定・演算貼り付け・行列の入れ替え｜ビジぱぐ</title>
+<meta name="description" content="通常の貼り付けではできない操作をまとめた「形式を選択して貼り付け」のガイドです。数式を値に固定する、コピーした値で一括して加算・乗算する、行と列を入れ替えるなど、実務パターンを手順で整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-paste-special.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="形式を選択して貼り付けの使い方｜値の固定・演算貼り付け・行列の入れ替え｜ビジぱぐ">
+<meta property="og:description" content="通常の貼り付けではできない操作をまとめた「形式を選択して貼り付け」のガイドです。数式を値に固定する、コピーした値で一括して加算・乗算する、行と列を入れ替えるなど、実務パターンを手順で整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-paste-special.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "形式を選択して貼り付け（値貼り付け・演算・行/列の入れ替え）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 形式を選択して貼り付け（値貼り付け・演算・行/列の入れ替え）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>形式を選択して貼り付け（値貼り付け・演算・行/列の入れ替え）</h1>
+  <p class="lead">Ctrl＋Vの通常の貼り付けは、数式・書式・値のすべてをそのまま移します。実務では「計算結果だけを残したい」「全商品の単価を一括で1.1倍したい」「縦の表を横に組み替えたい」という場面が多く、これらは通常の貼り付けではできません。「形式を選択して貼り付け」を使うと、移す要素（値だけ・書式だけなど）と、移し方の計算（加算・乗算など）を選べます。このページでは、よく使うパターンを手順で整理します。</p>
+</section>
+<section>
+  <h2>形式を選択して貼り付けでできること</h2>
+  <p>形式を選択して貼り付けは、コピーしたセルの「どの部分を」「どう計算して」貼るかを選ぶ機能です。ダイアログは、コピー後に貼り付け先を選んでCtrl＋Alt＋Vを押すか、右クリック→［形式を選択して貼り付け］で開きます。</p>
+  <p>選べる内容は大きく3グループです。貼り付ける要素（すべて・数式・値・書式・入力規則など）、演算（加算・減算・乗算・除算）、その他の指定（空白セルを無視、行/列の入れ替え）です。要素と演算は組み合わせて使えます。</p>
+  <ol>
+    <li>コピー元のセルや範囲を選び、Ctrl＋Cでコピーする</li>
+    <li>貼り付け先のセルをクリックする</li>
+    <li>Ctrl＋Alt＋Vを押してダイアログを開く</li>
+    <li>要素（値・書式など）と、必要なら演算（乗算など）を選ぶ</li>
+    <li>［OK］をクリックして貼り付ける。終わったらEscでコピー状態を解除する</li>
+  </ol>
+</section>
+<section>
+  <h2>数式を値に固定する（値貼り付け）</h2>
+  <p>最も使う場面が多いのが値貼り付けです。計算済みの数式を、その結果の値だけに置き換えます。元データを消す・並べ替える予定がある表や、提出用に数式を残したくない表で使います。コピー元と貼り付け先が同じ範囲でも実行できます。</p>
+  <p>ダイアログで「値」を選ぶと書式は移りません。桁区切りなどの数値の書式も一緒に残したい場合は「値と数値の書式」を選びます。逆に、書式だけを別の範囲へ移したい場合は「書式」を選びます。</p>
+  <ol>
+    <li>数式が入った範囲を選び、Ctrl＋Cでコピーする</li>
+    <li>同じ範囲が選択された状態で、Ctrl＋Alt＋Vを押す</li>
+    <li>［値］（または［値と数値の書式］）を選んで［OK］をクリックする</li>
+    <li>数式バーで、セルが数式ではなく値になっていることを確認する</li>
+  </ol>
+  <ul>
+    <li>右クリックメニューや貼り付けオプションの「値」アイコンからも同じ操作ができる</li>
+    <li>値に固定した後は、参照元のデータを消しても数字は変わらない。逆に、自動で追随もしないため、更新が続く表では固定のタイミングに注意する</li>
+  </ul>
+</section>
+<section>
+  <h2>演算貼り付けで一括計算する</h2>
+  <p>演算貼り付けは、コピーした値を、貼り付け先の各セルに足す・引く・掛ける・割る機能です。たとえば単価表の全セルを1.1倍したい場合、空きセルに「1.1」と入力してコピーし、単価の範囲に「乗算」で貼り付けると、一括で書き換わります。数式を埋め込まずに済むため、単発の値上げ・値引きや端数調整に使います。</p>
+  <p>応用として、「文字列として入力された数字を数値に戻す」処理にも使えます。空きセルに「0」を入れてコピーし、対象範囲へ「加算」で貼り付けると、見た目を変えずに数値化できます（0を足しても値は変わらないため）。</p>
+  <ol>
+    <li>空きセルに、計算に使う値（例：1.1）を入力してコピーする</li>
+    <li>書き換えたい範囲を選択する</li>
+    <li>Ctrl＋Alt＋Vを押し、演算で［乗算］（用途に応じて加算・減算・除算）を選ぶ</li>
+    <li>［OK］をクリックし、数件を手計算と照合する</li>
+    <li>作業用に入れた値のセルを消す</li>
+  </ol>
+  <ul>
+    <li>貼り付け先が数式セルの場合、数式の計算結果に演算が組み込まれた形に書き換わる。想定外の書き換えを避けるため、まず1セルで試すのが安全</li>
+    <li>パーセント表示のセルへの演算は、表示と実数の違いに注意する（10%と表示されていても実数は0.1）</li>
+  </ul>
+</section>
+<section>
+  <h2>行と列を入れ替える</h2>
+  <p>ダイアログの［行/列の入れ替え］にチェックを入れると、縦方向の項目と横方向の項目が入れ替わった形で貼り付きます。月が縦に並んだ表を、月が横に並ぶ報告用レイアウトに組み替えるような場面で使います。</p>
+  <p>注意点として、入れ替えは貼り付け先に元の表とは縦横が逆の広さの空きが必要です。数式を含む表を入れ替えると、参照がずれて意図しない結果になることがあります。数式の表は、先に値貼り付けで固定してから入れ替えるか、結果を確認しながら進めてください。</p>
+</section>
+<section>
+  <h2>その他の便利な指定</h2>
+  <p>「空白セルを無視」にチェックを入れると、コピー元の空白セルが貼り付け先の値を上書きしなくなります。歯抜けの修正データを、既存表の上から重ねて更新するような場面で使います。</p>
+  <p>「リンク貼り付け」は、値ではなく参照式（=元セル）を貼り付ける指定です。元データを直すと貼り付け先も追随します。「書式」や「列幅」の貼り付けと組み合わせることはできませんが、要素の選択肢には「コメントとメモ」や「入力規則」もあり、プルダウンの設定だけを別の範囲へ複写する、といった使い方もできます。</p>
+</section>
+<section>
+  <h2>つまずきやすい点と注意点</h2>
+  <p>演算貼り付けと値の固定は、どちらも元の状態へ戻せません（直後であればCtrl＋Zで戻せますが、保存して閉じた後は戻りません）。重要な表では、作業前にシートをコピーして退避しておくのが確実です。</p>
+  <p>また、形式を選択して貼り付けの選択肢は、コピー元がExcel内のセルかどうかで変わります。Webページなど外部からコピーした場合は専用のダイアログになり、このページの操作とは異なります。外部データの取り込みは、貼り付け後に文字列関数や区切り位置で整える方法が確実です。</p>
+  <ul>
+    <li>演算・値固定の前にはシートのバックアップを取る</li>
+    <li>貼り付けオプションのアイコン（値・書式など）は通常の貼り付け直後にも選べる。細かい指定はCtrl＋Alt＋Vのダイアログが確実</li>
+    <li>「すべて貼り付け」は通常のCtrl＋Vと同じ。要素を絞る場面だけ本機能を使う</li>
+  </ul>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>移したいのが「値」「数式」「書式」のどれか（または全部か）を先に決めたか</li>
+    <li>演算貼り付けは貼り付け先の値を直接書き換え、元に戻せない場面があると理解したか</li>
+    <li>数式を値に固定する前に、再計算が必要なブックかどうかを確認したか</li>
+    <li>行列の入れ替えでは、貼り付け先に十分な空き範囲があるか</li>
+    <li>大事な表では、まず別シートや空き列で試してから本番に適用する段取りにしたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/copy-and-paste-specific-cell-contents" target="_blank" rel="noopener">Microsoft Support</a>「特定のセルの内容をコピーして貼り付ける（形式を選択して貼り付けの要素・演算・入れ替えの各指定）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-workday.html">解説：営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</a></li>
+      <li><a href="/excel/guide-if-ifs.html">解説：IF関数とIFS関数（条件で表示を切り替える）</a></li>
+      <li><a href="/excel/guide-formula-errors.html">解説：数式エラーの読み方と直し方（エラー値の種類と切り分け）</a></li>
+      <li><a href="/excel/guide-table-structured.html">解説：テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</a></li>
+      <li><a href="/excel/guide-named-ranges.html">解説：名前の定義と名前付き範囲（名前マネージャー・スコープ・数式での利用）</a></li>
+      <li><a href="/excel/guide-pivot-value-patterns.html">解説：ピボットテーブルの値フィールド設定（集計方法・計算の種類）</a></li>
+      <li><a href="/excel/guide-goal-seek.html">解説：ゴールシークとWhat-If分析（逆算・シナリオ・データテーブル）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

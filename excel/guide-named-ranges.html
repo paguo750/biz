@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名前の定義と名前付き範囲の使い方｜数式を読みやすくする名前マネージャーの操作｜ビジぱぐ</title>
+<meta name="description" content="セル範囲や値に名前を付ける「名前の定義」の手順と、数式での使い方を整理しました。スコープ（ブック・シート）の違い、名前マネージャーでの編集・削除、付けてはいけない名前のルールまで解説します。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-named-ranges.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="名前の定義と名前付き範囲の使い方｜数式を読みやすくする名前マネージャーの操作｜ビジぱぐ">
+<meta property="og:description" content="セル範囲や値に名前を付ける「名前の定義」の手順と、数式での使い方を整理しました。スコープ（ブック・シート）の違い、名前マネージャーでの編集・削除、付けてはいけない名前のルールまで解説します。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-named-ranges.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "名前の定義と名前付き範囲（名前マネージャー・スコープ・数式での利用）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 名前の定義と名前付き範囲（名前マネージャー・スコープ・数式での利用）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>名前の定義と名前付き範囲（名前マネージャー・スコープ・数式での利用）</h1>
+  <p class="lead">「=SUM(売上!B2:B500)」のような数式は、範囲が何を指すのかを毎回シートで確認しないと読めません。Excelの「名前の定義」を使うと、範囲や値に「売上範囲」「消費税率」のような名前を付けて、数式の中でそのまま使えます。名前は絶対参照として働くため、数式をコピーしても参照がずれない利点もあります。このページでは、名前の付け方・管理の仕方・守るべきルールを整理します。</p>
+</section>
+<section>
+  <h2>名前の定義でできること</h2>
+  <p>名前の定義は、セル・範囲・定数・数式に別名を付ける機能です。名前を付けた範囲は、SUMやVLOOKUPなど通常の参照が入る場所ならどこでも使えます。たとえば「=SUM(売上範囲)」のように書けば、シート名や番地を追わなくても意味が読めます。</p>
+  <p>名前の参照は常に絶対参照です。数式をコピーしても名前が指す先は変わらないため、税率や単価表のような「固定の参照先」を名前で持つと、$を付ける付けないで悩む場面が減ります。絶対参照・相対参照の基本は、別ページ「絶対参照と相対参照の違い」で解説しています。</p>
+</section>
+<section>
+  <h2>名前を付ける3つの方法</h2>
+  <p>付け方は主に3通りです。1つだけ急いで付けたいとき、まとめて付けたいとき、定数を登録したいときで使い分けます。</p>
+  <ol>
+    <li>方法1（名前ボックス）：範囲を選択し、数式バーの左にある［名前ボックス］に名前を入力してEnter。手軽だが、スコープはブック全体になる</li>
+    <li>方法2（名前の定義）：［数式］タブ→［名前の定義］を開き、名前・スコープ・参照範囲を指定する。定数や数式に名前を付ける場合もこちら</li>
+    <li>方法3（選択範囲から作成）：見出し付きの表を選び、［数式］タブ→［選択範囲から作成］（Ctrl＋Shift＋F3）で、上端行・左端列の見出しをそのまま名前に一括変換する</li>
+  </ol>
+  <ul>
+    <li>定数に名前を付ける例：［名前の定義］で名前「消費税率」、参照範囲に「=0.1」と入力すると、数式で「=金額*消費税率」と書ける</li>
+    <li>数式に名前を付ける例：参照範囲に「=SUM(Sheet1!$B$2:$B$10)」のような式自体を登録しておくこともできる</li>
+  </ul>
+</section>
+<section>
+  <h2>スコープ（使える範囲）の考え方</h2>
+  <p>名前には「スコープ」という有効範囲があります。スコープが「ブック」の名前は、どのシートからでも使えます。スコープが特定のシートの名前は、そのシートの中でだけ使え、別のシートでは同じ名前を別々に持てます。</p>
+  <p>月次シートが12枚あるようなブックで、シートごとに「今月売上」のような名前を使い分けたい場合はシートスコープが向いています。逆に、税率やマスター表のようにブック共通のものはブックスコープです。シートをコピーすると、そのシートのスコープの名前も一緒に複製される点は覚えておいてください。</p>
+</section>
+<section>
+  <h2>名前マネージャーでの編集と削除</h2>
+  <p>付けた名前の一覧は、［数式］タブ→［名前マネージャー］（Ctrl＋F3）で確認できます。ここでは参照範囲の変更、名前の編集、削除、コメントの記入ができます。参照範囲を広げ忘れて集計漏れになる、という事故はここで定期的に確認すると防げます。</p>
+  <p>削除には注意が必要です。その名前を使っている数式は「#NAME?」エラーになります。削除の前に、名前マネージャーで「参照先」を確認し、検索（Ctrl＋Fで名前を検索）で使用箇所がないか確かめてから消してください。フィルター機能で、エラーがある名前やシートスコープの名前だけを絞り込むこともできます。</p>
+  <ol>
+    <li>［数式］タブ→［名前マネージャー］を開く（Ctrl＋F3）</li>
+    <li>対象の名前を選び、［編集］で参照範囲やコメントを直す</li>
+    <li>削除する場合は、使用中の数式がないか先に確認してから［削除］</li>
+    <li>［フィルター］で「エラーがある名前」などを絞り込み、壊れた名前を洗い出す</li>
+  </ol>
+</section>
+<section>
+  <h2>数式の中での使い方</h2>
+  <p>数式の入力中に名前の先頭数文字を打つと候補が表示され、Tabキーで確定できます。すでに書いた数式の範囲を名前に置き換えたい場合は、名前を定義した後に［数式］タブ→［名前の定義］の横にある［名前の適用］を使うと、一致する参照をまとめて名前に置き換えられます。</p>
+  <p>名前は、入力規則のプルダウンの参照先や、グラフのデータ範囲にも使えます。プルダウンの元リストに名前を付けておくと、リストの場所を移動しても入力規則側を直さずに済みます。プルダウン自体の作り方は、別ページ「プルダウン（ドロップダウンリスト）の作り方」で解説しています。</p>
+</section>
+<section>
+  <h2>名前のルールと注意点</h2>
+  <p>名前には付け方の制約があります。先頭は文字・「_」・「\」のいずれかで、数字から始めることはできません。スペースは使えず、区切りには「_」を使います。「A1」や「R1C1」のようなセル参照と見分けがつかない名前も付けられません。大文字・小文字は区別されないため、「Sales」と「sales」は同じ名前として扱われます。</p>
+  <p>実務上の注意点として、行や列を挿入・削除すると名前の参照範囲も自動で広がったり縮んだりします。これは便利な反面、「範囲の末尾に足したつもりが含まれていない」といったずれの原因にもなります。範囲のすぐ外側に足したデータは含まれないことがあるため、集計対象を広げたときは名前マネージャーで参照先を確認する習慣を付けてください。</p>
+  <ul>
+    <li>使えない名前の例：「A1」（セル参照と同じ）、「2026売上」（数字始まり）、「売上 合計」（スペース入り）</li>
+    <li>名前の長さは最大255文字だが、実務では短く意味の通る名前が扱いやすい</li>
+    <li>テーブルの名前（構造化参照）と名前付き範囲は別物だが、併用は可能。テーブル側は「テーブル機能と構造化参照の使い方」を参照</li>
+  </ul>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>名前を付ける対象が「範囲」か「値（定数）」か「数式」かを決めたか</li>
+    <li>名前の付け方のルール（先頭は文字・スペース不可・セル番地と紛らわしい名前は不可）を知っているか</li>
+    <li>その名前をブック全体で使うのか、特定のシートだけで使うのか（スコープ）を決めたか</li>
+    <li>似た名前を乱立させないよう、命名の基準（例：○○範囲、○○率）をそろえたか</li>
+    <li>後任や共有相手が名前の意味を追えるよう、一覧を印刷・メモできる状態にしておくか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/define-and-use-names-in-formulas" target="_blank" rel="noopener">Microsoft Support</a>「数式で名前を定義して使用する（名前のルール、スコープ、名前マネージャーの操作）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-workday.html">解説：営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</a></li>
+      <li><a href="/excel/guide-if-ifs.html">解説：IF関数とIFS関数（条件で表示を切り替える）</a></li>
+      <li><a href="/excel/guide-formula-errors.html">解説：数式エラーの読み方と直し方（エラー値の種類と切り分け）</a></li>
+      <li><a href="/excel/guide-table-structured.html">解説：テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</a></li>
+      <li><a href="/excel/guide-pivot-value-patterns.html">解説：ピボットテーブルの値フィールド設定（集計方法・計算の種類）</a></li>
+      <li><a href="/excel/guide-paste-special.html">解説：形式を選択して貼り付け（値貼り付け・演算・行/列の入れ替え）</a></li>
+      <li><a href="/excel/guide-goal-seek.html">解説：ゴールシークとWhat-If分析（逆算・シナリオ・データテーブル）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

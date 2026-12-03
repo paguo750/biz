@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゴールシークとWhat-If分析の使い方｜目標値から逆算する手順とシナリオ・データテーブル｜ビジぱぐ</title>
+<meta name="description" content="目標の利益や売上から必要な条件を逆算する「ゴールシーク」の手順と、複数の前提を切り替えるシナリオ、感応度を一覧化するデータテーブルまで、ExcelのWhat-If分析3機能を実務例で整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/excel/guide-goal-seek.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="ゴールシークとWhat-If分析の使い方｜目標値から逆算する手順とシナリオ・データテーブル｜ビジぱぐ">
+<meta property="og:description" content="目標の利益や売上から必要な条件を逆算する「ゴールシーク」の手順と、複数の前提を切り替えるシナリオ、感応度を一覧化するデータテーブルまで、ExcelのWhat-If分析3機能を実務例で整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/excel/guide-goal-seek.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "ゴールシークとWhat-If分析（逆算・シナリオ・データテーブル）"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ ゴールシークとWhat-If分析（逆算・シナリオ・データテーブル）</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
+  <h1>ゴールシークとWhat-If分析（逆算・シナリオ・データテーブル）</h1>
+  <p class="lead">「利益を100万円にするには、あといくつ売ればいいか」「金利が変わると返済額はどう動くか」——こうした逆算や感応度の確認は、数式を手でいじって試行錯誤しがちです。ExcelのWhat-If分析には、目標値から入力を逆算する「ゴールシーク」、前提の組み合わせを保存して切り替える「シナリオ」、入力を段階的に変えた結果を一覧にする「データテーブル」の3機能があります。このページでは、それぞれの使いどころと手順を整理します。</p>
+</section>
+<section>
+  <h2>What-If分析の3機能と使い分け</h2>
+  <p>3機能は、データタブの［What-If分析］の中にまとまっています。ゴールシークは「結果から入力を逆算する」機能で、変えるセルは1つだけです。シナリオは「前提の組み合わせに名前を付けて保存し、切り替える」機能で、楽観・標準・悲観のようなパターンの比較に向きます。データテーブルは「入力を段階的に変えたときの結果を、表の形で一覧化する」機能で、感応度の確認に向きます。</p>
+  <p>実務では、まずゴールシークで「必要な水準」を掴み、シナリオで現実的な前提パターンを比べ、必要ならデータテーブルで周辺の動きを見る、という組み合わせが基本形です。</p>
+</section>
+<section>
+  <h2>ゴールシークで目標値から逆算する</h2>
+  <p>ゴールシークは、数式セルの結果が目標値になるよう、指定した1つの入力セルを自動で調整する機能です。たとえば、利益のセルが「=売上-費用」で、売上が数量×単価の数式につながっている場合、目標利益を指定し、変化させるセルに数量のセルを指定すると、必要な数量が逆算されます。</p>
+  <p>前提として、数式セルは変化させるセルを（直接・間接に）参照している必要があります。また、変化させるセルには数式ではなく値が入っていなければなりません。</p>
+  <ol>
+    <li>［データ］タブ→［What-If分析］→［ゴールシーク］を選ぶ</li>
+    <li>［数式セル］に、目標を持たせたい数式のセルを指定する</li>
+    <li>［目標値］に、到達させたい数値を入力する</li>
+    <li>［変化させるセル］に、調整してよい入力セルを指定する</li>
+    <li>［OK］をクリックすると計算が始まり、解が見つかれば変化させるセルに値が入る</li>
+    <li>結果を採用するなら［OK］、やめるなら［キャンセル］で元の値に戻す</li>
+  </ol>
+  <ul>
+    <li>解が見つからない場合：目標が到達不可能な組み合わせか、変化させるセルとのつながりが切れていることが多い。数式の参照関係を確認する</li>
+    <li>解は近似値のため、数量のような整数であるべきセルに小数が返ることがある。その場合は切り上げ・切り下げて再計算し、目標を超える側で採用する</li>
+  </ul>
+</section>
+<section>
+  <h2>シナリオで前提パターンを切り替える</h2>
+  <p>シナリオは、複数の入力セルの値の組み合わせに名前を付けて保存する機能です。「シナリオマネージャー」から追加・表示ができ、選んだシナリオの値がシートに反映されます。単価・数量・原価率のような前提が複数ある計画表で、パターンごとの利益を比べたいときに使います。</p>
+  <p>シナリオの要約レポートを作ると、各シナリオの入力値と結果セルを並べた別シートの表が生成されます。会議資料に前提比較をそのまま添えられる形です。ただし、要約は作った時点の値で固定されるため、前提を変えたら作り直しが必要です。</p>
+  <ol>
+    <li>［データ］タブ→［What-If分析］→［シナリオマネージャー］を開く</li>
+    <li>［追加］でシナリオ名（例：標準ケース）を付け、変化させるセル（前提のセル範囲）を指定する</li>
+    <li>各セルの値を入力して［OK］。同じ手順で他のパターンも登録する</li>
+    <li>一覧からシナリオを選んで［表示］を押すと、シートの前提がその値に切り替わる</li>
+    <li>比較表が要る場合は［要約］から結果セルを指定してレポートを生成する</li>
+  </ol>
+</section>
+<section>
+  <h2>データテーブルで感応度を一覧化する</h2>
+  <p>データテーブルは、1つまたは2つの入力を段階的に変えたときの結果を、自動で表に展開する機能です。たとえば借入額の表で、金利を縦に0.5%刻みで並べ、期間を横に並べれば、各組み合わせの返済額が一覧になります。左上の角に結果の数式セルへの参照を置くのが作法です。</p>
+  <p>表全体は配列数式として入力されるため、セルの一部だけを編集・削除することはできません。変更したい場合は表全体を選択して作り直します。また、データテーブルを含むブックは再計算のたびに表全体を計算し直すため、大きな表を何枚も作ると動作が重くなります。</p>
+  <ol>
+    <li>結果を見たい数式セルへの参照を、表の左上の角に入力する（例：=返済額のセル）</li>
+    <li>縦方向に、段階的に変える入力値（例：金利）を並べる</li>
+    <li>表全体を選択し、［データ］タブ→［What-If分析］→［データテーブル］を開く</li>
+    <li>［列の入力セル］に、元の計算で金利を入れるセルを指定する（横方向の入力がある場合は［行の入力セル］も指定）</li>
+    <li>［OK］をクリックすると、各組み合わせの結果が表に展開される</li>
+  </ol>
+</section>
+<section>
+  <h2>実務での組み合わせ例</h2>
+  <p>損益の計画表を例にすると、使い方は次のようになります。まずゴールシークで「目標利益に必要な売上数量」を逆算し、現実的な水準かどうかを判断します。次に、その数量を挟んでシナリオを3パターン（控えめ・標準・強気）作り、単価や原価率も含めた前提で利益を比べます。最後に、単価の値下げ幅と数量の関係が論点になれば、データテーブルで単価×数量の利益マトリクスを作ります。</p>
+  <p>いずれの機能も、元の数式モデルが正しいことが前提です。逆算の前に、検算用のセルで数式の結果が実績と合うかを確かめておくと、分析の信頼度が上がります。</p>
+</section>
+<section>
+  <h2>つまずきやすい点と注意点</h2>
+  <p>ゴールシークで「解が見つからない」と出る場合、変化させるセルを数式経由で参照できていないか、目標値がそもそも到達できない範囲にあることがほとんどです。反復計算の回数や精度は、［ファイル］→［オプション］→［数式］の「反復計算を使用する」設定で調整できますが、むやみに精度を上げる前に、モデルの側に問題がないかを確認してください。</p>
+  <p>また、ゴールシークもシナリオの表示も、シートの入力値を実際に書き換えます。実行前の値を控えておくか、分析用のコピーシートで作業するのが安全です。Web版のExcelではゴールシークやデータテーブルが使えない場合があるため、その際はデスクトップアプリで開いてください。</p>
+  <ul>
+    <li>変化させるセルは1つだけ。複数条件の逆算は、シナリオやソルバー（アドイン）の領域になる</li>
+    <li>データテーブルは一部だけ編集できない。作り直しは表全体を選択してから</li>
+    <li>シナリオの要約レポートは静的な表。前提を変えたら再生成する</li>
+  </ul>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>目標となる数値が、数式で計算されているセルか（直接入力した値では逆算できない）</li>
+    <li>変化させるセルが「値」のセルか（数式のセルは変化させられない）</li>
+    <li>知りたいのが1つの条件の逆算か、複数の前提パターンの比較か、一覧化した感応度かを決めたか</li>
+    <li>ゴールシークの解は近似であり、現実的にありえない値（マイナス・小数）が返る場合があると知っているか</li>
+    <li>Web版Excelでは使えない機能があるため、必要ならデスクトップアプリで開く準備をしたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/use-goal-seek-to-find-the-result-you-want-by-adjusting-an-input-value" target="_blank" rel="noopener">Microsoft Support</a>「ゴールシークを使用して、入力値を調整して必要な結果を得る（ゴールシークの手順と前提）」</li>
+    <li><a href="https://support.microsoft.com/ja-jp/excel/get-started/calculate-multiple-results-by-using-a-data-table" target="_blank" rel="noopener">Microsoft Support</a>「データテーブルを使用して複数の結果を計算する（行・列の入力セルの指定方法）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月2日に確認して整理しました。画面の名称や手順は、Excelのバージョンによって異なる場合があります。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/excel/practice.html">Excel実践編：関数とピボット</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
+      <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
+      <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
+      <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
+      <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-dropdown.html">解説：プルダウン（ドロップダウンリスト）の作り方</a></li>
+      <li><a href="/excel/guide-sumif.html">解説：SUMIF・SUMIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-countif.html">解説：COUNTIF・COUNTIFS関数の使い方</a></li>
+      <li><a href="/excel/guide-iferror.html">解説：IFERROR関数の使い方</a></li>
+      <li><a href="/excel/guide-index-match.html">解説：INDEX＋MATCH関数の使い方</a></li>
+      <li><a href="/excel/guide-text-functions.html">解説：文字列関数の使い方（LEFT・RIGHT・MID・TEXT）</a></li>
+      <li><a href="/excel/guide-date-functions.html">解説：日付関数の使い方（TODAY・EDATE・DATEDIF）</a></li>
+      <li><a href="/excel/guide-round.html">解説：ROUND・ROUNDUP・ROUNDDOWN関数の使い方</a></li>
+      <li><a href="/excel/guide-subtotal.html">解説：SUBTOTAL関数の使い方</a></li>
+      <li><a href="/excel/guide-print-settings.html">解説：Excelの印刷設定と改ページの基本</a></li>
+      <li><a href="/excel/guide-absolute-reference.html">解説：絶対参照と相対参照の違い</a></li>
+      <li><a href="/excel/guide-pivot-advanced.html">解説：ピボットテーブルの応用（グループ化・スライサー・ピボットグラフ）</a></li>
+      <li><a href="/excel/guide-filter-sort.html">解説：フィルターと並べ替えの使い方</a></li>
+      <li><a href="/excel/guide-chart-types.html">解説：円グラフと複合グラフの使い方</a></li>
+      <li><a href="/excel/guide-pdf-print.html">解説：ExcelのPDF化と複数シートの印刷・出力</a></li>
+      <li><a href="/excel/guide-text-join-split.html">解説：文字列の結合・分割・置換（TEXTJOIN・TEXTSPLIT・SUBSTITUTE）</a></li>
+      <li><a href="/excel/guide-workday.html">解説：営業日の計算（WORKDAY・NETWORKDAYS・EOMONTH・WEEKDAY）</a></li>
+      <li><a href="/excel/guide-if-ifs.html">解説：IF関数とIFS関数（条件で表示を切り替える）</a></li>
+      <li><a href="/excel/guide-formula-errors.html">解説：数式エラーの読み方と直し方（エラー値の種類と切り分け）</a></li>
+      <li><a href="/excel/guide-table-structured.html">解説：テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</a></li>
+      <li><a href="/excel/guide-named-ranges.html">解説：名前の定義と名前付き範囲（名前マネージャー・スコープ・数式での利用）</a></li>
+      <li><a href="/excel/guide-pivot-value-patterns.html">解説：ピボットテーブルの値フィールド設定（集計方法・計算の種類）</a></li>
+      <li><a href="/excel/guide-paste-special.html">解説：形式を選択して貼り付け（値貼り付け・演算・行/列の入れ替え）</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：Microsoft Support・Microsoft Support｜最終更新：2026年12月2日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
