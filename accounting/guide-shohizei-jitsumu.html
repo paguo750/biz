@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消費税の実務｜課税区分の見分け方と、区分経理から申告までの流れ｜ビジぱぐ</title>
+<meta name="description" content="消費税の実務を解説します。課税・非課税・不課税・免税の4区分の見分け方、税率ごとに分ける区分経理、税込経理と税抜経理の違い、申告・納付の期限と中間申告の回数、簡易課税の入口まで、経理担当の実務の流れを整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/accounting/guide-shohizei-jitsumu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="消費税の実務｜課税区分の見分け方と、区分経理から申告までの流れ｜ビジぱぐ">
+<meta property="og:description" content="消費税の実務を解説します。課税・非課税・不課税・免税の4区分の見分け方、税率ごとに分ける区分経理、税込経理と税抜経理の違い、申告・納付の期限と中間申告の回数、簡易課税の入口まで、経理担当の実務の流れを整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/accounting/guide-shohizei-jitsumu.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "経理", "item": "https://biz.pug-o.jp/accounting/"}, {"@type": "ListItem", "position": 3, "name": "消費税の実務"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/accounting/">経理</a> ＞ 消費税の実務</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">経理｜実務ガイド</p>
+  <h1>消費税の実務</h1>
+  <p class="lead">消費税の経理は、日々の仕訳で取引を正しく区分することの積み重ねです。区分を間違えると、申告のときに集計し直すことになります。取引の4つの区分、税率ごとに分ける区分経理の考え方、申告までの流れを整理します。インボイス制度の実務は「インボイス制度の実務対応」のページで扱っています。</p>
+</section>
+<section>
+  <h2>取引の4つの区分</h2>
+  <p>消費税の対象になる取引は、大きく4つに分かれます。日々の仕訳では、この区分を取引ごとに付けることが出発点です。</p>
+  <p>間違えやすいのは、非課税と不課税の違いです。どちらも税金はかかりませんが、課税売上高に含めるかどうかなど、申告の集計での扱いが異なります。会計ソフトの税区分は、この4区分と税率の組み合わせで設定します。</p>
+  <ul>
+    <li>課税取引：国内で事業として対価を得て行う、資産の譲渡・貸付け・役務の提供（通常の売上や仕入れ）</li>
+    <li>非課税取引：課税の対象になじまないもの、社会政策的な配慮で課税しないもの（土地の譲渡・貸付け、有価証券の譲渡、利子、住宅の貸付けなど）</li>
+    <li>不課税取引：そもそも課税の対象外のもの（給与、税金、寄附金、保険金など）</li>
+    <li>免税取引：輸出のように、本来は課税だが税率が0％になるもの（輸出免税）</li>
+  </ul>
+</section>
+<section>
+  <h2>税率の区分と区分経理</h2>
+  <p>税率は原則10％で、飲食料品の譲渡と定期購読の新聞には軽減税率8％が適用されます。申告では税率ごとに売上と仕入れを集計するため、日々の記録も税率ごとに区分しておく必要があります。これを区分経理といい、請求書の記載（税率ごとの合計額）と帳簿の記録がそろうようにします。</p>
+  <p>仕入税額控除の計算方法（課税売上割合を使う方法など）は、課税売上高の規模によって使える方法が変わります。自社の計算方法は、申告書の作成時に毎期確認する項目です。</p>
+</section>
+<section>
+  <h2>税込経理と税抜経理</h2>
+  <p>消費税の経理方式には、取引を税込み金額で処理する税込経理方式と、本体価格と消費税を分けて処理する税抜経理方式があります。税抜経理では、売上に含まれる消費税を仮受消費税、仕入れに含まれる消費税を仮払消費税として分けて記録し、決算で差額を未払消費税などとして計上します。</p>
+  <p>どちらの方式でも、申告で計算する納付税額の考え方は同じですが、期中の数字の見え方（売上や利益の表示）が変わります。方式は一度決めたら継続し、会計ソフトの設定とそろえておきます。</p>
+</section>
+<section>
+  <h2>申告までの流れと期限</h2>
+  <p>法人の消費税の確定申告は、課税期間（原則として事業年度）終了の日の翌日から2か月以内に、申告と納付を行います。流れは「区分経理→税率ごとの集計→仕入税額控除の計算→申告・納付」です。</p>
+  <p>直前の課税期間の確定消費税額（地方消費税を含まない国税分）が48万円を超える事業者は、期の途中でも中間申告と納付が必要です。回数は年税額の大きさで決まります。中間納付額は、予定申告（直前の実績をもとに計算）か、仮決算による申告かを選べます。</p>
+  <ul>
+    <li>直前の確定消費税額が48万円超400万円以下：中間申告は年1回</li>
+    <li>400万円超4,800万円以下：年3回</li>
+    <li>4,800万円超：年11回</li>
+  </ul>
+</section>
+<section>
+  <h2>簡易課税の入口</h2>
+  <p>簡易課税は、基準期間（法人の場合は前々事業年度）の課税売上高が5,000万円以下の事業者が選べる計算方法です。売上に事業区分ごとの「みなし仕入率」を掛けて仕入税額を計算するため、仕入れを1件ずつ集計する必要がありません。適用には、適用を受けようとする課税期間の初日の前日までに届出書を提出します。</p>
+  <p>簡易課税を選ぶと、原則として2年間は継続が必要です。また、設備投資が大きい期などは、原則の計算より不利になることもあります。どちらが有利かは会社の状況による個別の判断になるため、このページでは制度の入口の整理にとどめます。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>消費税の区分は、取引の実態で判断します。たとえば同じ支払いでも、内容によって課税・非課税が変わるものがあります。判断に迷う取引は、契約書や請求書の内容を確認し、区分の根拠を記録に残しておきます。</p>
+  <p>制度や税率・期限は改正で変わることがあります。このページは一般的な手続きの整理であり、個別の取引の区分や申告の判断は、国税庁の最新案内の確認と、必要に応じて税務署・税理士への相談を前提にしてください。</p>
+</section>
+<section class="points-box">
+  <h2>消費税実務のチェックリスト</h2>
+  <ul>
+    <li>取引ごとに、課税・非課税・不課税・免税の区分を付けているか</li>
+    <li>税率（10％・軽減8％）ごとに、金額を区分して記録しているか</li>
+    <li>税込経理・税抜経理のどちらで処理するか、方針を決めて継続しているか</li>
+    <li>申告・納付の期限と、中間申告の回数をカレンダーに入れているか</li>
+    <li>課税売上割合など、申告に必要な集計を月次で追えているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.nta.go.jp/publication/pamph/koho/kurashi/html/01_3.htm?aw-re" target="_blank" rel="noopener">国税庁</a>「消費税のしくみ（暮らしの税情報：課税の対象、申告・納付と中間申告のあらまし）」</li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/sonota/chukan_kigen.pdf" target="_blank" rel="noopener">国税庁</a>「消費税及び地方消費税には中間申告制度があります（直前の確定消費税額に応じた中間申告の回数と納付額の計算）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/accounting/">経理（カテゴリトップ）</a></li>
+      <li><a href="/accounting/cards.html">経理 単語カード</a></li>
+      <li><a href="/accounting/drill.html">経理 一問一答ドリル</a></li>
+      <li><a href="/accounting/guide-gekiji-kessan.html">ガイド：月次決算の進め方とチェックリスト</a></li>
+      <li><a href="/accounting/guide-urikake-shokin.html">ガイド：売掛金の管理と入金消込の実務</a></li>
+      <li><a href="/accounting/guide-invoice-jitsumu.html">ガイド：インボイス制度の実務対応</a></li>
+      <li><a href="/accounting/guide-kessan-seiri.html">ガイド：決算整理仕訳の進め方</a></li>
+      <li><a href="/accounting/guide-kotei-shisan.html">ガイド：固定資産の管理と減価償却の実務</a></li>
+      <li><a href="/accounting/guide-keiri-calendar.html">ガイド：経理の年間カレンダーと申告スケジュール</a></li>
+      <li><a href="/accounting/guide-nencho-keiri.html">ガイド：年末調整と経理の接続</a></li>
+      <li><a href="/accounting/guide-shiwake-kanjo.html">ガイド：仕訳と勘定科目の基礎</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：国税庁・国税庁｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

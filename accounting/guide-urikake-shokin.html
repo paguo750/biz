@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>売掛金の管理と入金消込の実務｜請求締めから消込・滞留チェックまでの進め方｜ビジぱぐ</title>
+<meta name="description" content="売掛金の管理と入金消込の実務を解説します。請求の締めと発行、入金データとの突合（消込）、一部入金や振込手数料などの差額の扱い、滞留した売掛金の管理と貸倒れの考え方まで、実務の手順を整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/accounting/guide-urikake-shokin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="売掛金の管理と入金消込の実務｜請求締めから消込・滞留チェックまでの進め方｜ビジぱぐ">
+<meta property="og:description" content="売掛金の管理と入金消込の実務を解説します。請求の締めと発行、入金データとの突合（消込）、一部入金や振込手数料などの差額の扱い、滞留した売掛金の管理と貸倒れの考え方まで、実務の手順を整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/accounting/guide-urikake-shokin.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "経理", "item": "https://biz.pug-o.jp/accounting/"}, {"@type": "ListItem", "position": 3, "name": "売掛金の管理と入金消込の実務"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/accounting/">経理</a> ＞ 売掛金の管理と入金消込の実務</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">経理｜実務ガイド</p>
+  <h1>売掛金の管理と入金消込の実務</h1>
+  <p class="lead">売掛金は、売上を計上してから入金されるまでの「回収待ちのお金」です。請求の締め、入金の確認、請求額と入金額を突き合わせる消込（けしこみ）までを滞りなく回すことが、資金繰りと数字の正確さの両方を支えます。請求書の記載事項などの基礎は「請求書と領収書の基礎」、買掛金側の管理は「請求書と支払いの管理」のページで扱っているため、ここでは売掛金側の管理と消込の手順を整理します。</p>
+</section>
+<section>
+  <h2>売掛金管理の全体像</h2>
+  <p>売掛金の管理は「請求する→入金を確認する→消し込む→残りを管理する」の繰り返しです。得意先ごとに、締め日（月末締め・20日締めなど）、請求書の発行日、入金予定日（翌月末払いなど）を決めておくことが土台になります。この条件は契約や取引の基本条件で定めるもので、請求の都度迷わないよう一覧化しておきます。</p>
+  <p>売掛金の残高は、得意先ごとの明細（売掛金元帳・補助元帳）で管理し、合計が試算表の売掛金残高と一致しているかを月次で確認します。明細と合計が合わない状態では、どの得意先のいくらが残っているのかが分からず、回収の遅れにも気づけません。</p>
+</section>
+<section>
+  <h2>請求締めと発行の流れ</h2>
+  <p>締め日が来たら、その期間の納品・提供分を集計し、請求書を発行します。請求書には、取引先の名称、取引年月日、取引内容、税率ごとに区分した金額などを記載します（記載事項の詳細は「請求書と領収書の基礎」のページを参照してください）。発行した請求は、請求一覧（請求日・得意先・金額・入金予定日）として残し、後の消込の元データにします。</p>
+  <ol>
+    <li>締め日までの納品・提供分を集計し、請求金額を確定する</li>
+    <li>請求書を作成し、記載内容（宛先・金額・税率区分・支払期限）を確認する</li>
+    <li>請求書を発行し、請求一覧に入金予定日とあわせて記録する</li>
+    <li>売掛金を計上し、得意先ごとの明細に反映する</li>
+  </ol>
+</section>
+<section>
+  <h2>入金消込の手順</h2>
+  <p>入金があったら、通帳や入金データと請求一覧を突き合わせ、どの請求に対する入金かを特定して売掛金を減らす処理（消込）をします。金額が一致すればそのまま消し込みますが、一致しない場合は理由を確認してから処理します。消込をためると、未収の把握が遅れ、月末の残高確認も重くなります。</p>
+  <ol>
+    <li>通帳・入金明細で、入金日・入金者名・金額を確認する</li>
+    <li>請求一覧と突き合わせ、対応する請求を特定する</li>
+    <li>金額が一致すれば消込し、売掛金の残高を減らす</li>
+    <li>金額が一致しない場合は、差額の理由（手数料・一部入金・値引きなど）を確認する</li>
+    <li>消込結果を得意先ごとの明細に反映し、残高を更新する</li>
+  </ol>
+</section>
+<section>
+  <h2>差額が出たときの扱い</h2>
+  <p>差額で多いのは、振込手数料を差し引いて入金されるケースです。手数料を売手・買手のどちらが負担するかは契約や取引条件で決まるもので、経理がその場で決めるものではありません。条件が決まっていない得意先は、営業側とあわせて確認し、条件を記録しておきます。手数料分を費用として処理するか売上の調整とするかは、会社の経理方針と消費税の扱いによって変わります。</p>
+  <p>値引きや返品があった場合は、売上を取り消す処理とあわせて、適格返還請求書（返還インボイス）の交付などの手続きが必要になることがあります。一部入金の場合は、残額をそのまま未収として残し、入金予定を再確認します。いずれの場合も、差額の理由を消込の記録に残すことが、後からの確認を可能にします。</p>
+</section>
+<section>
+  <h2>滞留した売掛金の管理と貸倒れの考え方</h2>
+  <p>入金予定日を過ぎた売掛金は、滞留期間ごとに分けて把握します（エイジング）。期間が長くなるほど回収は難しくなるため、督促の段階（連絡→書面→条件の見直しなど）と担当者をあらかじめ決めておきます。督促の記録は、後の処理の根拠にもなります。</p>
+  <p>回収ができないことが明らかになった売掛金は、貸倒損失として処理できる場合があります。国税庁タックスアンサーNo.5320では、法的な手続きで切り捨てられた場合、債務者の資産状況などから全額が回収できないことが明らかになった場合、取引停止後1年以上弁済がない場合（売掛債権に限る）などが示されています。要件に当てはまるかは個別の事情によるため、処理の前に税務署や税理士への確認を前提にしてください。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>消込の担当と確認の担当を分けられる規模では、入金の記録と消込の承認を別の人が行うと、誤りや不正の防止につながります。小さい体制では、月次で残高一覧を別の目で確認するだけでも効果があります。</p>
+  <p>売掛金の残高確認は、月次決算の確認項目の1つです。明細の合計と試算表の残高が一致しない場合は、消込漏れや二重計上が起きている可能性があるため、原因を特定してから翌月に進みます。</p>
+</section>
+<section class="points-box">
+  <h2>売掛金管理のチェックリスト</h2>
+  <ul>
+    <li>得意先ごとに締め日と入金予定日を決め、一覧化したか</li>
+    <li>請求額と入金額の突合（消込）を、入金の都度または月次で行っているか</li>
+    <li>一部入金・手数料差額など、差額の理由を記録に残しているか</li>
+    <li>滞留している売掛金を、期間別（エイジング）に把握しているか</li>
+    <li>督促の段階と担当者を決め、記録を残しているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5320.htm" target="_blank" rel="noopener">国税庁</a>「No.5320 貸倒損失として処理できる場合（切り捨て・回収不能・取引停止後1年以上などの類型）」</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice.htm" target="_blank" rel="noopener">国税庁</a>「特集 インボイス制度（値引き・返品時の適格返還請求書（返還インボイス）の交付など）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/accounting/">経理（カテゴリトップ）</a></li>
+      <li><a href="/accounting/cards.html">経理 単語カード</a></li>
+      <li><a href="/accounting/drill.html">経理 一問一答ドリル</a></li>
+      <li><a href="/accounting/guide-gekiji-kessan.html">ガイド：月次決算の進め方とチェックリスト</a></li>
+      <li><a href="/accounting/guide-invoice-jitsumu.html">ガイド：インボイス制度の実務対応</a></li>
+      <li><a href="/accounting/guide-kessan-seiri.html">ガイド：決算整理仕訳の進め方</a></li>
+      <li><a href="/accounting/guide-kotei-shisan.html">ガイド：固定資産の管理と減価償却の実務</a></li>
+      <li><a href="/accounting/guide-shohizei-jitsumu.html">ガイド：消費税の実務</a></li>
+      <li><a href="/accounting/guide-keiri-calendar.html">ガイド：経理の年間カレンダーと申告スケジュール</a></li>
+      <li><a href="/accounting/guide-nencho-keiri.html">ガイド：年末調整と経理の接続</a></li>
+      <li><a href="/accounting/guide-shiwake-kanjo.html">ガイド：仕訳と勘定科目の基礎</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：国税庁・国税庁｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

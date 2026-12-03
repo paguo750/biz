@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原価計算の実務｜材料費・労務費・経費の集計と配賦、製品別原価の出し方｜ビジぱぐ</title>
+<meta name="description" content="原価計算の実務を整理します。原価の3要素（材料費・労務費・経費）、費目別から部門別・製品別へ集計する流れ、配賦基準の考え方、実際原価と標準原価の違いまで、一般的な手順として解説します。">
+<link rel="canonical" href="https://biz.pug-o.jp/finance/guide-genka-keisan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="原価計算の実務｜材料費・労務費・経費の集計と配賦、製品別原価の出し方｜ビジぱぐ">
+<meta property="og:description" content="原価計算の実務を整理します。原価の3要素（材料費・労務費・経費）、費目別から部門別・製品別へ集計する流れ、配賦基準の考え方、実際原価と標準原価の違いまで、一般的な手順として解説します。">
+<meta property="og:url" content="https://biz.pug-o.jp/finance/guide-genka-keisan.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "財務", "item": "https://biz.pug-o.jp/finance/"}, {"@type": "ListItem", "position": 3, "name": "原価計算の実務"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/finance/">財務</a> ＞ 原価計算の実務</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">財務｜実務ガイド</p>
+  <h1>原価計算の実務</h1>
+  <p class="lead">原価計算は、製品やサービス1つあたりにいくらかかったかを計算する作業です。売上から引かれる「売上原価」の中身を、材料費・労務費・経費に分けて集計し、製品や案件ごとに割り当てていきます。集計の流れと、配賦の考え方を整理します。</p>
+</section>
+<section>
+  <h2>原価計算とは（損益計算書との関係）</h2>
+  <p>損益計算書の売上原価は、売れた製品やサービスにかかった費用の合計です。ただし、損益計算書では合計しか見えません。原価計算は、その内訳を製品ごと・案件ごとに分けて計算する作業で、「どの製品で稼ぎ、どの製品で費用がかかりすぎているか」を見るための道具です。</p>
+  <p>製造業では製品の原価、小売業では商品の仕入れ原価、サービス業では案件ごとの人件費と外注費が中心になるなど、業種によって原価の中心は変わります。考え方の骨格は共通しています。</p>
+</section>
+<section>
+  <h2>原価の3要素と集計の流れ</h2>
+  <p>原価は、材料費（ものにかかる費用）、労務費（人にかかる費用）、経費（そのほかの費用）の3要素に分けて集めます。集計は、要素ごとから始めて、部門へ、最後に製品や案件へと進むのが基本の流れです。</p>
+  <ol>
+    <li>費目別計算：材料費・労務費・経費を、請求書や給与データなどから要素ごとに集計する</li>
+    <li>部門別計算：集計した原価を、製造部門や補助部門などの部門ごとに分ける</li>
+    <li>製品別計算：部門の原価を、配賦基準を使って製品や案件ごとに割り当てる</li>
+    <li>仕掛品と完成品を分け、売れた分を売上原価、残った分を棚卸資産として整理する</li>
+  </ol>
+</section>
+<section>
+  <h2>直接費と間接費、配賦の考え方</h2>
+  <p>特定の製品に直接ひもづく費用（その製品だけに使った材料や外注費）は直接費としてそのまま集計できます。一方、工場の家賃や設備の減価償却費、部門の管理者の給与のように、複数の製品に共通する費用は間接費となり、製品ごとに割り当てる「配賦」が必要です。</p>
+  <p>配賦には基準が必要です。作業時間、機械の稼働時間、材料の使用量、面積、人数など、その費用の発生と関係の深い数字を選びます。基準の選び方で製品ごとの原価は変わるため、「なぜその基準にしたか」を決めておき、途中で変えないことが、期間どうしの比較を成り立たせる条件です。</p>
+</section>
+<section>
+  <h2>実際原価と標準原価</h2>
+  <p>実際原価計算は、実際に発生した金額を集計する方法です。確実ですが、計算が終わるのは費用が確定してからになるため、結果が分かるのが遅くなります。</p>
+  <p>標準原価計算は、あらかじめ決めた標準の単価と量（材料の単価、使用量、作業時間など）で原価を計算し、実際との差（差異）を別に分析する方法です。差異を見ることで、材料の値上がりによるものか、使用量の無駄によるものかを分けて考えることができます。小さな会社では、まず実際原価で型を作り、よく使う材料や工程だけ標準を置く進め方もあります。</p>
+</section>
+<section>
+  <h2>棚卸資産の評価とのつながり</h2>
+  <p>原価計算の結果は、決算の棚卸資産（製品・仕掛品・原材料）の金額に直結します。中小会計要領では、棚卸資産は原則として取得原価で計上し、評価方法として先入先出法、最終仕入原価法、総平均法、移動平均法などが示されています。どの方法を使うかは届出や継続性の扱いもあるため、顧問の税理士と確認する事項です。</p>
+  <p>月次の原価計算と決算の評価方法が食い違うと、月次の利益と決算の利益が大きくずれる原因になります。計算の前提をそろえておくことが大切です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>製品別・案件別の原価が見えると、価格の見直し、受注を受けるかの判断、外注と内製の比較といった判断の材料になります。合計では黒字でも、特定の製品が原価割れしていることは、原価計算をして初めて分かります。</p>
+  <p>なお、費用を固定費と変動費に分けて損益分岐点を見る分析は、別の見方になります。このガイドは「製品ごとの原価を出す手順」に絞って整理しています。</p>
+</section>
+<section class="points-box">
+  <h2>進める前のチェックリスト</h2>
+  <ul>
+    <li>原価を計算する単位（製品ごと、案件ごと、サービスごと）を決めたか</li>
+    <li>費用を材料費・労務費・経費に分ける分類を決めたか</li>
+    <li>共通の費用を割り当てるときの配賦基準（何で分けるか）を決めたか</li>
+    <li>仕掛品（作りかけのもの）の扱いを決めたか</li>
+    <li>計算の結果を、どのタイミングで誰が見るかを決めたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.chusho.meti.go.jp/zaimu/youryou/index.htm" target="_blank" rel="noopener">中小企業庁</a>「「中小企業の会計に関する基本要領（中小会計要領）」の案内（棚卸資産は原則として取得原価で計上すること、評価方法の考え方。2026年12月3日確認）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/finance/">財務（カテゴリトップ）</a></li>
+      <li><a href="/finance/cards.html">財務 単語カード</a></li>
+      <li><a href="/finance/drill.html">財務 一問一答ドリル</a></li>
+      <li><a href="/finance/guide-shikin-guri.html">ガイド：資金繰り表の作り方と読み方</a></li>
+      <li><a href="/finance/guide-ginko-yushi.html">ガイド：銀行との付き合い方と融資資料の基礎</a></li>
+      <li><a href="/finance/guide-yoshin-kaishu.html">ガイド：売掛金の与信管理と回収の進め方</a></li>
+      <li><a href="/finance/guide-risk-hedge.html">ガイド：為替・金利リスクとヘッジ手段の基礎</a></li>
+      <li><a href="/finance/guide-shiharai-site.html">ガイド：支払いサイトと手形・でんさいの基礎</a></li>
+      <li><a href="/finance/guide-nozei-yotei.html">ガイド：納税の支払い時期を見込んだ資金計画</a></li>
+      <li><a href="/finance/guide-naibu-tousei.html">ガイド：内部統制と監査対応の基礎</a></li>
+      <li><a href="/finance/guide-chuki-keikaku.html">ガイド：中期経営計画と数値計画の作り方</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：中小企業庁｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>

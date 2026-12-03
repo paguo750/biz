@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年末調整と経理の接続｜源泉徴収の精算結果を仕訳・支払い・法定調書につなぐ実務｜ビジぱぐ</title>
+<meta name="description" content="年末調整と経理の接続を解説します。毎月の預り金（源泉所得税）の流れ、精算結果（還付・追加徴収）の仕訳と給与支払いへの反映、1月の納付（納期の特例では1月20日）と、法定調書合計表へのつながりまで、経理側の接続点を整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/accounting/guide-nencho-keiri.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="年末調整と経理の接続｜源泉徴収の精算結果を仕訳・支払い・法定調書につなぐ実務｜ビジぱぐ">
+<meta property="og:description" content="年末調整と経理の接続を解説します。毎月の預り金（源泉所得税）の流れ、精算結果（還付・追加徴収）の仕訳と給与支払いへの反映、1月の納付（納期の特例では1月20日）と、法定調書合計表へのつながりまで、経理側の接続点を整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/accounting/guide-nencho-keiri.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "経理", "item": "https://biz.pug-o.jp/accounting/"}, {"@type": "ListItem", "position": 3, "name": "年末調整と経理の接続"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/accounting/">経理</a> ＞ 年末調整と経理の接続</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">経理｜実務ガイド</p>
+  <h1>年末調整と経理の接続</h1>
+  <p class="lead">年末調整の手続きそのもの（申告書の回収や控除の計算）は「年末調整の基礎」「年末調整の実務の流れ」のページで整理しています。ここでは経理の視点から、毎月の預り金が年末調整でどう精算され、仕訳・支払い・1月の納付と法定調書にどうつながるかという「接続点」に絞って整理します。</p>
+</section>
+<section>
+  <h2>経理から見た年末調整（預り金の流れ）</h2>
+  <p>会社は毎月、給与から所得税を源泉徴収し、「預り金」として翌月10日までに納付しています。年末調整は、この1年分の預り金の合計と、年末に確定する年税額との差を精算する手続きです。経理では、預り金の残高が、従業員ごとの源泉徴収簿の合計と一致しているかを、年末調整の前に確認しておきます。</p>
+  <p>年末調整が終わると、預り金の残高は原則として精算済みの状態になります。精算の結果は、従業員ごとに過納（納め過ぎ）か不足かが分かれるため、合計額だけでなく従業員ごとの明細で管理します。</p>
+</section>
+<section>
+  <h2>精算結果の処理（還付と追加徴収）</h2>
+  <p>過納がある従業員には、12月の給与などで還付します。還付は、会社がその従業員から預かっていたお金を返す処理であり、会社の費用ではありません。仕訳では、預り金を減らして給与の支払額に加える形が基本です。不足がある従業員からは、12月の給与などから追加で徴収します。</p>
+  <p>12月の給与で精算しきれない場合は、1月以降の給与で調整することもあります。その場合は、未精算の金額を従業員ごとの明細に残し、精算が終わるまで追います。年をまたぐ精算は、翌年の源泉徴収票の記載にも関わるため、給与担当と経理で扱いをそろえておきます。</p>
+</section>
+<section>
+  <h2>1月の納付へのつながり</h2>
+  <p>年末調整の精算が終わった後の源泉所得税は、12月分の給与などとあわせて、原則として1月10日までに納付します。源泉所得税の納期の特例の承認を受けている場合は、7月から12月分の納付期限が1月20日になります。納付額は「12月分の源泉徴収額から、年末調整による還付額を差し引く」形で計算するのが基本です。</p>
+  <p>納付書（徴収高計算書）には、年末調整による過不足額を記載する欄があります。給与計算の集計と納付書の数字が一致するかは、経理の確認ポイントです。</p>
+</section>
+<section>
+  <h2>法定調書への接続</h2>
+  <p>年末調整が終わると、従業員へ源泉徴収票を交付し、税務署へは法定調書合計表とあわせて一定の範囲の源泉徴収票を、市区町村へは給与支払報告書を、いずれも1月31日までに提出します。法定調書の種類や合計表の書き方は「法定調書と支払調書の基礎」のページで整理しています。</p>
+  <p>経理の数字（給与台帳の支給額合計、預り金の納付額合計）は、これらの提出書類の数字のもとになります。提出前に、給与台帳・源泉徴収簿・納付書の控えの3つを突き合わせ、合計が一致しているかを確認します。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>年末調整の対象にならない人（年の途中の退職者や、給与の収入金額が2,000万円を超える人など）は、精算を会社では行わず、源泉徴収票の交付までが会社の役割です。対象者の範囲は「年末調整の基礎」のページで確認してください。</p>
+  <p>控除の金額や申告書の様式は年度ごとに変わります。このページは経理側の接続点の整理であり、控除計算などの個別の判断は、その年の国税庁の案内（年末調整のしかた）と照合してください。</p>
+</section>
+<section class="points-box">
+  <h2>年末調整まわりの経理チェックリスト</h2>
+  <ul>
+    <li>預り金（源泉所得税）の残高が、源泉徴収簿の合計と一致しているか</li>
+    <li>精算結果（還付・追加徴収）を、12月または1月の給与で処理したか</li>
+    <li>還付・徴収の金額を、従業員ごとの明細で管理しているか</li>
+    <li>1月の納付期限（原則1月10日、納期の特例は1月20日）をカレンダーに入れたか</li>
+    <li>法定調書合計表・給与支払報告書の提出（1月31日）へ、数字を引き継いだか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.nta.go.jp/taxes/nozei/nofu/24200042/noufu_kigen.htm?kaigyou" target="_blank" rel="noopener">国税庁</a>「主な国税の納期限（源泉所得税の納付期限など、税目ごとの法定納期限）」</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm" target="_blank" rel="noopener">国税庁</a>「No.5930 帳簿書類等の保存期間（給与台帳・源泉徴収簿などの帳簿書類の保存）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/accounting/">経理（カテゴリトップ）</a></li>
+      <li><a href="/accounting/cards.html">経理 単語カード</a></li>
+      <li><a href="/accounting/drill.html">経理 一問一答ドリル</a></li>
+      <li><a href="/accounting/guide-gekiji-kessan.html">ガイド：月次決算の進め方とチェックリスト</a></li>
+      <li><a href="/accounting/guide-urikake-shokin.html">ガイド：売掛金の管理と入金消込の実務</a></li>
+      <li><a href="/accounting/guide-invoice-jitsumu.html">ガイド：インボイス制度の実務対応</a></li>
+      <li><a href="/accounting/guide-kessan-seiri.html">ガイド：決算整理仕訳の進め方</a></li>
+      <li><a href="/accounting/guide-kotei-shisan.html">ガイド：固定資産の管理と減価償却の実務</a></li>
+      <li><a href="/accounting/guide-shohizei-jitsumu.html">ガイド：消費税の実務</a></li>
+      <li><a href="/accounting/guide-keiri-calendar.html">ガイド：経理の年間カレンダーと申告スケジュール</a></li>
+      <li><a href="/accounting/guide-shiwake-kanjo.html">ガイド：仕訳と勘定科目の基礎</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：国税庁・国税庁｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
