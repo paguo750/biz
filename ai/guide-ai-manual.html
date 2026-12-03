@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定型業務の手順書化をAIに手伝わせる進め方｜口頭の手順を文章化する手順と、抜け漏れの確認｜ビジぱぐ</title>
+<meta name="description" content="定型業務の手順書化をAIに手伝わせる進め方を解説します。担当者が頭の中や口頭で持っている手順を、聞き取りメモの形で入力し、AIに手順書の体裁へ整えさせる進め方、例外や判断基準などの抜け漏れを確認する観点、仕上げと更新の運用まで整理しました。特定のサービスの推奨は行いません。">
+<link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-manual.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="定型業務の手順書化をAIに手伝わせる進め方｜口頭の手順を文章化する手順と、抜け漏れの確認｜ビジぱぐ">
+<meta property="og:description" content="定型業務の手順書化をAIに手伝わせる進め方を解説します。担当者が頭の中や口頭で持っている手順を、聞き取りメモの形で入力し、AIに手順書の体裁へ整えさせる進め方、例外や判断基準などの抜け漏れを確認する観点、仕上げと更新の運用まで整理しました。特定のサービスの推奨は行いません。">
+<meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-manual.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "手順書作りをAIに手伝わせる進め方"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/excel/">Excel・業務効率化</a>
+      <a href="/backoffice/">バックオフィス実務</a>
+      <a href="/ai/">AI活用</a>
+      <a href="/terms/">ビジネス用語・フレームワーク</a>
+      <a href="/management/">経営・経済の基礎</a>
+      <a href="/manners/">ビジネスマナー・文書</a>
+      <a href="/marketing/">マーケティング基礎</a>
+      <a href="/startup/">起業・副業の基礎</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ 手順書作りをAIに手伝わせる進め方</p>
+<section class="hub-head">
+  <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
+  <h1>手順書作りをAIに手伝わせる進め方</h1>
+  <p class="lead">手順書作りが進まない原因の多くは、「書く時間」より「頭の中の手順を文章の形に起こす手間」です。このページでは、手順を知っている人が材料を出し、文章化の下書きをAIが担う、という役割分担の進め方を整理します。手順書そのものの構成や、書く範囲の決め方・更新の仕組みは、コラム「業務マニュアルの作り方」で扱い、ここではAIを使った文章化の手順に絞ります。</p>
+</section>
+<section>
+  <h2>役割分担：手順を知っているのは人、文章化をAIが補助</h2>
+  <p>AIは、その会社・その部署の実際の手順を知りません。AIが担えるのは、人が出した材料を、手順書の体裁（番号つきの手順、判断基準、注意事項）に整える作業までです。材料の正確さと、抜けている手順の補充は、担当者の役割です。</p>
+  <p>材料の出し方は、きれいな文章である必要はありません。「まず○○を開く、次に△△を確認する、違ったら□□へ連絡」のような箇条書きのメモで十分で、むしろ作業の順序が分かる生のメモのほうが、手順書への変換は安定します。</p>
+</section>
+<section>
+  <h2>進め方の手順</h2>
+  <p>進め方は、材料集め→AIによる文章化→抜け漏れの確認→実地検証→確定、の順です。最後の実地検証（下書きを見ながら実際に作業してみること）を省くと、文章としては正しくても現場で使えない手順書になります。</p>
+  <ol>
+    <li>担当者が、作業の順序どおりに手順を箇条書きのメモに書き出す（口頭で話したものを文字起こししてもよい）</li>
+    <li>AIに、出力形式を指定して手順書の下書きへ整えさせる</li>
+    <li>下書きを担当者が読み、抜けた手順・例外・判断基準を書き足す</li>
+    <li>下書きを見ながら実際に作業し、手順の順序と表現が合っているか検証する</li>
+    <li>確定版として所定の場所に保存し、更新の担当とタイミングを決める</li>
+  </ol>
+</section>
+<section>
+  <h2>抜け漏れを確認する観点</h2>
+  <p>手順書で抜けやすいのは、普段の手順そのものより、周辺の情報です。AIの下書きが出来たら、次の観点で担当者が確認します。AIに「この手順書で抜けていそうな項目を挙げて」と聞く方法も、確認の補助にはなります（ただし、挙がった項目が本当に必要かは人が判断します）。</p>
+  <ul>
+    <li>例外の手順：エラーが出たとき、相手から返事がないときなど、通常と違う場合の動き</li>
+    <li>判断基準：「金額が○円以上なら上長に確認」のように、判断が要る箇所の基準</li>
+    <li>頻度と締切：いつ・どのくらいの頻度で行う業務か、締切があるか</li>
+    <li>参照先と保存先：使う様式・ファイルの場所、成果物の保存先</li>
+    <li>引き継ぎ情報：担当が不在のときに誰が代われるか</li>
+  </ul>
+</section>
+<section>
+  <h2>入力の線引きと、仕上げ・運用</h2>
+  <p>手順の材料には、実際のアカウント情報やパスワード、顧客の個人情報などを書かないことが前提です。手順書に認証情報を書き込むこと自体も避け、「所定の管理表を参照する」のように参照先だけを書きます。入力時の注意点全般は「生成AIを仕事で使うときの注意点」のページで扱います。</p>
+  <p>確定後の運用――書く範囲の決め方、版の管理、更新が止まらない仕組み――は、手順書の作り方そのものの話です。コラム「業務マニュアルの作り方」で、範囲の絞り方と更新の仕組みを整理しています。AIで文章化が速くなっても、更新の仕組みがなければ手順書は古くなっていく点は変わりません。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>この進め方は、引き継ぎ前の手順書整備、月次・年次などの定型業務の明文化、新人教育の材料づくりに使えます。「書くのが遅いから後回し」になっていた文章化の工程が短くなることが利点です。</p>
+  <p>一方で、手順の正確さは材料を出す担当者に依存します。AIは文章を整えるだけで、手順の正しさを保証しません。実地検証までを1セットにすることが、この進め方の前提です。</p>
+</section>
+<section class="points-box">
+  <h2>使う前のチェックリスト</h2>
+  <ul>
+    <li>対象業務を1つに絞り、その業務の担当者（手順を知っている人）を決めたか</li>
+    <li>手順の材料（口頭の聞き取りメモ・既存のメモ書き）を用意したか</li>
+    <li>出力の形式（目的・手順・判断基準・例外の並び）を指示で指定したか</li>
+    <li>パスワード・個人情報・顧客情報を、手順の材料に含めていないか</li>
+    <li>出来た下書きを、担当者本人が実際に手を動かして検証する予定を入れたか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/f8e1c3b8/20260612_resources_standard_guidelines_guideline_03.pdf" target="_blank" rel="noopener">デジタル庁</a>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（文章作成支援などの活用場面と、最終確認は人が行うという役割分担の整理）」</li>
+    <li><a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2024/f55m8k0000003spo-att/f55m8k0000003svn.pdf" target="_blank" rel="noopener">独立行政法人情報処理推進機構（IPA）</a>「「テキスト生成AIの導入・運用ガイドライン」（産業サイバーセキュリティセンター中核人材育成プログラムの成果物。出力結果の確認など、導入・運用の手順の整理）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/ai/">AI活用（カテゴリトップ）</a></li>
+      <li><a href="/ai/cards.html">AI活用 単語カード</a></li>
+      <li><a href="/ai/drill.html">AI活用 一問一答ドリル</a></li>
+      <li><a href="/ai/compare.html">AIサービス比較</a></li>
+      <li><a href="/ai/guide-prompt.html">解説：プロンプトの型</a></li>
+      <li><a href="/ai/guide-safety.html">解説：AI活用の注意点</a></li>
+      <li><a href="/ai/guide-ai-meeting.html">ガイド：AIで議事録を作る進め方</a></li>
+      <li><a href="/ai/guide-ai-writing.html">ガイド：AIで文章作成を補助する進め方</a></li>
+      <li><a href="/ai/guide-ai-summary.html">ガイド：AIで長い資料を要約する進め方</a></li>
+      <li><a href="/ai/guide-ai-research.html">ガイド：AIで調べものをする進め方</a></li>
+      <li><a href="/ai/guide-ai-brainstorm.html">ガイド：AIでアイデア出し・壁打ちをする進め方</a></li>
+      <li><a href="/ai/guide-ai-check.html">ガイド：AIの出力をチェックする手順</a></li>
+      <li><a href="/ai/guide-ai-translation.html">ガイド：AI翻訳を仕事で使う進め方</a></li>
+      <li><a href="/ai/guide-ai-spreadsheet.html">ガイド：表計算の作業をAIに手伝わせる進め方</a></li>
+      <li><a href="/ai/guide-ai-image.html">ガイド：画像生成AIを業務で使う考え方</a></li>
+      <li><a href="/ai/guide-ai-rules.html">ガイド：社内のAI活用ルールを作る進め方</a></li>
+      <li><a href="/ai/guide-ai-presentation.html">ガイド：プレゼン資料作りをAIに手伝わせる進め方</a></li>
+      <li><a href="/ai/guide-ai-learning.html">ガイド：学習・研修にAIを使う進め方</a></li>
+      <li><a href="/ai/guide-ai-document-check.html">ガイド：AIの回答を社内文書に使うときの確認手順</a></li>
+  </ul>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：デジタル庁・独立行政法人情報処理推進機構（IPA）｜最終更新：2026年12月3日</p></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
