@@ -182,3 +182,22 @@ kbd {
   .wrap { padding: 22px 16px 48px; }
   .data-table td.keys { white-space: normal; }
 }
+
+/* もっと見る開閉（Ikeda ルール 2026-12-05：羅列は先頭だけ見せ、残りは開閉・DOM には残す） */
+.more-list { margin: 10px 0 6px; }
+.more-list > summary {
+  display: inline-block; border: 1px solid var(--navy); background: var(--bg-soft);
+  color: var(--navy); border-radius: 999px; padding: 4px 18px; font-size: 0.9rem;
+  cursor: pointer; list-style: none;
+}
+.more-list > summary::-webkit-details-marker { display: none; }
+.more-list > summary:hover, .more-list > summary:focus { background: var(--line); }
+.more-list[open ] > summary { margin-bottom: 10px; }
+.news-day-fold { margin: 0 0 10px; }
+.news-day-fold > summary {
+  cursor: pointer; list-style: none; font-size: 1.05rem; font-weight: 700;
+  color: var(--navy-dark); background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 14px;
+}
+.news-day-fold > summary::-webkit-details-marker { display: none; }
+.news-day-fold[open ] > summary { margin-bottom: 8px; }
