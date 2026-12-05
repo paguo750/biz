@@ -6,6 +6,41 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>関西電力・三井住友銀行グループ、「リーガロイヤルホテル大阪」を1000億円超で取得へ</title>
+      <link>https://biz.pug-o.jp/news/rihga-royal-hotel-osaka-acquisition-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/rihga-royal-hotel-osaka-acquisition-2026.html</guid>
+      <pubDate>2026-12-05T16:00:00+09:00</pubDate>
+      <description>関西電力と三井住友銀行を中心とする企業グループが、「リーガロイヤルホテル大阪」（大阪市北区）の土地と建物を取得することが分かった。取得額は1000億円超の見通しで、今月中旬にもカナダ系投資ファンドから取得する。取得後は近隣での建て替えや跡地開発を検討する方針で、ホテルがある中之島地区の再開発が加速する。</description>
+    </item>
+    <item>
+      <title>豪エアトランク、日本のデータセンターに約3兆円投資　大阪・東京圏・地方で900MW増強</title>
+      <link>https://biz.pug-o.jp/news/airtrunk-japan-datacenter-3-trillion-yen.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/airtrunk-japan-datacenter-3-trillion-yen.html</guid>
+      <pubDate>2026-12-05T16:00:00+09:00</pubDate>
+      <description>オーストラリア発の大規模データセンター事業者エアトランクは4日、日本国内の新規データセンター開発に約3兆円を投資すると発表した。大阪、東京圏、地方で計約900メガワットのIT容量を追加する計画で、AIやクラウドの需要拡大を支える狙いがある。大阪と東京圏の新拠点は2029年以降に利用を開始する見通しだ。</description>
+    </item>
+    <item>
+      <title>LINEヤフー、Yahoo!メールの件名などを無断で外部送信　約5年半、9アプリでも情報流出</title>
+      <link>https://biz.pug-o.jp/news/line-yahoo-mail-data-sent-without-consent.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/line-yahoo-mail-data-sent-without-consent.html</guid>
+      <pubDate>2026-12-05T16:00:00+09:00</pubDate>
+      <description>LINEヤフーは4日、運営する「Yahoo!メール」でメールの件名や送受信者の情報を利用者に無断で外部の広告効果測定サービスに送信していたと発表した。期間は2021年2月から2026年10月までの約5年半に及び、「Yahoo! JAPAN」など9つのアプリでもログイン用の認証情報などが最長7年にわたって外部に送られていた。いずれも設定の不備が原因で不正アクセスによるものではなく、送信された情報の二次被害は確認されていないとしている。総務省は、メールの内容や宛先を第三者に知られない権利である「通信の秘密」を侵害する行為にあたる恐れがあるとしている。</description>
+    </item>
+    <item>
+      <title>政府、医療・防災など「エッセンシャルサービス」へのAI導入加速へ　行動計画を近く公表</title>
+      <link>https://biz.pug-o.jp/news/government-ai-action-plan-essential-services-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/government-ai-action-plan-essential-services-2026.html</guid>
+      <pubDate>2026-12-05T16:00:00+09:00</pubDate>
+      <description>社会でのさらなるAI活用に向け、政府は今後取り組むべき施策の方向性をまとめた行動計画を近く公表する。医療や防災といった社会を維持するのに不可欠な「エッセンシャルサービス」へのAI導入を加速させる方針だ。現場でのAI利用を広げ、人手不足が著しい分野から活用を進めていく考えとみられる。</description>
+    </item>
+    <item>
+      <title>ホンダ、次期社長に49歳の四竈真人取締役　6年ぶり交代、来年4月就任へ</title>
+      <link>https://biz.pug-o.jp/news/honda-next-president-shikama-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/honda-next-president-shikama-2026.html</guid>
+      <pubDate>2026-12-05T16:00:00+09:00</pubDate>
+      <description>ホンダが三部敏宏社長の後任に、開発部門出身の四竈真人取締役（49）を起用する方向で調整していることが5日、分かった。来年4月1日付での就任となる見通しで、社長交代は6年ぶりとなる。EV戦略の見直しで巨額赤字を計上し、中国での不振も続く中、先進技術の開発を率いてきた四竈氏の下で経営の立て直しを図る。</description>
+    </item>
+    <item>
       <title>コメ5キロ2740円、2週連続で値下がり　2026年の最安値を更新</title>
       <link>https://biz.pug-o.jp/news/rice-price-2740-december-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/rice-price-2740-december-2026.html</guid>
@@ -109,41 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/renesas-sharp-kameyama-plant-acquisition.html</guid>
       <pubDate>2026-12-04T11:00:00+09:00</pubDate>
       <description>半導体大手のルネサスエレクトロニクスが、シャープの亀山第2工場（三重県亀山市）を買収する方針であることが4日、関係者への取材で分かった。買収額は700億円前後とみられる。亀山第2工場はスマートフォンやパソコン向けなどの液晶パネルを生産してきたが、事業不振を受けて10月末に操業を停止していた。ルネサスは工場をAI関連の半導体の生産拠点に転換する見通しで、電源管理用ICやメモリー関連の半導体の生産を検討しているという。</description>
-    </item>
-    <item>
-      <title>2027年度予算の基本方針を閣議決定　「強い経済」と財政持続の両立掲げる</title>
-      <link>https://biz.pug-o.jp/news/fy2027-budget-policy-cabinet-decision.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/fy2027-budget-policy-cabinet-decision.html</guid>
-      <pubDate>2026-12-04T11:00:00+09:00</pubDate>
-      <description>政府は4日、2027年度予算編成の基本方針を閣議決定した。「強い経済の実現と財政の持続可能性確保の両立を目指す」と明記し、高市政権が掲げる「責任ある積極財政」では企業の国内投資の加速を目玉に据え、そのための予算は「必要十分な規模を確保する」とした。一方で財政不安がくすぶる中、「市場の信認を確保する」とも宣言した。飲食料品の消費税減税や防衛費増額への意欲も示し、財源確保のため基金や補助金、租税特別措置の見直しを徹底する考えを盛り込んだ。</description>
-    </item>
-    <item>
-      <title>クールジャパン機構の廃止へ　赤沢経産相が表明、累積損失540億円</title>
-      <link>https://biz.pug-o.jp/news/cool-japan-fund-abolition-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/cool-japan-fund-abolition-2026.html</guid>
-      <pubDate>2026-12-04T11:00:00+09:00</pubDate>
-      <description>赤沢亮正経済産業相は4日午前の閣議後記者会見で、海外需要開拓支援機構（クールジャパン機構）を廃止すると表明した。経産省の有識者会議は3日、2034年3月末の設置期限を待たずに速やかに廃止すべきだと答申していた。機構は2013年に発足し、アニメや漫画、ファッションといった日本文化を生かした商品やサービスの海外展開を後押ししてきたが、業績不振が続き、2025年度末の累積損失は540億円に達していた。赤沢氏は廃止の時期について、答申が示した「2年以内」を目安とする考えを示した。</description>
-    </item>
-    <item>
-      <title>基幹労連、2027年春闘でベア「月1万5000円以上」を要求へ　好調業界の上積みを後押し</title>
-      <link>https://biz.pug-o.jp/news/kikan-roren-shunto-2027-demand.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/kikan-roren-shunto-2027-demand.html</guid>
-      <pubDate>2026-12-04T06:00:00+09:00</pubDate>
-      <description>鉄鋼や総合重工などの労働組合で構成する基幹労連は3日、2027年春闘で基本給を底上げするベースアップとして「月1万5000円以上」を求める統一要求案を発表した。25年、26年春闘で過去最高だった「月1万5000円」と同水準に「以上」の文言を加え、業績が好調な業界がより高い要求をできるよう後押しする。要求案は来年2月の中央委員会で正式決定する予定だ。</description>
-    </item>
-    <item>
-      <title>健康保険の扶養制度、見直し議論が本格化　扶養家族分の保険料上乗せも検討、厚労省が論点示す</title>
-      <link>https://biz.pug-o.jp/news/health-insurance-dependent-review-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/health-insurance-dependent-review-2026.html</guid>
-      <pubDate>2026-12-04T06:00:00+09:00</pubDate>
-      <description>厚生労働省は3日、会社員らが加入する健康保険の扶養制度の見直しに関する論点を、社会保障審議会の医療保険部会に示した。各健保の判断で、加入者本人の保険料に扶養家族の人数分を上乗せできる仕組みの導入などが検討対象になる。現行では扶養家族は自ら保険料を払わずに保険診療を受けられる。</description>
-    </item>
-    <item>
-      <title>11月の景気DIは45.1、2カ月連続で改善　AI需要が下支えも勢いは鈍化、帝国データバンク調査</title>
-      <link>https://biz.pug-o.jp/news/tdb-business-conditions-di-nov-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/tdb-business-conditions-di-nov-2026.html</guid>
-      <pubDate>2026-12-04T06:00:00+09:00</pubDate>
-      <description>帝国データバンクが3日発表した11月の景気動向調査で、景気DIは前月比0.1ポイント増の45.1となり、2カ月連続で改善した。AI関連需要が電気機械などを支えた一方、小売や不動産は悪化し、改善の勢いは弱まった。調査は全国2万2135社を対象に11月16日から30日に実施し、有効回答は1万6社だった。</description>
     </item>
   </channel>
 </rss>
