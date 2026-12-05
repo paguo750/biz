@@ -36,6 +36,17 @@ body {
 .site-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .site-nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; padding: 4px 2px; border-bottom: 2px solid transparent; }
 .site-nav a:hover, .site-nav a:focus { color: var(--navy); border-bottom-color: var(--navy); }
+.site-nav a.nav-push { font-weight: 700; color: #fff; background: var(--navy); border-radius: 999px; padding: 4px 14px; border-bottom: none; }
+.site-nav a.nav-push:hover, .site-nav a.nav-push:focus { color: #fff; background: var(--navy-dark); border-bottom: none; }
+
+/* ---------- wordbook hero banner (top) ---------- */
+.wb-hero-banner { margin: 18px 0 0; }
+.wb-hero-banner a { display: block; background: linear-gradient(135deg, #26292d, #3a3f44); color: #eef0f2; border-radius: 16px; padding: 22px 24px; text-decoration: none; box-shadow: 0 2px 5px rgba(38,41,45,.07), 0 14px 30px rgba(38,41,45,.07); }
+.wb-hero-banner a:hover, .wb-hero-banner a:focus { background: linear-gradient(135deg, #1d1f22, #31363b); }
+.wb-hero-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; background: #eef0f2; color: #26292d; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+.wb-hero-head { display: block; font-size: 1.35rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.wb-hero-desc { display: block; font-size: .92rem; line-height: 1.8; color: #c9ced3; margin-bottom: 10px; }
+.wb-hero-link { font-size: .92rem; font-weight: 700; color: #dfe3e7; }
 
 /* ---------- layout ---------- */
 .wrap { max-width: 46em; margin: 0 auto; padding: 28px 20px 56px; }

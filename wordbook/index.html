@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ</title>
+<meta name="description" content="仕事で使うビジネス知識の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
+<link rel="canonical" href="https://biz.pug-o.jp/wordbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ">
+<meta property="og:description" content="仕事で使うビジネス知識の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
+<meta property="og:url" content="https://biz.pug-o.jp/wordbook/">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+.wb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.wb-tabs button{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem}
+.wb-tabs button.on{background:var(--navy);color:#fff;font-weight:700}
+.wb-set{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px;background:#fff}
+.wb-set summary{cursor:pointer;font-weight:700;color:var(--navy-dark);padding:6px 0}
+.wb-set .wb-set-meta{font-weight:400;color:var(--muted);font-size:.85rem}
+.wb-cardrow{display:flex;align-items:center;gap:8px;border-top:1px solid #e9e9e9;padding:7px 0}
+.wb-cardrow .wb-front{flex:1;font-size:.95rem}
+.wb-cardrow .wb-known-badge{font-size:.75rem;color:#2e7d4f;border:1px solid #2e7d4f;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.wb-star{padding:5px 11px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem;white-space:nowrap}
+.wb-star.on{background:var(--navy);color:#fff}
+.wb-move{padding:5px 9px;border-radius:8px;border:1px solid #c6cbd0;background:#fff;color:var(--navy-dark);cursor:pointer}
+.wb-move:disabled{opacity:.35;cursor:default}
+.wb-bookrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#fff}
+.wb-bookrow .wb-idx{color:var(--muted);font-size:.85rem;min-width:2em;text-align:right}
+.wb-bookrow .wb-front{flex:1;font-size:.95rem}
+.wb-bookrow .wb-setname{display:block;color:var(--muted);font-size:.78rem}
+.wb-flash{border:2px solid var(--navy);border-radius:14px;padding:26px 18px;margin:14px 0;min-height:150px;background:#fff;cursor:pointer}
+.wb-flash .wb-flash-set{color:var(--muted);font-size:.82rem;margin:0 0 8px}
+.wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
+.wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
+.wb-flash .wb-flash-hint{color:var(--muted);font-size:.85rem;margin:12px 0 0}
+.wb-study-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
+.wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
+.wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
+.wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
+.wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
+.wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
+.wb-code{width:100%;box-sizing:border-box;font-size:.8rem;min-height:90px}
+.wb-note{color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/#categories">学ぶカテゴリ</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ 自作単語帳</p>
+<h1>自作単語帳</h1>
+<p>このサイトの単語カード（全10セット・370枚）の中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
+<div class="wb-status" id="wb-status">読み込み中…</div>
+<div class="wb-error" id="wb-error" style="display:none">単語カードのデータを読み込めませんでした。通信環境を確認して、このページを再読み込みしてください。</div>
+<div class="wb-tabs" role="tablist">
+  <button type="button" id="tab-add" class="on">カードを追加</button>
+  <button type="button" id="tab-book">わたしの単語帳</button>
+  <button type="button" id="tab-study">学習する</button>
+  <button type="button" id="tab-data">データ・あいことば</button>
+</div>
+
+<section id="view-add">
+  <h2>カードを追加する</h2>
+  <p>セットを開いて、必要なカードに★を付けてください。★は各カードのページでも付け外しできます。付けたカードは「わたしの単語帳」に集まります。</p>
+  <div id="wb-sets"></div>
+</section>
+
+<section id="view-book" style="display:none">
+  <h2>わたしの単語帳</h2>
+  <p id="wb-book-summary"></p>
+  <div id="wb-book-list"></div>
+  <p><button type="button" class="wb-star on" id="wb-goto-study" style="padding:10px 18px">この単語帳で学習をはじめる</button></p>
+</section>
+
+<section id="view-study" style="display:none">
+  <h2>学習する</h2>
+  <div class="wb-resume" id="wb-resume" style="display:none">
+    <p id="wb-resume-msg" style="margin:0 0 8px"></p>
+    <button type="button" class="wb-move" id="wb-resume-yes">前回の続きから</button>
+    <button type="button" class="wb-move" id="wb-resume-no">最初から</button>
+  </div>
+  <div id="wb-study-main">
+    <p id="wb-study-count" style="color:var(--muted);margin:8px 0"></p>
+    <div class="wb-flash" id="wb-flash">
+      <p class="wb-flash-set" id="wb-flash-set"></p>
+      <p class="wb-flash-front" id="wb-flash-front"></p>
+      <p class="wb-flash-back" id="wb-flash-back" style="display:none"></p>
+      <p class="wb-flash-hint" id="wb-flash-hint">カードを押すと答えが出ます</p>
+    </div>
+    <div class="wb-study-nav">
+      <button type="button" id="wb-prev">← 前へ</button>
+      <button type="button" id="wb-flip" class="primary">答えを見る</button>
+      <button type="button" id="wb-known" class="known-btn" style="display:none">覚えた</button>
+      <button type="button" id="wb-still" style="display:none">まだ</button>
+      <button type="button" id="wb-next">次へ →</button>
+    </div>
+    <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。</p>
+  </div>
+  <div id="wb-study-done" style="display:none">
+    <h3>1周しました</h3>
+    <p id="wb-done-msg"></p>
+    <p>
+      <button type="button" class="wb-move" id="wb-again">もう一度最初から</button>
+      <button type="button" class="wb-move" id="wb-tobook">単語帳に戻る</button>
+    </p>
+  </div>
+  <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。</p>
+</section>
+
+<section id="view-data" style="display:none">
+  <h2>データ・あいことば</h2>
+  <p>単語帳のデータは、この端末のブラウザの中にだけ保存されます（サーバーには送信されません）。別の端末やブラウザへ移したいときは、あいことばを使ってください。</p>
+  <h3>あいことばを発行する</h3>
+  <p><button type="button" class="wb-move" id="wb-export">あいことばを表示する</button></p>
+  <p><textarea class="wb-code" id="wb-code-out" readonly placeholder="ここにあいことばが表示されます"></textarea></p>
+  <h3>あいことばで復元する</h3>
+  <p class="wb-note">復元すると、いまの単語帳データはあいことばの内容で置き換わります。</p>
+  <p><textarea class="wb-code" id="wb-code-in" placeholder="BWB1- ではじまるあいことばを貼り付けてください"></textarea></p>
+  <p><button type="button" class="wb-move" id="wb-import">このあいことばで復元する</button> <span id="wb-import-msg"></span></p>
+  <h3>データの消去</h3>
+  <p><button type="button" class="wb-move" id="wb-reset" style="border-color:#b03a3a;color:#b03a3a">単語帳のデータをすべて消す</button></p>
+  <p class="wb-note">注意：あいことばはセーブデータそのものです。ほかの人に知られると単語帳を複製されるおそれがあるため、公開したり、知らない人に送ったりしないでください。</p>
+</section>
+
+<p style="margin-top:28px"><a href="/wordbook/about/">自作単語帳について（使い方・注意）</a>／<a href="/#categories">学ぶカテゴリ一覧へ</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/wordbook/wordbook-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'paguo-biz-wordbook-v1';
+  var DAILY_CAP = 50;
+  var RANKS = [[0, '見習い'], [30, '初級'], [100, '中級'], [250, '上級'], [500, '熟練'], [1000, '達人']];
+  function $(id) { return document.getElementById(id); }
+  function ga(name) {
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', name, {}); } catch (e) { /* ignore */ }
+    }
+  }
+  function today() {
+    var d = new Date();
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function defaultState() {
+    return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 } };
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && Array.isArray(s.marks)) {
+        var d = defaultState();
+        for (var k in d) { if (typeof s[k] === 'undefined') s[k] = d[k]; }
+        return s;
+      }
+    } catch (e) { /* fall through */ }
+    return defaultState();
+  }
+  var state = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- data ---------- */
+  var DATA = window.WORDBOOK_DATA;
+  if (!DATA || !Array.isArray(DATA.sets) || DATA.sets.length === 0) {
+    $('wb-error').style.display = 'block';
+    $('wb-status').textContent = 'データを読み込めませんでした。';
+    return;
+  }
+  var setById = {};
+  DATA.sets.forEach(function (s) { setById[s.id] = s; });
+  function splitRef(ref) {
+    var i = ref.lastIndexOf(':');
+    if (i < 0) return null;
+    return { setId: ref.slice(0, i), n: parseInt(ref.slice(i + 1), 10) };
+  }
+  function resolve(ref) {
+    var p = splitRef(ref);
+    if (!p) return null;
+    var set = setById[p.setId];
+    if (!set) return null;
+    for (var i = 0; i < set.cards.length; i++) {
+      if (set.cards[i].n === p.n) return { set: set, card: set.cards[i] };
+    }
+    return null;
+  }
+  function bookRefs() {
+    return state.marks.filter(function (r) { return resolve(r) !== null; });
+  }
+
+  /* ---------- coins ---------- */
+  function ensureDaily() {
+    var t = today();
+    if (!state.flipDaily || state.flipDaily.date !== t) {
+      state.flipDaily = { date: t, keys: [], earned: 0 };
+    }
+  }
+  function earn(n) {
+    ensureDaily();
+    if (state.flipDaily.earned >= DAILY_CAP) return 0;
+    var amt = Math.min(n, DAILY_CAP - state.flipDaily.earned);
+    state.coins += amt;
+    state.flipDaily.earned += amt;
+    return amt;
+  }
+  function rankOf(coins) {
+    var cur = RANKS[0], next = null;
+    for (var i = 0; i < RANKS.length; i++) {
+      if (coins >= RANKS[i][0]) { cur = RANKS[i]; next = RANKS[i + 1] || null; }
+    }
+    return { name: cur[1], next: next };
+  }
+
+  /* ---------- status ---------- */
+  function renderStatus() {
+    var r = rankOf(state.coins);
+    var txt = '🪙 コイン ' + state.coins + '（学習ランク：' + r.name;
+    if (r.next) txt += '／次のランク「' + r.next[1] + '」まで あと ' + (r.next[0] - state.coins);
+    txt += '）　📖 単語帳 ' + bookRefs().length + '枚';
+    $('wb-status').textContent = txt;
+  }
+
+  /* ---------- tabs ---------- */
+  var views = { add: 'view-add', book: 'view-book', study: 'view-study', data: 'view-data' };
+  function showView(name) {
+    Object.keys(views).forEach(function (k) {
+      $(views[k]).style.display = (k === name) ? 'block' : 'none';
+      $('tab-' + k).classList.toggle('on', k === name);
+    });
+    if (name === 'book') renderBook();
+    if (name === 'study') prepareStudy();
+    renderStatus();
+  }
+  Object.keys(views).forEach(function (k) {
+    $('tab-' + k).addEventListener('click', function () { showView(k); });
+  });
+  $('wb-goto-study').addEventListener('click', function () { showView('study'); });
+
+  /* ---------- add view ---------- */
+  function markCountOf(set) {
+    var c = 0;
+    state.marks.forEach(function (r) {
+      var p = splitRef(r);
+      if (p && p.setId === set.id) c++;
+    });
+    return c;
+  }
+  function renderSets() {
+    var wrap = $('wb-sets');
+    wrap.innerHTML = '';
+    var lastGroup = null;
+    DATA.sets.forEach(function (set) {
+      if (set.group !== lastGroup) {
+        lastGroup = set.group;
+        var h = document.createElement('h3');
+        h.textContent = lastGroup;
+        wrap.appendChild(h);
+      }
+      var det = document.createElement('details');
+      det.className = 'wb-set';
+      var sum = document.createElement('summary');
+      var meta = document.createElement('span');
+      meta.className = 'wb-set-meta';
+      meta.id = 'wb-setmeta-' + set.id.replace(/[^a-z0-9]+/gi, '_');
+      sum.textContent = set.title + ' ';
+      sum.appendChild(meta);
+      det.appendChild(sum);
+      var link = document.createElement('p');
+      link.innerHTML = '<a href="' + set.url + '">元のカードページを開く</a>（' +
+        set.cards.length + '枚／' + set.subject + '）';
+      det.appendChild(link);
+      var list = document.createElement('div');
+      det.appendChild(list);
+      det.addEventListener('toggle', function () {
+        if (det.open && !list.getAttribute('data-done')) {
+          list.setAttribute('data-done', '1');
+          renderSetCards(set, list);
+        }
+      });
+      wrap.appendChild(det);
+      updateSetMeta(set);
+    });
+  }
+  function updateSetMeta(set) {
+    var el = $('wb-setmeta-' + set.id.replace(/[^a-z0-9]+/gi, '_'));
+    if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）';
+  }
+  function renderSetCards(set, list) {
+    list.innerHTML = '';
+    set.cards.forEach(function (card) {
+      var ref = set.id + ':' + card.n;
+      var row = document.createElement('div');
+      row.className = 'wb-cardrow';
+      var front = document.createElement('span');
+      front.className = 'wb-front';
+      front.textContent = card.f;
+      row.appendChild(front);
+      if (state.known.indexOf(ref) >= 0) {
+        var badge = document.createElement('span');
+        badge.className = 'wb-known-badge';
+        badge.textContent = '覚えた';
+        row.appendChild(badge);
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wb-star';
+      btn.setAttribute('data-ref', ref);
+      paintStar(btn, ref);
+      btn.addEventListener('click', function () {
+        toggleMark(ref);
+        paintStar(btn, ref);
+        updateSetMeta(set);
+      });
+      row.appendChild(btn);
+      list.appendChild(row);
+    });
+  }
+  function paintStar(btn, ref) {
+    var on = state.marks.indexOf(ref) >= 0;
+    btn.textContent = on ? '★ 入っている' : '☆ 入れる';
+    btn.classList.toggle('on', on);
+  }
+  function toggleMark(ref) {
+    var i = state.marks.indexOf(ref);
+    if (i >= 0) { state.marks.splice(i, 1); } else { state.marks.push(ref); }
+    save();
+    renderStatus();
+  }
+
+  /* ---------- book view ---------- */
+  function renderBook() {
+    var refs = bookRefs();
+    var total = state.marks.length;
+    $('wb-book-summary').textContent = total === 0
+      ? 'まだカードが入っていません。「カードを追加」から★を付けてください。'
+      : '全' + refs.length + '枚。↑↓で順番を変えられます。学習はこの順番で出題されます。';
+    var wrap = $('wb-book-list');
+    wrap.innerHTML = '';
+    refs.forEach(function (ref, vi) {
+      var info = resolve(ref);
+      var row = document.createElement('div');
+      row.className = 'wb-bookrow';
+      var idx = document.createElement('span');
+      idx.className = 'wb-idx';
+      idx.textContent = (vi + 1) + '.';
+      row.appendChild(idx);
+      var front = document.createElement('span');
+      front.className = 'wb-front';
+      front.textContent = info.card.f;
+      var sn = document.createElement('span');
+      sn.className = 'wb-setname';
+      sn.textContent = info.set.title;
+      front.appendChild(sn);
+      row.appendChild(front);
+      var up = document.createElement('button');
+      up.type = 'button'; up.className = 'wb-move'; up.textContent = '↑';
+      up.disabled = (vi === 0);
+      up.addEventListener('click', function () { moveRef(ref, -1); });
+      row.appendChild(up);
+      var dn = document.createElement('button');
+      dn.type = 'button'; dn.className = 'wb-move'; dn.textContent = '↓';
+      dn.disabled = (vi === refs.length - 1);
+      dn.addEventListener('click', function () { moveRef(ref, 1); });
+      row.appendChild(dn);
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'wb-star on'; rm.textContent = '★ 外す';
+      rm.addEventListener('click', function () {
+        toggleMark(ref);
+        renderBook();
+      });
+      row.appendChild(rm);
+      wrap.appendChild(row);
+    });
+  }
+  function moveRef(ref, dir) {
+    var i = state.marks.indexOf(ref);
+    if (i < 0) return;
+    var j = i + dir;
+    while (j >= 0 && j < state.marks.length && resolve(state.marks[j]) === null) { j += dir; }
+    if (j < 0 || j >= state.marks.length) return;
+    var tmp = state.marks[i];
+    state.marks[i] = state.marks[j];
+    state.marks[j] = tmp;
+    save();
+    renderBook();
+  }
+
+  /* ---------- study ---------- */
+  var deck = [], studyPos = 0, flipped = false, studyReady = false;
+  function prepareStudy() {
+    deck = bookRefs();
+    $('wb-study-done').style.display = 'none';
+    if (deck.length === 0) {
+      $('wb-study-empty').style.display = 'block';
+      $('wb-study-main').style.display = 'none';
+      $('wb-resume').style.display = 'none';
+      studyReady = false;
+      return;
+    }
+    $('wb-study-empty').style.display = 'none';
+    var bp = (state.bookmark && typeof state.bookmark.pos === 'number') ? state.bookmark.pos : 0;
+    if (bp > 0 && bp < deck.length && !studyReady) {
+      $('wb-resume-msg').textContent =
+        '前回の続きがあります（' + (bp + 1) + '枚目／全' + deck.length + '枚）。どこから始めますか？';
+      $('wb-resume').style.display = 'block';
+      $('wb-study-main').style.display = 'none';
+    } else if (!studyReady) {
+      startStudy(0);
+    } else {
+      $('wb-resume').style.display = 'none';
+      $('wb-study-main').style.display = 'block';
+      showCard();
+    }
+  }
+  function startStudy(pos) {
+    studyPos = Math.min(Math.max(pos, 0), Math.max(deck.length - 1, 0));
+    studyReady = true;
+    $('wb-resume').style.display = 'none';
+    $('wb-study-done').style.display = 'none';
+    $('wb-study-main').style.display = 'block';
+    state.bookmark = { pos: studyPos };
+    save();
+    ga('wordbook_study_start');
+    showCard();
+  }
+  $('wb-resume-yes').addEventListener('click', function () {
+    startStudy((state.bookmark && state.bookmark.pos) || 0);
+  });
+  $('wb-resume-no').addEventListener('click', function () { startStudy(0); });
+  function currentRef() { return deck[studyPos]; }
+  function showCard() {
+    var info = resolve(currentRef());
+    if (!info) return;
+    flipped = false;
+    $('wb-study-count').textContent = (studyPos + 1) + ' / ' + deck.length + ' 枚';
+    $('wb-flash-set').textContent = info.set.title;
+    $('wb-flash-front').textContent = info.card.f;
+    $('wb-flash-back').textContent = info.card.b;
+    $('wb-flash-back').style.display = 'none';
+    $('wb-flash-front').style.display = 'block';
+    $('wb-flash-hint').style.display = 'block';
+    $('wb-flip').style.display = 'inline-block';
+    $('wb-known').style.display = 'none';
+    $('wb-still').style.display = 'none';
+  }
+  function flip() {
+    if (flipped || deck.length === 0) return;
+    flipped = true;
+    var ref = currentRef();
+    var info = resolve(ref);
+    if (!info) return;
+    $('wb-flash-back').style.display = 'block';
+    $('wb-flash-front').style.display = 'none';
+    $('wb-flash-hint').style.display = 'none';
+    $('wb-flip').style.display = 'none';
+    $('wb-known').style.display = 'inline-block';
+    $('wb-still').style.display = 'inline-block';
+    ensureDaily();
+    if (state.flipDaily.keys.indexOf(ref) < 0) {
+      state.flipDaily.keys.push(ref);
+      earn(1);
+    }
+    save();
+    renderStatus();
+  }
+  function advance() {
+    if (studyPos >= deck.length - 1) { completePass(); return; }
+    studyPos++;
+    state.bookmark = { pos: studyPos };
+    save();
+    showCard();
+  }
+  function completePass() {
+    var got = earn(5);
+    state.bookmark = { pos: 0 };
+    save();
+    studyReady = false;
+    $('wb-study-main').style.display = 'none';
+    $('wb-study-done').style.display = 'block';
+    $('wb-done-msg').textContent = '単語帳を最後まで学習しました。' +
+      (got > 0 ? '完走ボーナスで ' + got + ' コイン貯まりました。' : '（本日のコイン上限に達しています）') +
+      '現在のコインは ' + state.coins + '、ランクは「' + rankOf(state.coins).name + '」です。';
+    ga('wordbook_complete');
+    renderStatus();
+  }
+  $('wb-flash').addEventListener('click', flip);
+  $('wb-flip').addEventListener('click', flip);
+  $('wb-known').addEventListener('click', function () {
+    var ref = currentRef();
+    if (state.known.indexOf(ref) < 0) state.known.push(ref);
+    if (state.rewarded.indexOf(ref) < 0) {
+      state.rewarded.push(ref);
+      earn(2);
+    }
+    save();
+    renderStatus();
+    advance();
+  });
+  $('wb-still').addEventListener('click', function () { advance(); });
+  $('wb-next').addEventListener('click', function () { advance(); });
+  $('wb-prev').addEventListener('click', function () {
+    if (studyPos > 0) {
+      studyPos--;
+      state.bookmark = { pos: studyPos };
+      save();
+      showCard();
+    }
+  });
+  $('wb-again').addEventListener('click', function () { startStudy(0); });
+  $('wb-tobook').addEventListener('click', function () { showView('book'); });
+
+  /* ---------- data / aikotoba ---------- */
+  function encodeState() {
+    var json = JSON.stringify(state);
+    return 'BWB1-' + btoa(unescape(encodeURIComponent(json)));
+  }
+  function decodeState(code) {
+    code = code.replace(/\s+/g, '');
+    if (code.indexOf('BWB1-') !== 0) return null;
+    try {
+      var json = decodeURIComponent(escape(atob(code.slice(5))));
+      var s = JSON.parse(json);
+      if (!s || !Array.isArray(s.marks) || typeof s.coins !== 'number') return null;
+      var d = defaultState();
+      for (var k in d) { if (typeof s[k] === 'undefined') s[k] = d[k]; }
+      return s;
+    } catch (e) { return null; }
+  }
+  $('wb-export').addEventListener('click', function () {
+    $('wb-code-out').value = encodeState();
+    $('wb-code-out').select();
+  });
+  $('wb-import').addEventListener('click', function () {
+    var s = decodeState($('wb-code-in').value || '');
+    if (!s) {
+      $('wb-import-msg').textContent = 'あいことばを読み取れませんでした。全文を貼り付けているか確認してください。';
+      return;
+    }
+    state = s;
+    save();
+    studyReady = false;
+    renderSets();
+    renderBook();
+    renderStatus();
+    $('wb-import-msg').textContent = '復元しました（単語帳 ' + bookRefs().length + '枚）。';
+  });
+  $('wb-reset').addEventListener('click', function () {
+    if (!confirm('単語帳のデータ（マーク・覚えた記録・コイン・しおり）をすべて消します。よろしいですか？')) return;
+    state = defaultState();
+    save();
+    studyReady = false;
+    renderSets();
+    renderBook();
+    renderStatus();
+    $('wb-import-msg').textContent = '';
+    $('wb-code-out').value = '';
+  });
+
+  /* ---------- init ---------- */
+  ensureDaily();
+  save();
+  renderSets();
+  renderStatus();
+  ga('wordbook_open');
+})();
+</script>
+
+</body>
+</html>

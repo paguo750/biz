@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ビジぱぐ</title>
+<meta name="description" content="自作単語帳の使い方まとめ。カードへの★の付け方、並び替え、しおり（続きから再開）、学習コインとランク、セーブとあいことばのやり方、注意書きを説明します。">
+<link rel="canonical" href="https://biz.pug-o.jp/wordbook/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ビジぱぐ">
+<meta property="og:description" content="自作単語帳の使い方まとめ。カードへの★の付け方、並び替え、しおり（続きから再開）、学習コインとランク、セーブとあいことばのやり方、注意書きを説明します。">
+<meta property="og:url" content="https://biz.pug-o.jp/wordbook/about/">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+.wb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.wb-tabs button{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem}
+.wb-tabs button.on{background:var(--navy);color:#fff;font-weight:700}
+.wb-set{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px;background:#fff}
+.wb-set summary{cursor:pointer;font-weight:700;color:var(--navy-dark);padding:6px 0}
+.wb-set .wb-set-meta{font-weight:400;color:var(--muted);font-size:.85rem}
+.wb-cardrow{display:flex;align-items:center;gap:8px;border-top:1px solid #e9e9e9;padding:7px 0}
+.wb-cardrow .wb-front{flex:1;font-size:.95rem}
+.wb-cardrow .wb-known-badge{font-size:.75rem;color:#2e7d4f;border:1px solid #2e7d4f;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.wb-star{padding:5px 11px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem;white-space:nowrap}
+.wb-star.on{background:var(--navy);color:#fff}
+.wb-move{padding:5px 9px;border-radius:8px;border:1px solid #c6cbd0;background:#fff;color:var(--navy-dark);cursor:pointer}
+.wb-move:disabled{opacity:.35;cursor:default}
+.wb-bookrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#fff}
+.wb-bookrow .wb-idx{color:var(--muted);font-size:.85rem;min-width:2em;text-align:right}
+.wb-bookrow .wb-front{flex:1;font-size:.95rem}
+.wb-bookrow .wb-setname{display:block;color:var(--muted);font-size:.78rem}
+.wb-flash{border:2px solid var(--navy);border-radius:14px;padding:26px 18px;margin:14px 0;min-height:150px;background:#fff;cursor:pointer}
+.wb-flash .wb-flash-set{color:var(--muted);font-size:.82rem;margin:0 0 8px}
+.wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
+.wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
+.wb-flash .wb-flash-hint{color:var(--muted);font-size:.85rem;margin:12px 0 0}
+.wb-study-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
+.wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
+.wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
+.wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
+.wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
+.wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
+.wb-code{width:100%;box-sizing:border-box;font-size:.8rem;min-height:90px}
+.wb-note{color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">トップ</a>
+      <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
+      <a href="/news/">ビジネスニュース</a>
+      <a href="/#categories">学ぶカテゴリ</a>
+      <a href="/about/">ビジぱぐについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ 自作単語帳について</p>
+<h1>自作単語帳について</h1>
+<p>このサイトの単語カードは、全10セット・370枚あります。その中には、いまの自分の仕事に必要なものと、そうでないものが混ざっています。「自作単語帳」は、必要なカードに★を付けて集め、自分の順番で繰り返し学習するための道具です。</p>
+<a class="wb-bigbtn" href="/wordbook/">自作単語帳を開く</a>
+
+<h2>使い方</h2>
+<ol>
+<li><strong>マークを付ける</strong>：単語帳の「カードを追加」からセットを開き、必要なカードに★を付けます。各カードのページでも、カードの下にある「☆ 自作単語帳に入れる」ボタンで付け外しできます。</li>
+<li><strong>並び替える</strong>：「わたしの単語帳」で、↑↓ボタンを使って自分の学習したい順番に並び替えます。</li>
+<li><strong>学習する</strong>：「学習する」では、並び替えた順番のままフラッシュカード形式で1枚ずつ確認できます。「覚えた／まだ」で進み具合も記録されます。</li>
+</ol>
+
+<h2>しおりとコイン</h2>
+<h3>しおり（続きから再開）</h3>
+<p>学習を途中でやめても、位置は自動で保存されます。次に「学習する」を開くと、「前回の続き（○枚目）から再開しますか？」と表示され、同じ場所から再開できます。</p>
+<h3>学習コインとランク</h3>
+<p>学習するとコインが少しずつ貯まります。貯まり方は次のとおりです（1日の上限は50コインです）。</p>
+<ul>
+<li>カードの答えを開く：+1（同じカードは1日1回まで）</li>
+<li>「覚えた」を初めて押したカード：+2</li>
+<li>単語帳を最後まで1周する：+5</li>
+</ul>
+<p>累計コインで学習ランクが表示されます。見習い（0）→ 初級（30）→ 中級（100）→ 上級（250）→ 熟練（500）→ 達人（1,000）。コインは画面の上に静かに表示されるだけで、学習の流れを止めることはありません。</p>
+
+<h2>セーブのやり方</h2>
+<p>データは自動でこの端末のブラウザに保存されます（会員登録は不要で、サーバーには送信されません）。別の端末やブラウザへ移したいときは、単語帳の「データ・あいことば」であいことばを発行し、移し先で貼り付けてください。</p>
+<p><strong>あいことばはセーブデータそのものです。</strong>ほかの人に知られると単語帳を複製されるおそれがあるため、公開したり、知らない人に送ったりしないでください。</p>
+
+<h2>注意書き</h2>
+<ul>
+<li>データは端末の中にだけ保存されます。ブラウザのデータを消去すると、単語帳も消えます。大切な単語帳は、あいことばを控えておくと復元できます。</li>
+<li>ブラウザのシークレットモード（プライベートモード）では、ウィンドウを閉じるとデータが残りません。</li>
+<li>単語帳に保存されるのは「どのカードか」という参照だけです。カードの内容は保存されないため、カードが改訂されれば単語帳にも新しい内容が表示されます。</li>
+<li>カードの並び（番号）が大きく組み替えられたセットでは、参照がずれる場合があります。その場合は、お手数ですが単語帳を作り直してください。</li>
+<li>一問一答ドリルの「わかった／まだ」の記録とは別の仕組みです。そちらの記録には影響しません。</li>
+<li>姉妹サイト「ぱぐおとお勉強」（資格学習）にも自作単語帳がありますが、サイトが別のため、単語帳のデータは共通ではありません。それぞれのサイトで別々に作る形になります。</li>
+</ul>
+
+<h2>関連リンク</h2>
+<ul>
+<li><a href="/wordbook/">自作単語帳を開く</a></li>
+<li><a href="/excel/practice-cards.html">単語カード：Excel実践編</a>（30枚）</li>
+<li><a href="/backoffice/cards.html">単語カード：経理・総務の基礎</a>（30枚）</li>
+<li><a href="/ai/cards.html">AI用語 単語カード</a>（30枚）</li>
+<li><a href="/terms/cards.html">単語カード：ビジネス用語・フレームワーク</a>（30枚）</li>
+<li><a href="/management/cards.html">単語カード：経営・経済の基礎</a>（30枚）</li>
+<li><a href="/manners/cards.html">単語カード：ビジネスマナー・文書</a>（80枚）</li>
+<li><a href="/marketing/cards.html">単語カード：マーケティング基礎</a>（30枚）</li>
+<li><a href="/startup/cards.html">単語カード：起業・副業の基礎</a>（30枚）</li>
+<li><a href="/accounting/cards.html">単語カード：経理</a>（40枚）</li>
+<li><a href="/finance/cards.html">単語カード：財務</a>（40枚）</li>
+<li><a href="/#categories">学ぶカテゴリ一覧</a></li>
+</ul>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+</body>
+</html>
