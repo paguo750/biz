@@ -1,13 +1,13 @@
 /* ビジぱぐ (biz.pug-o.jp) — ビジネス知識サイト。姉妹サイト共通の骨格（ぱぐ美の style.css）を土台に、ビジネス向けネイビーの配色で作成 */
 :root {
-  --navy: #1f4e79;
-  --navy-dark: #14324f;
+  --navy: #3a3f44;
+  --navy-dark: #26292d;
   --ink: #232a31;
   --muted: #66727e;
-  --line: #cfdce8;
+  --line: #d9d9d9;
   --bg: #ffffff;
-  --bg-soft: #eef3f8;
-  --accent: #1f4e79;
+  --bg-soft: #f2f2f2;
+  --accent: #3a3f44;
 }
 
 * { box-sizing: border-box; }
