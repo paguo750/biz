@@ -26,7 +26,8 @@
   gtag('config', 'G-669BYPTSKL');
 </script>
 <style>
-.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0 4px;font-size:.95rem}
+.wb-mission{border:1px dashed var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px;font-size:.92rem;color:var(--navy-dark);background:#fff}
 .wb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .wb-tabs button{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem}
 .wb-tabs button.on{background:var(--navy);color:#fff;font-weight:700}
@@ -58,7 +59,34 @@
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
 .wb-code{width:100%;box-sizing:border-box;font-size:.8rem;min-height:90px}
 .wb-note{color:var(--muted);font-size:.88rem}
+.wb-board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.wb-cell{border:1px solid var(--line);border-radius:8px;padding:6px 3px;font-size:.7rem;text-align:center;background:#fff;min-height:54px;color:var(--navy-dark);line-height:1.35}
+.wb-cell .wb-cell-name{display:block;font-weight:700;font-size:.76rem;margin:1px 0}
+.wb-cell.seen{background:var(--bg-soft)}
+.wb-cell.here{border:2px solid var(--navy);background:#fdf6e3}
+@media (max-width:560px){.wb-board{grid-template-columns:repeat(5,1fr)}}
+.wb-dice{font-size:2.4rem;text-align:center;margin:6px 0;min-height:3rem}
+.wb-msg{border:2px solid var(--navy);border-radius:14px;padding:14px 16px;background:#fff;margin:12px 0;white-space:pre-line;line-height:1.7}
 </style>
+/* businessman ikusei (biz-only) */
+.wb-ik-head{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
+#wb-ik-figure{flex:0 1 320px;max-width:100%}
+#wb-ik-figure svg{width:100%;height:auto;display:block;border-radius:10px}
+.wb-ik-info{flex:1;min-width:220px}
+.wb-ik-rank{font-size:1.2rem;font-weight:700;margin:0 0 6px}
+.wb-ik-bar{display:block;background:#e3e6e8;border-radius:999px;height:12px;overflow:hidden;margin:6px 0}
+.wb-ik-bar>span{display:block;height:100%;background:#3a3f44;border-radius:999px}
+.wb-ik-bar.small{height:8px;flex:1;margin:0}
+.wb-ik-stat{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.92rem}
+.wb-ik-statname{min-width:3.4em;font-weight:700}
+.wb-ik-msg{min-height:1.4em;font-weight:700;color:#2e7d4f}
+.wb-ik-btn{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:10px 12px;margin:0 0 8px;border:1px solid #3a3f44;border-radius:10px;background:#fff;color:#26292d;cursor:pointer;font-size:.95rem}
+.wb-ik-btn:disabled{opacity:.45;cursor:default}
+.wb-ik-btn-name{font-weight:700;white-space:nowrap}
+.wb-ik-btn-desc{flex:1;color:#5a6570;font-size:.88rem}
+.wb-ik-btn-cost{font-weight:700;white-space:nowrap}
+.wb-ik-log{margin:6px 0;padding-left:1.2em;font-size:.9rem}
+
 </head>
 <body>
 <header class="site-header">
@@ -81,11 +109,13 @@
 <h1>自作単語帳</h1>
 <p>このサイトの単語カード（全10セット・370枚）の中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
 <div class="wb-status" id="wb-status">読み込み中…</div>
+<div class="wb-mission" id="wb-mission" style="display:none"></div>
 <div class="wb-error" id="wb-error" style="display:none">単語カードのデータを読み込めませんでした。通信環境を確認して、このページを再読み込みしてください。</div>
 <div class="wb-tabs" role="tablist">
   <button type="button" id="tab-add" class="on">カードを追加</button>
   <button type="button" id="tab-book">わたしの単語帳</button>
   <button type="button" id="tab-study">学習する</button>
+  <button type="button" id="tab-game">育成ゲーム</button>
   <button type="button" id="tab-data">データ・あいことば</button>
 </div>
 
@@ -124,7 +154,7 @@
       <button type="button" id="wb-still" style="display:none">まだ</button>
       <button type="button" id="wb-next">次へ →</button>
     </div>
-    <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。</p>
+    <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。連続学習・今日のミッション・セット制覇でもコインが貯まります（1日の上限は50コイン）。貯めたコインは「育成ゲーム」タブのビジネスマン育成で使えます。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
   </div>
   <div id="wb-study-done" style="display:none">
     <h3>1周しました</h3>
@@ -135,6 +165,29 @@
     </p>
   </div>
   <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。</p>
+</section>
+
+<section id="view-game" style="display:none">
+  <h2>ビジネスマン育成</h2>
+  <p>勉強で貯めたコインの使い道です。スーツ姿のぱぐお（ビジネスマン）を、研修・読書・セミナー・アイテムで育てましょう。経験値が貯まると、新入社員から社長まで昇進します。さらに、単語カードの学習（「覚えた」・セット制覇）が、カテゴリに対応するステータスの伸びを後押しします（学習連動）。</p>
+  <div class="wb-ik-head">
+    <div id="wb-ik-figure"></div>
+    <div class="wb-ik-info">
+      <p class="wb-ik-rank" id="wb-ik-rank"></p>
+      <p id="wb-ik-xptext" style="margin:0"></p>
+      <div class="wb-ik-bar"><span id="wb-ik-xpbar"></span></div>
+      <div id="wb-ik-stats"></div>
+    </div>
+  </div>
+  <p class="wb-ik-msg" id="wb-ik-msg"></p>
+  <h3>育成アクション（コインを使う）</h3>
+  <div id="wb-ik-actions"></div>
+  <h3>アイテム（1回だけ買えます）</h3>
+  <div id="wb-ik-items"></div>
+  <h3>学習連動</h3>
+  <p class="wb-note">単語帳で「覚えた」を付けたカードが5枚増えるごとに、そのカテゴリに対応するステータスが+1します。セットを制覇すると経験値+15と対応ステータス+3のボーナスです。連動は「後押し」で、連動だけでは昇進は完結しません。昇進の主軸は、コインを使う育成アクションです。対応表は<a href="/wordbook/about/">自作単語帳について</a>にあります。</p>
+  <div id="wb-ik-linklog"></div>
+  <p class="wb-note">育成の状態（役職・経験値・ステータス・アイテム・学習連動の記録）はセーブ（あいことば）にも含まれます。</p>
 </section>
 
 <section id="view-data" style="display:none">
@@ -187,7 +240,9 @@
     return d.getFullYear() + '-' + m + '-' + day;
   }
   function defaultState() {
-    return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 } };
+    return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 },
+      studyDays: [], streakPaid: {}, mission: null, dayStats: null, conquered: [],
+      ikusei: null };
   }
   function load() {
     try {
@@ -256,24 +311,147 @@
     return { name: cur[1], next: next };
   }
 
+  /* ---------- game elements: streak / daily mission / set conquest ---------- */
+  function dateStr(d) {
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function streakInfo() {
+    var days = Array.isArray(state.studyDays) ? state.studyDays : [];
+    if (!days.length) return { len: 0, start: null };
+    var set = {};
+    days.forEach(function (d) { set[d] = 1; });
+    var cursor = new Date();
+    if (!set[dateStr(cursor)]) cursor.setDate(cursor.getDate() - 1);
+    if (!set[dateStr(cursor)]) return { len: 0, start: null };
+    var len = 0, start = null;
+    while (set[dateStr(cursor)]) {
+      len++;
+      start = dateStr(cursor);
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return { len: len, start: start };
+  }
+  var STREAK_BONUS = [[3, 5], [7, 15]];
+  function recordStudy() {
+    var t = today();
+    if (!Array.isArray(state.studyDays)) state.studyDays = [];
+    if (state.studyDays.indexOf(t) < 0) {
+      state.studyDays.push(t);
+      if (state.studyDays.length > 120) state.studyDays = state.studyDays.slice(-120);
+    }
+    if (!state.streakPaid || typeof state.streakPaid !== 'object') state.streakPaid = {};
+    var info = streakInfo();
+    STREAK_BONUS.forEach(function (mp) {
+      if (info.len >= mp[0] && state.streakPaid[mp[0]] !== info.start) {
+        if (earn(mp[1]) > 0) state.streakPaid[mp[0]] = info.start;
+      }
+    });
+  }
+  function ensureDayStats() {
+    var t = today();
+    if (!state.dayStats || state.dayStats.date !== t) {
+      state.dayStats = { date: t, flips: 0, adds: 0, knowns: 0 };
+    }
+  }
+  var MISSIONS = [
+    { id: 'flip5', text: 'カードを5枚めくろう', goal: 5, key: 'flips' },
+    { id: 'flip10', text: 'カードを10枚めくろう', goal: 10, key: 'flips' },
+    { id: 'add3', text: '新しいカードを3枚、単語帳に入れよう', goal: 3, key: 'adds' },
+    { id: 'known5', text: '「覚えた」を5枚つけよう', goal: 5, key: 'knowns' }
+  ];
+  function missionDef(id) {
+    for (var i = 0; i < MISSIONS.length; i++) {
+      if (MISSIONS[i].id === id) return MISSIONS[i];
+    }
+    return null;
+  }
+  function ensureMission() {
+    var t = today();
+    if (!state.mission || state.mission.date !== t || !missionDef(state.mission.id)) {
+      var days = Math.floor(Date.parse(t + 'T00:00:00') / 86400000);
+      var def = MISSIONS[Math.abs(days) % MISSIONS.length];
+      state.mission = { date: t, id: def.id, done: false };
+    }
+  }
+  function checkMission() {
+    ensureMission();
+    ensureDayStats();
+    if (state.mission.done) return;
+    var def = missionDef(state.mission.id);
+    if (!def) return;
+    if ((state.dayStats[def.key] || 0) >= def.goal) {
+      state.mission.done = true;
+      earn(5);
+      ga('wordbook_mission_done');
+    }
+  }
+  function renderMission() {
+    var el = $('wb-mission');
+    if (!el) return;
+    ensureMission();
+    ensureDayStats();
+    var def = missionDef(state.mission.id);
+    if (!def) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    if (state.mission.done) {
+      el.textContent = '🎯 今日のミッション達成！（' + def.text + '）コイン+5';
+    } else {
+      var prog = Math.min(state.dayStats[def.key] || 0, def.goal);
+      el.textContent = '🎯 今日のミッション：' + def.text + '（' + prog + ' / ' + def.goal + '）達成でコイン+5';
+    }
+  }
+  function isConquered(set) {
+    if (!set.cards.length) return false;
+    for (var i = 0; i < set.cards.length; i++) {
+      var ref = set.id + ':' + set.cards[i].n;
+      if (state.marks.indexOf(ref) < 0 || state.known.indexOf(ref) < 0) return false;
+    }
+    return true;
+  }
+  function conqueredCount() {
+    var c = 0;
+    DATA.sets.forEach(function (s) { if (isConquered(s)) c++; });
+    return c;
+  }
+  function checkConquests() {
+    if (!Array.isArray(state.conquered)) state.conquered = [];
+    DATA.sets.forEach(function (s) {
+      if (isConquered(s) && state.conquered.indexOf(s.id) < 0) {
+        if (earn(20) > 0) {
+          state.conquered.push(s.id);
+          ga('wordbook_conquer');
+        }
+      }
+    });
+  }
+
   /* ---------- status ---------- */
   function renderStatus() {
     var r = rankOf(state.coins);
     var txt = '🪙 コイン ' + state.coins + '（学習ランク：' + r.name;
     if (r.next) txt += '／次のランク「' + r.next[1] + '」まで あと ' + (r.next[0] - state.coins);
     txt += '）　📖 単語帳 ' + bookRefs().length + '枚';
+    var si = streakInfo();
+    if (si.len >= 2) txt += '　🔥 ' + si.len + '日連続で勉強中';
+    else if (si.len === 1) txt += '　🔥 勉強1日目';
+    txt += '　👑 セット制覇 ' + conqueredCount() + ' / ' + DATA.sets.length + 'セット';
     $('wb-status').textContent = txt;
+    renderMission();
   }
 
   /* ---------- tabs ---------- */
-  var views = { add: 'view-add', book: 'view-book', study: 'view-study', data: 'view-data' };
+  var views = { add: 'view-add', book: 'view-book', study: 'view-study', game: 'view-game', data: 'view-data' };
   function showView(name) {
     Object.keys(views).forEach(function (k) {
       $(views[k]).style.display = (k === name) ? 'block' : 'none';
       $('tab-' + k).classList.toggle('on', k === name);
     });
+    if (name === 'add') DATA.sets.forEach(updateSetMeta);
     if (name === 'book') renderBook();
     if (name === 'study') prepareStudy();
+    if (name === 'game') renderIkusei();
     renderStatus();
   }
   Object.keys(views).forEach(function (k) {
@@ -328,7 +506,8 @@
   }
   function updateSetMeta(set) {
     var el = $('wb-setmeta-' + set.id.replace(/[^a-z0-9]+/gi, '_'));
-    if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）';
+    if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）' +
+      (isConquered(set) ? ' 👑制覇！' : '');
   }
   function renderSetCards(set, list) {
     list.innerHTML = '';
@@ -367,7 +546,15 @@
   }
   function toggleMark(ref) {
     var i = state.marks.indexOf(ref);
-    if (i >= 0) { state.marks.splice(i, 1); } else { state.marks.push(ref); }
+    if (i >= 0) {
+      state.marks.splice(i, 1);
+    } else {
+      state.marks.push(ref);
+      ensureDayStats();
+      state.dayStats.adds++;
+      checkMission();
+      checkConquests();
+    }
     save();
     renderStatus();
   }
@@ -501,10 +688,14 @@
     $('wb-known').style.display = 'inline-block';
     $('wb-still').style.display = 'inline-block';
     ensureDaily();
+    ensureDayStats();
     if (state.flipDaily.keys.indexOf(ref) < 0) {
       state.flipDaily.keys.push(ref);
+      state.dayStats.flips++;
       earn(1);
     }
+    recordStudy();
+    checkMission();
     save();
     renderStatus();
   }
@@ -532,11 +723,18 @@
   $('wb-flip').addEventListener('click', flip);
   $('wb-known').addEventListener('click', function () {
     var ref = currentRef();
-    if (state.known.indexOf(ref) < 0) state.known.push(ref);
+    if (state.known.indexOf(ref) < 0) {
+      state.known.push(ref);
+      ensureDayStats();
+      state.dayStats.knowns++;
+    }
     if (state.rewarded.indexOf(ref) < 0) {
       state.rewarded.push(ref);
       earn(2);
     }
+    recordStudy();
+    checkMission();
+    checkConquests();
     save();
     renderStatus();
     advance();
@@ -553,6 +751,253 @@
   });
   $('wb-again').addEventListener('click', function () { startStudy(0); });
   $('wb-tobook').addEventListener('click', function () { showView('book'); });
+
+  /* ---------- businessman ikusei (biz-only, coin sink) ---------- */
+  var IK_RANKS = [[0, '新入社員'], [25, '主任'], [70, '係長'], [150, '課長'], [260, '次長'], [420, '部長'], [650, '本部長'], [950, '役員'], [1300, '社長']];
+  var IK_STAT_NAMES = { sales: '営業力', plan: '企画力', mgmt: '管理力' };
+  var IK_ACTIONS = [
+    { id: 'book', icon: '📖', name: 'ビジネス書を読む', cost: 10, xp: 4, fx: { type: 'rand', amt: 2 }, desc: '経験値+4／どれか1つの力+2' },
+    { id: 'training', icon: '🎓', name: '社内研修を受ける', cost: 25, xp: 10, fx: { type: 'mix' }, desc: '経験値+10／営業力+1・企画力+2・管理力+2' },
+    { id: 'seminar', icon: '💡', name: 'セミナーに参加する', cost: 45, xp: 20, fx: { type: 'stat', stat: 'plan', amt: 5 }, desc: '経験値+20／企画力+5' },
+    { id: 'sales-tr', icon: '🤝', name: '営業トレーニング', cost: 45, xp: 20, fx: { type: 'stat', stat: 'sales', amt: 5 }, desc: '経験値+20／営業力+5' },
+    { id: 'cert', icon: '🏅', name: '資格取得に挑戦する', cost: 120, xp: 55, fx: { type: 'rand', amt: 8 }, desc: '経験値+55／どれか1つの力+8' }
+  ];
+  var IK_ITEMS = [
+    { id: 'pen', icon: '🖊️', name: '高級ボールペン', cost: 50, fx: { type: 'stat', stat: 'mgmt', amt: 4 }, desc: '管理力+4' },
+    { id: 'case', icon: '💼', name: '革の名刺入れ', cost: 60, fx: { type: 'stat', stat: 'sales', amt: 4 }, desc: '営業力+4' },
+    { id: 'watch', icon: '⌚', name: 'スマートウォッチ', cost: 80, fx: { type: 'stat', stat: 'plan', amt: 4 }, desc: '企画力+4' },
+    { id: 'suit', icon: '👔', name: '高級スーツ', cost: 200, fx: { type: 'all', amt: 6 }, desc: '全ての力+6／見た目が変わります' }
+  ];
+  /* カテゴリ -> ステータスの学習連動マップ（キーは wordbook-data.js のセットID） */
+  var IK_LINK = {
+    'excel/practice-cards': 'plan', 'ai/cards': 'plan', 'terms/cards': 'plan',
+    'manners/cards': 'sales', 'marketing/cards': 'sales', 'startup/cards': 'sales',
+    'accounting/cards': 'mgmt', 'finance/cards': 'mgmt', 'management/cards': 'mgmt',
+    'backoffice/cards': 'mgmt'
+  };
+  function ikDefault() {
+    return { xp: 0, stats: { sales: 0, plan: 0, mgmt: 0 }, items: [], linkKnown: {}, linkConq: [], linkLog: [] };
+  }
+  function ensureIkusei() {
+    if (!state.ikusei || typeof state.ikusei !== 'object') state.ikusei = ikDefault();
+    var d = ikDefault();
+    Object.keys(d).forEach(function (k) {
+      if (typeof state.ikusei[k] === 'undefined') state.ikusei[k] = d[k];
+    });
+    if (!state.ikusei.stats || typeof state.ikusei.stats !== 'object') state.ikusei.stats = d.stats;
+    return state.ikusei;
+  }
+  function ikRankOf(xp) {
+    var idx = 0;
+    for (var i = 0; i < IK_RANKS.length; i++) { if (xp >= IK_RANKS[i][0]) idx = i; }
+    return { idx: idx, name: IK_RANKS[idx][1], next: IK_RANKS[idx + 1] || null };
+  }
+  function ikLog(msg) {
+    var ik = ensureIkusei();
+    ik.linkLog.unshift(msg);
+    if (ik.linkLog.length > 5) ik.linkLog = ik.linkLog.slice(0, 5);
+  }
+  /* 学習連動：状態差分ベース。「覚えた」5枚ごとに+1、セット制覇で経験値+15・対応ステータス+3 */
+  function checkIkuseiLink() {
+    var ik = ensureIkusei();
+    var changed = false;
+    DATA.sets.forEach(function (set) {
+      var stat = IK_LINK[set.id];
+      if (!stat) return;
+      var knownCount = 0;
+      state.known.forEach(function (ref) {
+        var p = splitRef(ref);
+        if (p && p.setId === set.id) knownCount++;
+      });
+      var tiers = Math.floor(knownCount / 5);
+      var applied = ik.linkKnown[set.id] || 0;
+      if (tiers > applied) {
+        ik.stats[stat] += (tiers - applied);
+        ik.linkKnown[set.id] = tiers;
+        ikLog('📚 学習連動：' + set.subject + 'の「覚えた」が' + knownCount + '枚に到達（' + IK_STAT_NAMES[stat] + '+' + (tiers - applied) + '）');
+        changed = true;
+      }
+      if (isConquered(set) && ik.linkConq.indexOf(set.id) < 0) {
+        ik.linkConq.push(set.id);
+        ik.xp += 15;
+        ik.stats[stat] += 3;
+        ikLog('👑 ' + set.subject + 'の制覇ボーナス：経験値+15・' + IK_STAT_NAMES[stat] + '+3');
+        ga('wordbook_ikusei_link');
+        changed = true;
+      }
+    });
+    if (changed) save();
+    return changed;
+  }
+  function ikFigure() {
+    var ik = ensureIkusei();
+    var r = ikRankOf(ik.xp);
+    var g = Math.min(4, Math.floor(r.idx / 2));
+    var suits = ['#9aa3ab', '#5f7f9e', '#42557a', '#2e3a52', '#22262f'];
+    var ties = ['#7fb2d9', '#4a90c2', '#3f6fb5', '#b03a3a', '#c9a227'];
+    var suit = ik.items.indexOf('suit') >= 0 ? '#191d26' : suits[g];
+    var tie = ties[g];
+    var s = '<svg viewBox="0 0 320 210" role="img" aria-label="スーツ姿のぱぐお">';
+    s += '<rect x="0" y="0" width="320" height="210" fill="#edf0f3"/>';
+    s += '<rect x="0" y="168" width="320" height="42" fill="#ddd3c2"/>';
+    if (g >= 1) {
+      s += '<rect x="224" y="16" width="82" height="102" rx="4" fill="#cfe3f2" stroke="#9db8cc" stroke-width="2"/>';
+      if (g >= 4) {
+        s += '<rect x="234" y="66" width="16" height="52" fill="#8fa9bd"/><rect x="256" y="46" width="13" height="72" fill="#7d99ae"/><rect x="275" y="78" width="20" height="40" fill="#8fa9bd"/>';
+      } else {
+        s += '<circle cx="286" cy="38" r="10" fill="#f5d76e"/>';
+      }
+    }
+    if (g >= 3) {
+      s += '<rect x="14" y="26" width="52" height="96" rx="3" fill="#a68d68"/>';
+      s += '<rect x="20" y="36" width="9" height="34" fill="#b03a3a"/><rect x="32" y="36" width="9" height="34" fill="#3f6fb5"/><rect x="44" y="36" width="9" height="34" fill="#3f8f5f"/>';
+      s += '<rect x="20" y="78" width="9" height="34" fill="#c9a227"/><rect x="32" y="78" width="9" height="34" fill="#7a5fb0"/><rect x="44" y="78" width="9" height="34" fill="#5f7f9e"/>';
+    }
+    if (g >= 2) {
+      s += '<rect x="18" y="128" width="16" height="10" fill="#b5654d"/><path d="M26 128 C14 112 20 100 26 92 C32 100 38 112 26 128" fill="#4d8f57"/>';
+      s += '<rect x="66" y="150" width="188" height="10" rx="2" fill="#8a6f4d"/><rect x="76" y="160" width="8" height="20" fill="#755c3e"/><rect x="236" y="160" width="8" height="20" fill="#755c3e"/>';
+    }
+    s += '<ellipse cx="160" cy="176" rx="52" ry="8" fill="#cbbfa9"/>';
+    s += '<ellipse cx="112" cy="132" rx="10" ry="20" fill="' + suit + '" transform="rotate(18 112 132)"/>';
+    s += '<ellipse cx="208" cy="132" rx="10" ry="20" fill="' + suit + '" transform="rotate(-18 208 132)"/>';
+    s += '<rect x="118" y="102" width="84" height="64" rx="18" fill="' + suit + '"/>';
+    s += '<polygon points="146,104 174,104 160,134" fill="#ffffff"/>';
+    s += '<polygon points="160,108 154,117 160,142 166,117" fill="' + tie + '"/>';
+    if (r.idx >= 3) s += '<rect x="184" y="118" width="13" height="10" rx="2" fill="#c9a227" stroke="#ffffff" stroke-width="1"/>';
+    if (ik.items.indexOf('suit') >= 0) s += '<polygon points="128,112 140,112 134,124" fill="#ffffff"/>';
+    s += '<circle cx="106" cy="150" r="7" fill="#f2e3c9"/><circle cx="214" cy="150" r="7" fill="#f2e3c9"/>';
+    s += '<ellipse cx="128" cy="50" rx="10" ry="17" fill="#6b543e" transform="rotate(-18 128 50)"/>';
+    s += '<ellipse cx="192" cy="50" rx="10" ry="17" fill="#6b543e" transform="rotate(18 192 50)"/>';
+    s += '<circle cx="160" cy="72" r="34" fill="#f2e3c9"/>';
+    s += '<circle cx="147" cy="68" r="4" fill="#33302a"/><circle cx="173" cy="68" r="4" fill="#33302a"/>';
+    s += '<ellipse cx="160" cy="85" rx="16" ry="11" fill="#e6d2ae"/>';
+    s += '<ellipse cx="160" cy="80" rx="6" ry="4" fill="#4a3826"/>';
+    s += '<path d="M152 90 Q160 95 168 90" stroke="#4a3826" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    s += '</svg>';
+    return s;
+  }
+  function ikApplyFx(fx, notes) {
+    var ik = ensureIkusei();
+    if (!fx) return;
+    if (fx.type === 'stat') {
+      ik.stats[fx.stat] += fx.amt;
+      notes.push(IK_STAT_NAMES[fx.stat] + '+' + fx.amt);
+    } else if (fx.type === 'rand') {
+      var keys = ['sales', 'plan', 'mgmt'];
+      var k = keys[Math.floor(Math.random() * keys.length)];
+      ik.stats[k] += fx.amt;
+      notes.push(IK_STAT_NAMES[k] + '+' + fx.amt);
+    } else if (fx.type === 'mix') {
+      ik.stats.sales += 1; ik.stats.plan += 2; ik.stats.mgmt += 2;
+      notes.push('営業力+1・企画力+2・管理力+2');
+    } else if (fx.type === 'all') {
+      ['sales', 'plan', 'mgmt'].forEach(function (k2) { ik.stats[k2] += fx.amt; });
+      notes.push('全ての力+' + fx.amt);
+    }
+  }
+  function renderIkusei(msg) {
+    var ik = ensureIkusei();
+    checkIkuseiLink();
+    var r = ikRankOf(ik.xp);
+    $('wb-ik-figure').innerHTML = ikFigure();
+    $('wb-ik-rank').textContent = '現在の役職：' + r.name + '（コイン ' + state.coins + '）';
+    var pct = 100, xpText;
+    if (r.next) {
+      var base = IK_RANKS[r.idx][0];
+      pct = Math.max(0, Math.min(100, Math.round((ik.xp - base) / (r.next[0] - base) * 100)));
+      xpText = '経験値 ' + ik.xp + '／次の昇進「' + r.next[1] + '」まで あと ' + (r.next[0] - ik.xp);
+    } else {
+      xpText = '経験値 ' + ik.xp + '（最高位「社長」に到達しました）';
+    }
+    $('wb-ik-xptext').textContent = xpText;
+    $('wb-ik-xpbar').style.width = pct + '%';
+    var sh = '';
+    ['sales', 'plan', 'mgmt'].forEach(function (k) {
+      sh += '<div class="wb-ik-stat"><span class="wb-ik-statname">' + IK_STAT_NAMES[k] + '</span>' +
+        '<span class="wb-ik-bar small"><span style="width:' + Math.min(100, ik.stats[k]) + '%"></span></span>' +
+        '<strong>' + ik.stats[k] + '</strong></div>';
+    });
+    $('wb-ik-stats').innerHTML = sh;
+    $('wb-ik-msg').textContent = msg || '';
+    var ah = '';
+    IK_ACTIONS.forEach(function (a) {
+      ah += '<button type="button" class="wb-ik-btn" data-ik-action="' + a.id + '"' +
+        (state.coins < a.cost ? ' disabled' : '') + '>' +
+        '<span class="wb-ik-btn-name">' + a.icon + ' ' + a.name + '</span>' +
+        '<span class="wb-ik-btn-desc">' + a.desc + '</span>' +
+        '<span class="wb-ik-btn-cost">' + a.cost + 'コイン</span></button>';
+    });
+    $('wb-ik-actions').innerHTML = ah;
+    var ih = '';
+    IK_ITEMS.forEach(function (it) {
+      var owned = ik.items.indexOf(it.id) >= 0;
+      ih += '<button type="button" class="wb-ik-btn" data-ik-item="' + it.id + '"' +
+        (owned || state.coins < it.cost ? ' disabled' : '') + '>' +
+        '<span class="wb-ik-btn-name">' + it.icon + ' ' + it.name + '</span>' +
+        '<span class="wb-ik-btn-desc">' + it.desc + '</span>' +
+        '<span class="wb-ik-btn-cost">' + (owned ? '購入済み' : it.cost + 'コイン') + '</span></button>';
+    });
+    $('wb-ik-items').innerHTML = ih;
+    var lh;
+    if (ik.linkLog.length) {
+      lh = '<ul class="wb-ik-log">' + ik.linkLog.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>';
+    } else {
+      lh = '<p class="wb-note">まだ学習連動のボーナスは発生していません。単語帳で「覚えた」を付けると、ここに静かに記録されます。</p>';
+    }
+    $('wb-ik-linklog').innerHTML = lh;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ik-action]'), function (btn) {
+      btn.addEventListener('click', function () { ikDoAction(btn.getAttribute('data-ik-action')); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ik-item]'), function (btn) {
+      btn.addEventListener('click', function () { ikBuyItem(btn.getAttribute('data-ik-item')); });
+    });
+  }
+  function ikDoAction(id) {
+    var ik = ensureIkusei();
+    var a = null;
+    IK_ACTIONS.forEach(function (x) { if (x.id === id) a = x; });
+    if (!a) return;
+    if (state.coins < a.cost) {
+      renderIkusei('コインが足りません（あと' + (a.cost - state.coins) + 'コイン）。勉強して貯めましょう。');
+      return;
+    }
+    var before = ikRankOf(ik.xp).idx;
+    state.coins -= a.cost;
+    var notes = [];
+    ikApplyFx(a.fx, notes);
+    ik.xp += a.xp;
+    var after = ikRankOf(ik.xp);
+    var msg = a.name + '：経験値+' + a.xp + (notes.length ? '／' + notes.join('・') : '');
+    if (after.idx > before) {
+      msg = '🎉 昇進！「' + after.name + '」になりました。' + msg;
+      ga('wordbook_ikusei_promote');
+    }
+    ga('wordbook_ikusei_action');
+    save();
+    renderStatus();
+    renderIkusei(msg);
+  }
+  function ikBuyItem(id) {
+    var ik = ensureIkusei();
+    var it = null;
+    IK_ITEMS.forEach(function (x) { if (x.id === id) it = x; });
+    if (!it || ik.items.indexOf(id) >= 0) return;
+    if (state.coins < it.cost) {
+      renderIkusei('コインが足りません（あと' + (it.cost - state.coins) + 'コイン）。勉強して貯めましょう。');
+      return;
+    }
+    state.coins -= it.cost;
+    ik.items.push(id);
+    var notes = [];
+    ikApplyFx(it.fx, notes);
+    ga('wordbook_ikusei_item');
+    save();
+    renderStatus();
+    renderIkusei(it.name + 'を買いました（' + notes.join('・') + '）。' + (id === 'suit' ? 'スーツが新しくなりました！' : ''));
+  }
+  var ikKnownBtn = $('wb-known');
+  if (ikKnownBtn) ikKnownBtn.addEventListener('click', function () { checkIkuseiLink(); });
+  checkIkuseiLink();
 
   /* ---------- data / aikotoba ---------- */
   function encodeState() {
@@ -590,7 +1035,7 @@
     $('wb-import-msg').textContent = '復元しました（単語帳 ' + bookRefs().length + '枚）。';
   });
   $('wb-reset').addEventListener('click', function () {
-    if (!confirm('単語帳のデータ（マーク・覚えた記録・コイン・しおり）をすべて消します。よろしいですか？')) return;
+    if (!confirm('単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習や育成ゲームの進み具合）をすべて消します。よろしいですか？')) return;
     state = defaultState();
     save();
     studyReady = false;
@@ -603,6 +1048,9 @@
 
   /* ---------- init ---------- */
   ensureDaily();
+  ensureDayStats();
+  ensureMission();
+  ensureIkusei();
   save();
   renderSets();
   renderStatus();

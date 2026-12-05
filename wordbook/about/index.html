@@ -26,7 +26,8 @@
   gtag('config', 'G-669BYPTSKL');
 </script>
 <style>
-.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+.wb-status{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0 4px;font-size:.95rem}
+.wb-mission{border:1px dashed var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px;font-size:.92rem;color:var(--navy-dark);background:#fff}
 .wb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .wb-tabs button{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem}
 .wb-tabs button.on{background:var(--navy);color:#fff;font-weight:700}
@@ -58,7 +59,34 @@
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
 .wb-code{width:100%;box-sizing:border-box;font-size:.8rem;min-height:90px}
 .wb-note{color:var(--muted);font-size:.88rem}
+.wb-board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.wb-cell{border:1px solid var(--line);border-radius:8px;padding:6px 3px;font-size:.7rem;text-align:center;background:#fff;min-height:54px;color:var(--navy-dark);line-height:1.35}
+.wb-cell .wb-cell-name{display:block;font-weight:700;font-size:.76rem;margin:1px 0}
+.wb-cell.seen{background:var(--bg-soft)}
+.wb-cell.here{border:2px solid var(--navy);background:#fdf6e3}
+@media (max-width:560px){.wb-board{grid-template-columns:repeat(5,1fr)}}
+.wb-dice{font-size:2.4rem;text-align:center;margin:6px 0;min-height:3rem}
+.wb-msg{border:2px solid var(--navy);border-radius:14px;padding:14px 16px;background:#fff;margin:12px 0;white-space:pre-line;line-height:1.7}
 </style>
+/* businessman ikusei (biz-only) */
+.wb-ik-head{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
+#wb-ik-figure{flex:0 1 320px;max-width:100%}
+#wb-ik-figure svg{width:100%;height:auto;display:block;border-radius:10px}
+.wb-ik-info{flex:1;min-width:220px}
+.wb-ik-rank{font-size:1.2rem;font-weight:700;margin:0 0 6px}
+.wb-ik-bar{display:block;background:#e3e6e8;border-radius:999px;height:12px;overflow:hidden;margin:6px 0}
+.wb-ik-bar>span{display:block;height:100%;background:#3a3f44;border-radius:999px}
+.wb-ik-bar.small{height:8px;flex:1;margin:0}
+.wb-ik-stat{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.92rem}
+.wb-ik-statname{min-width:3.4em;font-weight:700}
+.wb-ik-msg{min-height:1.4em;font-weight:700;color:#2e7d4f}
+.wb-ik-btn{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:10px 12px;margin:0 0 8px;border:1px solid #3a3f44;border-radius:10px;background:#fff;color:#26292d;cursor:pointer;font-size:.95rem}
+.wb-ik-btn:disabled{opacity:.45;cursor:default}
+.wb-ik-btn-name{font-weight:700;white-space:nowrap}
+.wb-ik-btn-desc{flex:1;color:#5a6570;font-size:.88rem}
+.wb-ik-btn-cost{font-weight:700;white-space:nowrap}
+.wb-ik-log{margin:6px 0;padding-left:1.2em;font-size:.9rem}
+
 </head>
 <body>
 <header class="site-header">
@@ -98,8 +126,29 @@
 <li>カードの答えを開く：+1（同じカードは1日1回まで）</li>
 <li>「覚えた」を初めて押したカード：+2</li>
 <li>単語帳を最後まで1周する：+5</li>
+<li>連続学習ボーナス：3日連続で+5／7日連続で+15</li>
+<li>今日のミッション達成：+5</li>
+<li>セット制覇：+20（各セット1回だけ）</li>
 </ul>
-<p>累計コインで学習ランクが表示されます。見習い（0）→ 初級（30）→ 中級（100）→ 上級（250）→ 熟練（500）→ 達人（1,000）。コインは画面の上に静かに表示されるだけで、学習の流れを止めることはありません。</p>
+<p>累計コインで学習ランクが表示されます。見習い（0）→ 初級（30）→ 中級（100）→ 上級（250）→ 熟練（500）→ 達人（1,000）。コインは画面の上に静かに表示されるだけで、学習の流れを止めることはありません。貯めたコインは、下の「ビジネスマン育成」で使えます。</p>
+<h3>連続学習日数（ストリーク）</h3>
+<p>学習した日が続くと、画面の上に「○日連続で勉強中」と表示されます。3日連続で+5コイン、7日連続で+15コインのボーナスがあります（1日の上限50コインの枠内です）。連続が途切れてもペナルティはありません。また気持ちを新たに始められます。</p>
+<h3>今日のミッション</h3>
+<p>毎日、日替わりの軽い目標が1つ、画面の上に表示されます（例：カードを10枚めくろう／新しいカードを3枚単語帳に入れよう／「覚えた」を5枚つけよう）。達成すると+5コインです。達成できなくてもペナルティはありません。</p>
+<h3>セット制覇バッジ</h3>
+<p>1つのセットのカードを全部単語帳に入れて、全部「覚えた」にすると、そのセットは「制覇」になり、セット一覧に👑マークが付きます。制覇したセット数（○/10セット）は画面の上に表示され、制覇のときに+20コイン（各セット1回だけ）もらえます。</p>
+
+<h2>コインの使い道：ビジネスマン育成</h2>
+<p>単語帳の「育成ゲーム」タブでは、貯めたコインを使って、スーツ姿のぱぐお（ビジネスマン）を育成できます。コインを消費して育成アクション（ビジネス書を読む／社内研修を受ける／セミナーに参加する／営業トレーニング／資格取得に挑戦する）やアイテム購入（ボールペン・名刺入れ・スマートウォッチ・高級スーツ）を行うと、経験値と3つのステータス（営業力・企画力・管理力）が伸びます。</p>
+<p>経験値が貯まると昇進します：新入社員 → 主任 → 係長 → 課長 → 次長 → 部長 → 本部長 → 役員 → 社長（9段階）。昇進すると、ネクタイやスーツの色、背景のオフィス（窓・机・本棚・眺望）が少しずつ変わっていきます。育成は「コインの消費先」として作ってあり、育成の中でコインが増える仕掛けはありません。勉強で貯めて、たまに育成に使う、くらいのペースがおすすめです。育成の状態はセーブ（あいことば）にも含まれます。</p>
+<h3>学習連動（勉強すると育成も進む）</h3>
+<p>単語帳での学習そのものも、育成を後押しします。カテゴリごとに、対応するステータスが決まっています。</p>
+<ul>
+<li>経理・財務・経営・経済の基礎・バックオフィス実務 → <strong>管理力</strong></li>
+<li>マーケティング基礎・ビジネスマナー・文書・起業・副業の基礎 → <strong>営業力</strong></li>
+<li>Excel・業務効率化（実践編）・AI活用・ビジネス用語・フレームワーク → <strong>企画力</strong></li>
+</ul>
+<p>単語帳で「覚えた」を付けたカードが5枚増えるごとに、対応ステータスが+1します。セットを制覇すると、経験値+15と対応ステータス+3のボーナスが入ります。連動の発生は、育成ゲームの画面に静かに記録されます（学習の流れを止めるポップアップは出ません）。なお、連動ボーナスだけで昇進が完結することはなく、昇進の主軸はコインを使う育成アクションです。勉強と育成の両方を回すと、いちばん速く育ちます。</p>
 
 <h2>セーブのやり方</h2>
 <p>データは自動でこの端末のブラウザに保存されます（会員登録は不要で、サーバーには送信されません）。別の端末やブラウザへ移したいときは、単語帳の「データ・あいことば」であいことばを発行し、移し先で貼り付けてください。</p>
@@ -111,7 +160,7 @@
 <li>ブラウザのシークレットモード（プライベートモード）では、ウィンドウを閉じるとデータが残りません。</li>
 <li>単語帳に保存されるのは「どのカードか」という参照だけです。カードの内容は保存されないため、カードが改訂されれば単語帳にも新しい内容が表示されます。</li>
 <li>カードの並び（番号）が大きく組み替えられたセットでは、参照がずれる場合があります。その場合は、お手数ですが単語帳を作り直してください。</li>
-<li>一問一答ドリルの「わかった／まだ」の記録とは別の仕組みです。そちらの記録には影響しません。</li>
+<li>実践ドリルの「わかった／まだ」の記録とは別の仕組みです。そちらの記録には影響しません。</li>
 <li>姉妹サイト「ぱぐおとお勉強」（資格学習）にも自作単語帳がありますが、サイトが別のため、単語帳のデータは共通ではありません。それぞれのサイトで別々に作る形になります。</li>
 </ul>
 

@@ -19,7 +19,7 @@
       var s = JSON.parse(localStorage.getItem(KEY));
       if (s && Array.isArray(s.marks)) return s;
     } catch (e) { /* fall through */ }
-    return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 } };
+    return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 }, studyDays: [], streakPaid: {}, mission: null, dayStats: null, conquered: [], ikusei: null };
   }
   function save(s) {
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage unavailable */ }
