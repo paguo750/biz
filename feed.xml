@@ -6,6 +6,41 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>観光庁、免税販売データを自治体へ提供へ　リファンド方式の購入記録を観光戦略に活用</title>
+      <link>https://biz.pug-o.jp/news/tourism-tax-free-data-sharing-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/tourism-tax-free-data-sharing-2026.html</guid>
+      <pubDate>2026-12-07T06:00:00+09:00</pubDate>
+      <description>訪日客向け消費税免税制度「リファンド方式」で得られる免税販売データを、地方の観光戦略づくりに活用する検討を観光庁が進めている。国税庁が収集した購入記録を地域ごとに分析し、来春にも自治体などへの提供を始める想定だ。新たな商品展開の検討に役立ててもらい、地方誘客やインバウンド消費の拡大につなげる考えという。</description>
+    </item>
+    <item>
+      <title>外部サービス経由の情報漏えい、11月は52件で全体の約2割　MM総研の集計</title>
+      <link>https://biz.pug-o.jp/news/external-service-data-leak-november-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/external-service-data-leak-november-2026.html</guid>
+      <pubDate>2026-12-07T06:00:00+09:00</pubDate>
+      <description>メール配信など業務委託先の外部サービスを通じた情報漏えいが急増していることが、IT専門調査会社MM総研の集計で分かった。クラウド型サービスを提供する企業からの漏えいは今夏まで月数件だったが、10月以降に増え、11月は52件と全237件の約2割を占めた。膨大な個人情報が集まる「ハブ」が狙われ、被害拡大につながっている可能性があるという。</description>
+    </item>
+    <item>
+      <title>エヌビディア、財務報告の内部統制に「重大な不備」　四半期報告書は12月9日までに提出へ</title>
+      <link>https://biz.pug-o.jp/news/nvidia-internal-control-weakness-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/nvidia-internal-control-weakness-2026.html</guid>
+      <pubDate>2026-12-07T06:00:00+09:00</pubDate>
+      <description>米半導体大手エヌビディアは4日、米証券取引委員会（SEC）への四半期報告書を期限内に提出できないと明らかにした。ジェンスン・フアン最高経営責任者（CEO）とシンガポール企業メガスピード元幹部との関係などに関する社内調査を巡り、財務報告に関する内部統制に重大な不備が見つかったという。同社は過去の決算に誤りはないとしており、報告書は9日までに提出する方針だ。</description>
+    </item>
+    <item>
+      <title>スバル、レヴォーグ レイバック「X-BREAK」試作車を初公開　2027年初春の発売を予定</title>
+      <link>https://biz.pug-o.jp/news/subaru-levorg-layback-x-break-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/subaru-levorg-layback-x-break-2026.html</guid>
+      <pubDate>2026-12-07T06:00:00+09:00</pubDate>
+      <description>SUBARU（スバル）は6日、SUV「レヴォーグ レイバック」の新モデル「X-BREAK」の試作車を初公開した。屋根に約80キロを積載できるルーフレールをシリーズで初めて備えるなど、アウトドアやレジャーでの使い勝手を重視した仕様で、2027年初春ごろの発売を予定する。発表の場は、群馬県太田市の本工場で10年ぶりに開かれたファン向けイベントだった。</description>
+    </item>
+    <item>
+      <title>自民党、スタートアップへの投融資拡大を提言へ　政府系金融機関の資金供給強化が柱</title>
+      <link>https://biz.pug-o.jp/news/ldp-startup-funding-proposal-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/ldp-startup-funding-proposal-2026.html</guid>
+      <pubDate>2026-12-07T06:00:00+09:00</pubDate>
+      <description>スタートアップ育成に向け、自民党の日本成長戦略本部が政府系金融機関などによる大規模な成長資金の供給を促す提言案をまとめた。民間だけでは取りにくいリスクの一部を公的資金で担えるようにする考えで、党は近く高市早苗首相へ提言する方針だ。推定企業価値が100億ドル以上の未上場企業「デカコーン」の創出も視野に入れる。</description>
+    </item>
+    <item>
       <title>YouTube、完全AI生成楽曲をサブスク収益分配の対象外に　歌声のAI模倣を検出するツールも提供</title>
       <link>https://biz.pug-o.jp/news/youtube-fully-ai-music-revenue-exclusion-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/youtube-fully-ai-music-revenue-exclusion-2026.html</guid>
@@ -109,41 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/line-yahoo-mail-data-sent-without-consent.html</guid>
       <pubDate>2026-12-05T16:00:00+09:00</pubDate>
       <description>LINEヤフーは4日、運営する「Yahoo!メール」でメールの件名や送受信者の情報を利用者に無断で外部の広告効果測定サービスに送信していたと発表した。期間は2021年2月から2026年10月までの約5年半に及び、「Yahoo! JAPAN」など9つのアプリでもログイン用の認証情報などが最長7年にわたって外部に送られていた。いずれも設定の不備が原因で不正アクセスによるものではなく、送信された情報の二次被害は確認されていないとしている。総務省は、メールの内容や宛先を第三者に知られない権利である「通信の秘密」を侵害する行為にあたる恐れがあるとしている。</description>
-    </item>
-    <item>
-      <title>政府、医療・防災など「エッセンシャルサービス」へのAI導入加速へ　行動計画を近く公表</title>
-      <link>https://biz.pug-o.jp/news/government-ai-action-plan-essential-services-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/government-ai-action-plan-essential-services-2026.html</guid>
-      <pubDate>2026-12-05T16:00:00+09:00</pubDate>
-      <description>社会でのさらなるAI活用に向け、政府は今後取り組むべき施策の方向性をまとめた行動計画を近く公表する。医療や防災といった社会を維持するのに不可欠な「エッセンシャルサービス」へのAI導入を加速させる方針だ。現場でのAI利用を広げ、人手不足が著しい分野から活用を進めていく考えとみられる。</description>
-    </item>
-    <item>
-      <title>ホンダ、次期社長に49歳の四竈真人取締役　6年ぶり交代、来年4月就任へ</title>
-      <link>https://biz.pug-o.jp/news/honda-next-president-shikama-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/honda-next-president-shikama-2026.html</guid>
-      <pubDate>2026-12-05T16:00:00+09:00</pubDate>
-      <description>ホンダが三部敏宏社長の後任に、開発部門出身の四竈真人取締役（49）を起用する方向で調整していることが5日、分かった。来年4月1日付での就任となる見通しで、社長交代は6年ぶりとなる。EV戦略の見直しで巨額赤字を計上し、中国での不振も続く中、先進技術の開発を率いてきた四竈氏の下で経営の立て直しを図る。</description>
-    </item>
-    <item>
-      <title>コメ5キロ2740円、2週連続で値下がり　2026年の最安値を更新</title>
-      <link>https://biz.pug-o.jp/news/rice-price-2740-december-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/rice-price-2740-december-2026.html</guid>
-      <pubDate>2026-12-05T11:00:00+09:00</pubDate>
-      <description>農林水産省は4日、全国のスーパー約1000店舗で11月23日から29日に販売されたコメ5キロの平均価格が、前週より3円安い2740円だったと発表した。値下がりは2週連続で、2026年に入って最も安い水準となった。2026年産の新米を買い求める人が増えた一方、値下がり幅は前週の30円から大幅に縮小している。</description>
-    </item>
-    <item>
-      <title>OECD、2027年の世界成長率を3.3％に上方修正　AI投資の活況がけん引、日本は0.8％</title>
-      <link>https://biz.pug-o.jp/news/oecd-global-growth-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/oecd-global-growth-2027.html</guid>
-      <pubDate>2026-12-05T11:00:00+09:00</pubDate>
-      <description>経済協力開発機構（OECD）は4日に公表した最新の世界経済見通しで、2027年の世界全体の実質経済成長率を3.3％と予測した。9月の前回予測から0.3ポイントの上方修正で、人工知能（AI）に関連した世界的な投資の活況が原動力となった。日本の2027年の成長率は0.8％、米国は2.4％と見込んでいる。</description>
-    </item>
-    <item>
-      <title>政府の成長戦略実行計画案、来年度から5年間を「集中投資期間」に　四半期ごとに点検</title>
-      <link>https://biz.pug-o.jp/news/growth-strategy-intensive-investment-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/growth-strategy-intensive-investment-2026.html</guid>
-      <pubDate>2026-12-05T11:00:00+09:00</pubDate>
-      <description>政府は来週にも成長戦略の実行に向けた計画の案を示す。案では来年度からの5年間を「集中投資期間」と位置づけ、おおむね四半期ごとに計画を点検する方針などを盛り込む見通しだ。半導体やAIなどの分野への投資を集中的に進める考えとみられる。</description>
     </item>
   </channel>
 </rss>
