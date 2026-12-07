@@ -59,21 +59,24 @@
 #wb-study-count{text-align:right}
 .wb-flash .wb-flash-set{color:var(--muted);font-size:.82rem;margin:0 0 8px}
 .wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
-.wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
+.wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;color:var(--navy-dark)}
 .wb-flash .wb-flash-hint{color:var(--muted);font-size:.85rem;margin:12px 0 0}
-/* コマンドボタン3段配置（2026-12-07 Ikeda指示）:
-   1段目=左「解説はこちら」右「自作単語帳に入れる」／
-   2段目=まだ・答えを見る・覚えた／3段目=前へ・次へ・全画面 */
+/* コマンドボタン配置（2026-12-07 Ikeda指示）:
+   1段目=「解説はこちら」（通常サイズ）／
+   2段目=まだ・答えを見る・覚えた／3段目=前へ・次へ・全画面。
+   自作単語帳への入れる／外すはカード右上の★切替ボタンで行う */
 .wb-study-nav{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .wb-nav-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.wb-nav-row1{justify-content:space-between}
-.wb-nav-row1 button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-nav-row1{justify-content:flex-start}
 .wb-nav-row2{justify-content:center}
 .wb-nav-row3{justify-content:flex-start}
+.wb-nav-row label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:.95rem}
+.wb-nav-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--navy);cursor:pointer}
 .wb-nav-row3 .wb-nav-right{margin-left:auto}
 .wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
 .wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
 .wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
+.wb-study-nav button.still-btn{border-color:#b03a3a;color:#b03a3a}
 .wb-fs-btn{margin-left:auto}
 .wb-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
 #wb-study-main.wb-pseudo-fs .wb-exit,#wb-study-main:fullscreen .wb-exit{display:block}
@@ -93,7 +96,6 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 #wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{order:3;flex:none;text-align:center;font-size:1.05rem;margin:2px 0}
 #wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}
 #wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:8px 13px;font-size:.95rem}
-#wb-study-main.wb-pseudo-fs .wb-nav-row1 button,#wb-study-main:fullscreen .wb-nav-row1 button{padding:10px 4px;font-size:.85rem}
 #wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-prev::after,#wb-study-main:fullscreen #wb-prev::after{content:"‹";font-size:2rem}
@@ -170,7 +172,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
 <h2>使い方</h2>
 <ol>
-<li><strong>マークを付ける</strong>：単語帳の「カードを追加」からセットを開き、必要なカードに★を付けます。各カードのページでも、カードの下にある「☆ 自作単語帳に入れる」ボタンで付け外しできます。</li>
+<li><strong>マークを付ける</strong>：単語帳の「カードを追加」からセットを開き、必要なカードに★を付けます。各カードのページでも、カード右上の☆（★）ボタンで付け外しできます。</li>
 <li><strong>並び替える</strong>：「わたしの単語帳」で、↑↓ボタンを使って自分の学習したい順番に並び替えます。</li>
 <li><strong>学習する</strong>：「学習する」では、並び替えた順番のままフラッシュカード形式で1枚ずつ確認できます。「覚えた／まだ」で進み具合も記録されます。</li>
 </ol>
