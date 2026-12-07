@@ -50,7 +50,13 @@
 .wb-bookrow .wb-idx{color:var(--muted);font-size:.85rem;min-width:2em;text-align:right}
 .wb-bookrow .wb-front{flex:1;font-size:.95rem}
 .wb-bookrow .wb-setname{display:block;color:var(--muted);font-size:.78rem}
-.wb-flash{border:2px solid var(--navy);border-radius:14px;padding:26px 18px;margin:14px 0;min-height:150px;background:#fff;cursor:pointer}
+.wb-flash{position:relative;border:2px solid var(--navy);border-radius:14px;padding:26px 18px;margin:14px 0;min-height:340px;background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.wb-corner{position:absolute;z-index:5;width:46px;height:46px;border-radius:12px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:1.25rem;cursor:pointer;line-height:1}
+.wb-corner-bookmark{top:10px;right:10px}
+.wb-corner-bookmark.on{background:var(--navy);color:#fff}
+.wb-progress{height:8px;background:#e8e2f2;border-radius:999px;margin:10px 0 4px;overflow:hidden}
+.wb-progress i{display:block;height:100%;background:var(--navy);border-radius:999px;transition:width .25s}
+#wb-study-count{text-align:right}
 .wb-flash .wb-flash-set{color:var(--muted);font-size:.82rem;margin:0 0 8px}
 .wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
 .wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
@@ -59,6 +65,41 @@
 .wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
 .wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
 .wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
+.wb-fs-btn{margin-left:auto}
+.wb-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+#wb-study-main.wb-pseudo-fs .wb-exit,#wb-study-main:fullscreen .wb-exit{display:block}
+/* 全画面は固定レイアウト：上=カード固定表示、下=コマンドバー固定。
+   画面全体はスクロールせず、長いカード本文だけカード内でスクロールする */
+html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:none}
+#wb-study-main.wb-pseudo-fs{position:fixed;top:0;left:0;right:0;bottom:0;height:100dvh;z-index:9999}
+#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{display:flex!important;flex-direction:column;overflow:hidden;margin:0!important;background:#fdfbf7;color:#26231f;padding:56px 12px 10px;box-sizing:border-box;touch-action:none;overscroll-behavior:none}
+#wb-study-main:fullscreen{height:100dvh}
+#wb-study-main.wb-pseudo-fs .wb-note,#wb-study-main:fullscreen .wb-note{display:none}
+#wb-study-main.wb-pseudo-fs .wb-flash,#wb-study-main:fullscreen .wb-flash{order:1;flex:1 1 auto;min-height:0;margin:0;overflow:hidden;padding-left:52px;padding-right:52px}
+#wb-study-main.wb-pseudo-fs .wb-flash-front,#wb-study-main:fullscreen .wb-flash-front,
+#wb-study-main.wb-pseudo-fs .wb-flash-back,#wb-study-main:fullscreen .wb-flash-back{flex:0 1 auto;min-height:0;max-height:100%;overflow-y:auto;width:100%;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#wb-study-main.wb-pseudo-fs .wb-flash-set,#wb-study-main:fullscreen .wb-flash-set,
+#wb-study-main.wb-pseudo-fs .wb-flash-hint,#wb-study-main:fullscreen .wb-flash-hint{flex:none}
+#wb-study-main.wb-pseudo-fs .wb-progress,#wb-study-main:fullscreen .wb-progress{order:2;flex:none}
+#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{order:3;flex:none;text-align:center;font-size:1.05rem;margin:2px 0}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0;justify-content:center}
+#wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:8px 13px;font-size:.95rem}
+#wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
+#wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
+#wb-study-main.wb-pseudo-fs #wb-prev::after,#wb-study-main:fullscreen #wb-prev::after{content:"‹";font-size:2rem}
+#wb-study-main.wb-pseudo-fs #wb-next::after,#wb-study-main:fullscreen #wb-next::after{content:"›";font-size:2rem}
+@media (max-width:560px){#wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev,#wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{width:44px;height:64px}}
+@media (max-height:520px){
+#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{padding-top:50px}
+#wb-study-main.wb-pseudo-fs .wb-flash-hint,#wb-study-main:fullscreen .wb-flash-hint{display:none}
+#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{font-size:.9rem}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{margin-top:4px;gap:6px}
+#wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:6px 11px;font-size:.88rem}
+}
+.wb-study-nav button.wb-explain-off{background:#eee;color:#888;border-color:#ccc;cursor:default}
+#wb-study-main.wb-pseudo-fs .wb-flash-front,#wb-study-main:fullscreen .wb-flash-front{font-size:1.5rem}
+#wb-study-main.wb-pseudo-fs .wb-flash-back,#wb-study-main:fullscreen .wb-flash-back{font-size:1.15rem}
+@media (prefers-color-scheme:dark){#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{background:#211e1a;color:#f0ebe2}#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{color:#b8b0a2}}
 .wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
 .wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
