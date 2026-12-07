@@ -44,6 +44,11 @@
 .wb-bulk{margin:8px 0}
 .wb-bulk button{padding:8px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.92rem;font-weight:700}
 .wb-bulk button:disabled{opacity:.45;cursor:default}
+.wb-bulk .wb-bulk-remove{margin-left:8px}
+.wb-bookgroup{margin:0 0 10px}
+.wb-bookgroup-head{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy-dark);cursor:pointer;font-size:1rem;font-weight:700;text-align:left}
+.wb-bookgroup-head .wb-bookgroup-count{font-weight:400;color:var(--muted);font-size:.88rem;white-space:nowrap}
+.wb-bookgroup-body{padding:10px 0 2px}
 .wb-bulk-msg{display:block;margin-top:6px;font-size:.9rem;color:var(--navy-dark)}
 .wb-bulk-msg button{margin-left:8px;padding:2px 10px;font-weight:400}
 .wb-bookrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#fff}
@@ -607,12 +612,38 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     var bulk = document.createElement('button');
     bulk.type = 'button';
     bulk.className = 'wb-bulk-add';
+    var bulkRm = document.createElement('button');
+    bulkRm.type = 'button';
+    bulkRm.className = 'wb-bulk-remove';
     var msg = document.createElement('span');
     msg.className = 'wb-bulk-msg';
     function paintBulk() {
       var have = markCountOf(set);
       bulk.textContent = 'このセットを全部単語帳に追加（全' + set.cards.length + '枚／追加済み' + have + '枚）';
       bulk.disabled = (have >= set.cards.length);
+      bulkRm.textContent = 'このセットを全部単語帳から外す（追加済み' + have + '枚）';
+      bulkRm.disabled = (have === 0);
+    }
+    function afterBulk(text, undoFn) {
+      save();
+      paintBulk();
+      updateSetMeta(set);
+      repaintSetStars(set);
+      renderStatus();
+      msg.textContent = text;
+      var undo = document.createElement('button');
+      undo.type = 'button';
+      undo.textContent = '取り消す';
+      undo.addEventListener('click', function () {
+        undoFn();
+        save();
+        paintBulk();
+        updateSetMeta(set);
+        repaintSetStars(set);
+        renderStatus();
+        msg.textContent = '取り消しました（単語帳は合計' + bookRefs().length + '枚）';
+      });
+      msg.appendChild(undo);
     }
     bulk.addEventListener('click', function () {
       var missing = set.cards
@@ -621,28 +652,25 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       if (!missing.length) { paintBulk(); return; }
       if (!window.confirm('「' + set.title + '」のカード' + missing.length + '枚を自作単語帳に追加しますか？')) return;
       missing.forEach(function (r) { state.marks.push(r); });
-      save();
       ga('wordbook_bulk_add');
-      paintBulk();
-      updateSetMeta(set);
-      repaintSetStars(set);
-      renderStatus();
-      msg.textContent = missing.length + '枚追加しました（単語帳は合計' + bookRefs().length + '枚）';
-      var undo = document.createElement('button');
-      undo.type = 'button';
-      undo.textContent = '取り消す';
-      undo.addEventListener('click', function () {
+      afterBulk(missing.length + '枚追加しました（単語帳は合計' + bookRefs().length + '枚）', function () {
         state.marks = state.marks.filter(function (r) { return missing.indexOf(r) < 0; });
-        save();
-        paintBulk();
-        updateSetMeta(set);
-        repaintSetStars(set);
-        renderStatus();
-        msg.textContent = '一括追加を取り消しました（単語帳は合計' + bookRefs().length + '枚）';
       });
-      msg.appendChild(undo);
+    });
+    bulkRm.addEventListener('click', function () {
+      var present = set.cards
+        .map(function (c) { return set.id + ':' + c.n; })
+        .filter(function (r) { return state.marks.indexOf(r) >= 0; });
+      if (!present.length) { paintBulk(); return; }
+      if (!window.confirm('「' + set.title + '」のカード' + present.length + '枚を自作単語帳から外しますか？（コインは減りません）')) return;
+      state.marks = state.marks.filter(function (r) { return present.indexOf(r) < 0; });
+      ga('wordbook_bulk_remove');
+      afterBulk(present.length + '枚外しました（単語帳は合計' + bookRefs().length + '枚）', function () {
+        present.forEach(function (r) { if (state.marks.indexOf(r) < 0) state.marks.push(r); });
+      });
     });
     wrap.appendChild(bulk);
+    wrap.appendChild(bulkRm);
     wrap.appendChild(msg);
     paintBulk();
     bulkPainters.push({ setId: set.id, paint: paintBulk });
@@ -709,48 +737,89 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   }
 
   /* ---------- book view ---------- */
+  var openBookGroups = {};
   function renderBook() {
     var refs = bookRefs();
     var total = state.marks.length;
     $('wb-book-summary').textContent = total === 0
       ? 'まだカードが入っていません。「カードを追加」から★を付けてください。'
-      : '全' + refs.length + '枚。↑↓で順番を変えられます。学習はこの順番で出題されます。';
+      : '全' + refs.length + '枚。資格・科目ごとに分かれています。見たい分類のボタンを押すと開きます。↑↓で順番を変えられます。学習はこの順番で出題されます。';
     var wrap = $('wb-book-list');
     wrap.innerHTML = '';
+    var groups = [], byGroup = {};
     refs.forEach(function (ref, vi) {
       var info = resolve(ref);
-      var row = document.createElement('div');
-      row.className = 'wb-bookrow';
-      var idx = document.createElement('span');
-      idx.className = 'wb-idx';
-      idx.textContent = (vi + 1) + '.';
-      row.appendChild(idx);
-      var front = document.createElement('span');
-      front.className = 'wb-front';
-      front.textContent = info.card.f;
-      var sn = document.createElement('span');
-      sn.className = 'wb-setname';
-      sn.textContent = info.set.title;
-      front.appendChild(sn);
-      row.appendChild(front);
-      var up = document.createElement('button');
-      up.type = 'button'; up.className = 'wb-move'; up.textContent = '↑';
-      up.disabled = (vi === 0);
-      up.addEventListener('click', function () { moveRef(ref, -1); });
-      row.appendChild(up);
-      var dn = document.createElement('button');
-      dn.type = 'button'; dn.className = 'wb-move'; dn.textContent = '↓';
-      dn.disabled = (vi === refs.length - 1);
-      dn.addEventListener('click', function () { moveRef(ref, 1); });
-      row.appendChild(dn);
-      var rm = document.createElement('button');
-      rm.type = 'button'; rm.className = 'wb-star on'; rm.textContent = '★ 外す';
-      rm.addEventListener('click', function () {
-        toggleMark(ref);
+      var gname = info.set.group || info.set.subject || 'その他';
+      if (!byGroup[gname]) { byGroup[gname] = []; groups.push(gname); }
+      byGroup[gname].push({ ref: ref, vi: vi, info: info });
+    });
+    var order = [];
+    DATA.sets.forEach(function (s) {
+      var g = s.group || s.subject || 'その他';
+      if (order.indexOf(g) < 0) order.push(g);
+    });
+    groups.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+    groups.forEach(function (gname) {
+      var items = byGroup[gname];
+      var sec = document.createElement('div');
+      sec.className = 'wb-bookgroup';
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'wb-bookgroup-head';
+      var open = !!openBookGroups[gname];
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var label = document.createElement('span');
+      label.textContent = (open ? '▼ ' : '▶ ') + gname;
+      var cnt = document.createElement('span');
+      cnt.className = 'wb-bookgroup-count';
+      cnt.textContent = items.length + '枚';
+      head.appendChild(label);
+      head.appendChild(cnt);
+      var body = document.createElement('div');
+      body.className = 'wb-bookgroup-body';
+      body.style.display = open ? '' : 'none';
+      head.addEventListener('click', function () {
+        openBookGroups[gname] = !openBookGroups[gname];
         renderBook();
       });
-      row.appendChild(rm);
-      wrap.appendChild(row);
+      sec.appendChild(head);
+      items.forEach(function (it) {
+        var ref = it.ref, vi = it.vi, info = it.info;
+        var row = document.createElement('div');
+        row.className = 'wb-bookrow';
+        var idx = document.createElement('span');
+        idx.className = 'wb-idx';
+        idx.textContent = (vi + 1) + '.';
+        row.appendChild(idx);
+        var front = document.createElement('span');
+        front.className = 'wb-front';
+        front.textContent = info.card.f;
+        var sn = document.createElement('span');
+        sn.className = 'wb-setname';
+        sn.textContent = info.set.title;
+        front.appendChild(sn);
+        row.appendChild(front);
+        var up = document.createElement('button');
+        up.type = 'button'; up.className = 'wb-move'; up.textContent = '↑';
+        up.disabled = (vi === 0);
+        up.addEventListener('click', function () { moveRef(ref, -1); });
+        row.appendChild(up);
+        var dn = document.createElement('button');
+        dn.type = 'button'; dn.className = 'wb-move'; dn.textContent = '↓';
+        dn.disabled = (vi === refs.length - 1);
+        dn.addEventListener('click', function () { moveRef(ref, 1); });
+        row.appendChild(dn);
+        var rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'wb-star on'; rm.textContent = '★ 外す';
+        rm.addEventListener('click', function () {
+          toggleMark(ref);
+          renderBook();
+        });
+        row.appendChild(rm);
+        body.appendChild(row);
+      });
+      sec.appendChild(body);
+      wrap.appendChild(sec);
     });
   }
   function moveRef(ref, dir) {
