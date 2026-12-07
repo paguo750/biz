@@ -54,7 +54,6 @@
 .wb-corner{position:absolute;z-index:5;width:46px;height:46px;border-radius:12px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:1.25rem;cursor:pointer;line-height:1}
 .wb-corner-bookmark{top:10px;right:10px}
 .wb-corner-bookmark.on{background:var(--navy);color:#fff}
-.wb-corner-check{bottom:10px;right:10px;border-color:#2e7d4f;color:#2e7d4f}
 .wb-progress{height:8px;background:#e8e2f2;border-radius:999px;margin:10px 0 4px;overflow:hidden}
 .wb-progress i{display:block;height:100%;background:var(--navy);border-radius:999px;transition:width .25s}
 #wb-study-count{text-align:right}
@@ -69,21 +68,38 @@
 .wb-fs-btn{margin-left:auto}
 .wb-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
 #wb-study-main.wb-pseudo-fs .wb-exit,#wb-study-main:fullscreen .wb-exit{display:block}
-#wb-study-main.wb-pseudo-fs .wb-flash,#wb-study-main:fullscreen .wb-flash{min-height:62vh}
-#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{text-align:center;font-size:1.05rem}
+/* 全画面は固定レイアウト：上=カード固定表示、下=コマンドバー固定。
+   画面全体はスクロールせず、長いカード本文だけカード内でスクロールする */
+html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:none}
+#wb-study-main.wb-pseudo-fs{position:fixed;top:0;left:0;right:0;bottom:0;height:100dvh;z-index:9999}
+#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{display:flex!important;flex-direction:column;overflow:hidden;margin:0!important;background:#fdfbf7;color:#26231f;padding:56px 12px 10px;box-sizing:border-box;touch-action:none;overscroll-behavior:none}
+#wb-study-main:fullscreen{height:100dvh}
+#wb-study-main.wb-pseudo-fs .wb-note,#wb-study-main:fullscreen .wb-note{display:none}
+#wb-study-main.wb-pseudo-fs .wb-flash,#wb-study-main:fullscreen .wb-flash{order:1;flex:1 1 auto;min-height:0;margin:0;overflow:hidden;padding-left:52px;padding-right:52px}
+#wb-study-main.wb-pseudo-fs .wb-flash-front,#wb-study-main:fullscreen .wb-flash-front,
+#wb-study-main.wb-pseudo-fs .wb-flash-back,#wb-study-main:fullscreen .wb-flash-back{flex:0 1 auto;min-height:0;max-height:100%;overflow-y:auto;width:100%;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#wb-study-main.wb-pseudo-fs .wb-flash-set,#wb-study-main:fullscreen .wb-flash-set,
+#wb-study-main.wb-pseudo-fs .wb-flash-hint,#wb-study-main:fullscreen .wb-flash-hint{flex:none}
+#wb-study-main.wb-pseudo-fs .wb-progress,#wb-study-main:fullscreen .wb-progress{order:2;flex:none}
+#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{order:3;flex:none;text-align:center;font-size:1.05rem;margin:2px 0}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0;justify-content:center}
+#wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:8px 13px;font-size:.95rem}
 #wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-prev::after,#wb-study-main:fullscreen #wb-prev::after{content:"‹";font-size:2rem}
 #wb-study-main.wb-pseudo-fs #wb-next::after,#wb-study-main:fullscreen #wb-next::after{content:"›";font-size:2rem}
-#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{position:sticky;bottom:0;background:inherit;padding:10px 0}
 @media (max-width:560px){#wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev,#wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{width:44px;height:64px}}
+@media (max-height:520px){
+#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{padding-top:50px}
+#wb-study-main.wb-pseudo-fs .wb-flash-hint,#wb-study-main:fullscreen .wb-flash-hint{display:none}
+#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{font-size:.9rem}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{margin-top:4px;gap:6px}
+#wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:6px 11px;font-size:.88rem}
+}
 .wb-study-nav button.wb-explain-off{background:#eee;color:#888;border-color:#ccc;cursor:default}
-#wb-study-main.wb-pseudo-fs{position:fixed;inset:0;z-index:9999;background:#fdfbf7;color:#26231f;overflow:auto;padding:16px;box-sizing:border-box}
-#wb-study-main:fullscreen{background:#fdfbf7;color:#26231f;overflow:auto;padding:16px;box-sizing:border-box}
-#wb-study-main.wb-pseudo-fs .wb-flash,#wb-study-main:fullscreen .wb-flash{min-height:46vh;display:flex;flex-direction:column;justify-content:center}
 #wb-study-main.wb-pseudo-fs .wb-flash-front,#wb-study-main:fullscreen .wb-flash-front{font-size:1.5rem}
 #wb-study-main.wb-pseudo-fs .wb-flash-back,#wb-study-main:fullscreen .wb-flash-back{font-size:1.15rem}
-@media (prefers-color-scheme:dark){#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{background:#211e1a;color:#f0ebe2}}
+@media (prefers-color-scheme:dark){#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{background:#211e1a;color:#f0ebe2}#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{color:#b8b0a2}}
 .wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
 .wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
@@ -177,7 +193,6 @@
       <p class="wb-flash-front" id="wb-flash-front"></p>
       <p class="wb-flash-back" id="wb-flash-back" style="display:none"></p>
       <button type="button" class="wb-corner wb-corner-bookmark" id="wb-bookmark" aria-label="自作単語帳に追加">☆</button>
-      <button type="button" class="wb-corner wb-corner-check" id="wb-check" aria-label="覚えた">✓</button>
       <p class="wb-flash-hint" id="wb-flash-hint">カードを押すと答えが出ます。もう一度押すと表に戻ります（何度でも行き来できます）</p>
     </div>
     <div class="wb-progress"><i id="wb-progress-bar"></i></div>
@@ -826,7 +841,29 @@
   function fsActive() {
     return !!(document.fullscreenElement || $('wb-study-main').classList.contains('wb-pseudo-fs'));
   }
-  function fsPaint() { if (fsBtn) fsBtn.textContent = fsActive() ? '✕ 全画面を終了' : '⛶ 全画面'; }
+  var savedScrollY = null;
+  function fsPaint() {
+    if (fsBtn) fsBtn.textContent = fsActive() ? '✕ 全画面を終了' : '⛶ 全画面';
+    var lock = fsActive();
+    document.documentElement.classList.toggle('wb-fs-lock', lock);
+    document.body.classList.toggle('wb-fs-lock', lock);
+    if (lock && savedScrollY === null) {
+      savedScrollY = window.scrollY || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = (-savedScrollY) + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    } else if (!lock && savedScrollY !== null) {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      window.scrollTo(0, savedScrollY);
+      savedScrollY = null;
+    }
+  }
   if (fsBtn) fsBtn.addEventListener('click', function () {
     var el = $('wb-study-main');
     if (document.fullscreenElement) { document.exitFullscreen(); return; }
@@ -881,8 +918,6 @@
   });
   var bmBtn = $('wb-bookmark');
   if (bmBtn) bmBtn.addEventListener('click', function (e) { e.stopPropagation(); if (starBtn) starBtn.click(); });
-  var ckBtn = $('wb-check');
-  if (ckBtn) ckBtn.addEventListener('click', function (e) { e.stopPropagation(); $('wb-known').click(); });
   var exitBtn = $('wb-exit');
   if (exitBtn) exitBtn.addEventListener('click', function () { if (fsBtn) fsBtn.click(); });
 
