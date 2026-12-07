@@ -31,7 +31,12 @@
     'background:#fff;color:#26292d;cursor:pointer;font-size:.92rem}' +
     '.wbk-toggle.on{background:#3a3f44;color:#fff;font-weight:700}' +
     '.wbk-open{margin:14px 0 0}' +
-    '.wbk-open a{color:#26292d;font-weight:700}';
+    '.wbk-open a{color:#26292d;font-weight:700}' +
+    '.wbk-bulk{margin:10px 0 0}' +
+    '.wbk-bulk button{padding:8px 14px;border-radius:8px;border:1px solid #3a3f44;' +
+    'background:#fff;color:#26292d;cursor:pointer;font-size:.92rem;font-weight:700}' +
+    '.wbk-bulk-msg{display:block;margin-top:6px;font-size:.9rem}' +
+    '.wbk-bulk-msg button{margin-left:8px;padding:2px 10px;font-weight:400}';
   document.head.appendChild(style);
 
   var wrap = document.querySelector('.term-cards');
@@ -40,6 +45,7 @@
     p.className = 'wbk-open';
     p.innerHTML = '<a href="/wordbook/">📖 自作単語帳を開く</a>（★を付けたカードだけを集めた、自分の単語帳です）';
     wrap.parentNode.insertBefore(p, wrap);
+    addBulkButton(p);
   }
 
   function paint(btn, ref) {
@@ -47,6 +53,61 @@
     var on = s.marks.indexOf(ref) >= 0;
     btn.textContent = on ? '★ 単語帳に入っています' : '☆ 自作単語帳に入れる';
     btn.classList.toggle('on', on);
+  }
+
+  var starBtns = [];
+  function setRefs() {
+    var refs = [];
+    for (var i = 0; i < cardEls.length; i++) refs.push(setId + ':' + (i + 1));
+    return refs;
+  }
+  function repaintAll() {
+    starBtns.forEach(function (pair) { paint(pair[0], pair[1]); });
+    if (bulkPaint) bulkPaint();
+  }
+  var bulkPaint = null;
+  function addBulkButton(anchor) {
+    var wrap2 = document.createElement('p');
+    wrap2.className = 'wbk-bulk';
+    var bulk = document.createElement('button');
+    bulk.type = 'button';
+    bulk.id = 'wbk-bulk-add';
+    var msg = document.createElement('span');
+    msg.className = 'wbk-bulk-msg';
+    function paintBulk() {
+      var refs = setRefs();
+      var s = load();
+      var have = refs.filter(function (r) { return s.marks.indexOf(r) >= 0; }).length;
+      bulk.textContent = 'このセットを全部単語帳に追加（全' + refs.length + '枚／追加済み' + have + '枚）';
+      bulk.disabled = (have >= refs.length);
+    }
+    bulk.addEventListener('click', function () {
+      var refs = setRefs();
+      var s = load();
+      var missing = refs.filter(function (r) { return s.marks.indexOf(r) < 0; });
+      if (!missing.length) { paintBulk(); return; }
+      if (!window.confirm('このセットのカード' + missing.length + '枚を自作単語帳に追加しますか？')) return;
+      missing.forEach(function (r) { s.marks.push(r); });
+      save(s);
+      repaintAll();
+      msg.textContent = missing.length + '枚追加しました（単語帳は合計' + s.marks.length + '枚）';
+      var undo = document.createElement('button');
+      undo.type = 'button';
+      undo.textContent = '取り消す';
+      undo.addEventListener('click', function () {
+        var s2 = load();
+        s2.marks = s2.marks.filter(function (r) { return missing.indexOf(r) < 0; });
+        save(s2);
+        repaintAll();
+        msg.textContent = '一括追加を取り消しました（単語帳は合計' + s2.marks.length + '枚）';
+      });
+      msg.appendChild(undo);
+    });
+    wrap2.appendChild(bulk);
+    wrap2.appendChild(msg);
+    anchor.parentNode.insertBefore(wrap2, anchor.nextSibling);
+    paintBulk();
+    bulkPaint = paintBulk;
   }
 
   Array.prototype.forEach.call(cardEls, function (el, i) {
@@ -61,7 +122,9 @@
       if (idx >= 0) { s.marks.splice(idx, 1); } else { s.marks.push(ref); }
       save(s);
       paint(btn, ref);
+      if (bulkPaint) bulkPaint();
     });
+    starBtns.push([btn, ref]);
     el.appendChild(btn);
   });
 })();
