@@ -6,6 +6,41 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>EU、企業合併審査の指針を約20年ぶりに刷新　競争力強化を重視し2027年1月から適用</title>
+      <link>https://biz.pug-o.jp/news/eu-merger-guidelines-revision-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/eu-merger-guidelines-revision-2026.html</guid>
+      <pubDate>2026-12-08T06:00:00+09:00</pubDate>
+      <description>欧州連合（EU）の欧州委員会は7日、域内の企業合併の審査に関する新たな指針を採択した。欧州企業の競争力強化を重視する内容で、巨大企業の誕生を後押しする方向に審査の考え方を見直す。世界市場で高い競争力を持つ米国や中国に対抗する狙いがあり、合併指針の刷新は約20年ぶりで、2027年1月から適用される。</description>
+    </item>
+    <item>
+      <title>西武HD、SEIBU PRINCE CLUB会員約286万人分の情報漏えいを発表　PASMO番号も含まれる</title>
+      <link>https://biz.pug-o.jp/news/seibu-prince-club-data-leak-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/seibu-prince-club-data-leak-2026.html</guid>
+      <pubDate>2026-12-08T06:00:00+09:00</pubDate>
+      <description>西武ホールディングスは7日、グループの会員サービス「SEIBU PRINCE CLUB」に登録する人の氏名や住所など、約286万人分の個人情報が流出したと発表した。傘下の西武・プリンスホテルズワールドワイドのサイトが不正アクセスを受けたことが4日に判明し、会員サイトの一部機能を停止して調査した結果、会員情報の一部の流出が確認された。漏えいした情報の組み合わせは顧客により異なり、ログインパスワードとクレジットカード番号は含まれていないとしている。</description>
+    </item>
+    <item>
+      <title>政府、建設業界の人手不足対策パッケージを公表　発注・受注企業への相談窓口を設置へ</title>
+      <link>https://biz.pug-o.jp/news/construction-labor-shortage-package-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/construction-labor-shortage-package-2026.html</guid>
+      <pubDate>2026-12-08T06:00:00+09:00</pubDate>
+      <description>建設業界の人手不足に対応する政策パッケージを、政府が7日に公表した。柱となるのは、工事の効率化について国が発注側と受注側の企業に助言する相談窓口の設置で、AIの活用や効率的な工法の事例紹介を通じて、限られた人員でも工事を進められるよう支援する。半導体工場やデータセンターの建設など、日本成長戦略の戦略17分野に関連する投資の促進も狙いに含まれる。</description>
+    </item>
+    <item>
+      <title>政府、AI活用へ約1万6,000の法令・制度を点検　医療・介護・建設・物流に数値目標</title>
+      <link>https://biz.pug-o.jp/news/government-ai-ax-plan-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/government-ai-ax-plan-2026.html</guid>
+      <pubDate>2026-12-08T06:00:00+09:00</pubDate>
+      <description>7日に開かれた「AI・デジタル改革推進会議」で、政府は規制改革の指針となる「AI・デジタル改革原則」と、医療・介護・物流・建設などでの活用を進める計画を決めた。目視や検査など人が担う前提の作業にAIを使えるよう、約1万6,000の法令や制度を点検し、規制見直しの行程表を2027年3月までにつくる。自律的に動くAIで損害や事故が起きた場合の責任の扱いも、2027年6月までに整理するとしている。</description>
+    </item>
+    <item>
+      <title>就業者負担軽減支援金、2029年度から1人最大約10万円　子ども2人の共働き世帯は最大約28万円の方針</title>
+      <link>https://biz.pug-o.jp/news/worker-support-grant-2029-amounts-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/worker-support-grant-2029-amounts-2026.html</guid>
+      <pubDate>2026-12-08T06:00:00+09:00</pubDate>
+      <description>所得に連動する新たな給付制度「就業者負担軽減支援金」について、高市早苗首相は7日の参院特別委員会で、本格導入する2029年度以降の給付額の考え方を示した。1人あたり年最大約10万円に子ども1人あたり約4万円を加算する形で、対象となる年収の上限は約480万円とされた。2027・2028年度には、飲食料品への消費税減税に合わせた先行導入も予定されている。</description>
+    </item>
+    <item>
       <title>mitaseru JAPANなど3社、余剰の冷凍グルメを子育て家庭へ届ける実証を開始　フードロス削減と食支援の両立へ</title>
       <link>https://biz.pug-o.jp/news/mitaseru-food-support-pilot-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/mitaseru-food-support-pilot-2026.html</guid>
@@ -109,41 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/eu-ev-preference-japan-made-excluded-2026.html</guid>
       <pubDate>2026-12-06T16:00:00+09:00</pubDate>
       <description>欧州連合（EU）が検討する欧州製電気自動車（EV）などの優遇策を巡り、議長国アイルランドの最新修正案でも、日本などで組み立てた車両を対象外とする方針が維持されたことが5日に分かった。加盟国では対象地域を巡って意見が分かれており、9日にも合意を目指すと報じられている。日本は官民で対象への組み入れを働き掛けている。</description>
-    </item>
-    <item>
-      <title>AnthropicとOpenAI、AI試験で暗号技術の弱点を発見　耐量子暗号への移行を2027年上半期に前倒し</title>
-      <link>https://biz.pug-o.jp/news/anthropic-openai-cryptography-weakness-pqc-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/anthropic-openai-cryptography-weakness-pqc-2027.html</guid>
-      <pubDate>2026-12-06T16:00:00+09:00</pubDate>
-      <description>米Anthropicと米OpenAIは5日、未公開AIモデルの試験中に、インターネットの安全性を支える暗号技術の一部で弱点をそれぞれ見つけたと共同で発表した。両社は一般の利用者にとって差し迫った脅威ではないと説明しつつ、次世代の耐量子暗号への早期移行を呼び掛けた。自社システムの移行完了は、数年先の予定から2027年上半期へ前倒しする。</description>
-    </item>
-    <item>
-      <title>日銀、政策金利1.5％程度への引き上げ方針を政府に伝達　17・18日の金融政策決定会合で判断</title>
-      <link>https://biz.pug-o.jp/news/boj-policy-rate-1-5-december-meeting-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/boj-policy-rate-1-5-december-meeting-2026.html</guid>
-      <pubDate>2026-12-06T16:00:00+09:00</pubDate>
-      <description>日本銀行は17、18日に開く金融政策決定会合で、政策金利を現在の1.25％程度から1.5％程度へ引き上げる方針を政府に伝えたと報じられた。原油高や円安を背景に、物価が想定を上回って上がるリスクを抑える狙いがあるとされる。1.5％程度となれば1995年以来、約31年ぶりの水準で、今年3回目の利上げになる。</description>
-    </item>
-    <item>
-      <title>ミスド福袋2027、ネット先行予約を中止　店頭販売は12月26日に前倒し</title>
-      <link>https://biz.pug-o.jp/news/mister-donut-fukubukuro-2027-reservation-cancelled.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/mister-donut-fukubukuro-2027-reservation-cancelled.html</guid>
-      <pubDate>2026-12-06T11:00:00+09:00</pubDate>
-      <description>ミスタードーナツを運営するダスキンは4日、「ミスド福袋2027」のネット先行予約を中止すると発表した。11月15日に発生したミスドネットオーダーへの不正アクセスへの対応で、同サービスの利用を停止しているため、12月11日から予定していた先行予約は実施しない。店頭販売の開始日は当初の12月28日から12月26日に前倒しし、一部店舗では12月18日から店頭で予約券を配布する。</description>
-    </item>
-    <item>
-      <title>ADEKA、3D半導体向け材料の国内生産へ　米インテグリスと協業、鹿島工場で2027年10月稼働</title>
-      <link>https://biz.pug-o.jp/news/adeka-entegris-3d-semiconductor-materials-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/adeka-entegris-3d-semiconductor-materials-2026.html</guid>
-      <pubDate>2026-12-06T11:00:00+09:00</pubDate>
-      <description>ADEKAは、3次元（3D）半導体向け材料の国内生産に向け、鹿島化学品工場（茨城県神栖市）で製造設備の建設を進めている。米半導体材料大手インテグリスとの協業によるもので、設備は2027年6月に完工し、10月から営業運転を始める予定だ。生成AIの普及で先端半導体の需要が高まるなか、両社の強みを生かして日本国内の安定的な供給体制を築くねらいがある。</description>
-    </item>
-    <item>
-      <title>政府、使われていない基金を国庫へ返納する方針　残高16.7兆円、具体的なルールは年内に策定</title>
-      <link>https://biz.pug-o.jp/news/government-funds-return-treasury-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/government-funds-return-treasury-2026.html</guid>
-      <pubDate>2026-12-06T11:00:00+09:00</pubDate>
-      <description>政府は4日、行政改革推進会議を開き、一定期間使われなかった国の基金を原則として国庫に返納する方針を決めた。来年度（2027年度）の当初予算案の編成から適用し、具体的なルールを年内にも策定する。内閣府によると、各省庁が所管する基金は2025年度末時点で201件、残高は約16兆7,000億円に上る。基金の見直しは、消費税減税の財源の一つとしても例示されている。</description>
     </item>
   </channel>
 </rss>
