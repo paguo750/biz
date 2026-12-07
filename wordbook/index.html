@@ -41,6 +41,11 @@
 .wb-star.on{background:var(--navy);color:#fff}
 .wb-move{padding:5px 9px;border-radius:8px;border:1px solid #c6cbd0;background:#fff;color:var(--navy-dark);cursor:pointer}
 .wb-move:disabled{opacity:.35;cursor:default}
+.wb-bulk{margin:8px 0}
+.wb-bulk button{padding:8px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.92rem;font-weight:700}
+.wb-bulk button:disabled{opacity:.45;cursor:default}
+.wb-bulk-msg{display:block;margin-top:6px;font-size:.9rem;color:var(--navy-dark)}
+.wb-bulk-msg button{margin-left:8px;padding:2px 10px;font-weight:400}
 .wb-bookrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#fff}
 .wb-bookrow .wb-idx{color:var(--muted);font-size:.85rem;min-width:2em;text-align:right}
 .wb-bookrow .wb-front{flex:1;font-size:.95rem}
@@ -493,6 +498,7 @@
       link.innerHTML = '<a href="' + set.url + '">元のカードページを開く</a>（' +
         set.cards.length + '枚／' + set.subject + '）';
       det.appendChild(link);
+      det.appendChild(bulkUI(set));
       var list = document.createElement('div');
       det.appendChild(list);
       det.addEventListener('toggle', function () {
@@ -509,6 +515,62 @@
     var el = $('wb-setmeta-' + set.id.replace(/[^a-z0-9]+/gi, '_'));
     if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）' +
       (isConquered(set) ? ' 👑制覇！' : '');
+  }
+  function bulkUI(set) {
+    var wrap = document.createElement('p');
+    wrap.className = 'wb-bulk';
+    var bulk = document.createElement('button');
+    bulk.type = 'button';
+    bulk.className = 'wb-bulk-add';
+    var msg = document.createElement('span');
+    msg.className = 'wb-bulk-msg';
+    function paintBulk() {
+      var have = markCountOf(set);
+      bulk.textContent = 'このセットを全部単語帳に追加（全' + set.cards.length + '枚／追加済み' + have + '枚）';
+      bulk.disabled = (have >= set.cards.length);
+    }
+    bulk.addEventListener('click', function () {
+      var missing = set.cards
+        .map(function (c) { return set.id + ':' + c.n; })
+        .filter(function (r) { return state.marks.indexOf(r) < 0; });
+      if (!missing.length) { paintBulk(); return; }
+      if (!window.confirm('「' + set.title + '」のカード' + missing.length + '枚を自作単語帳に追加しますか？')) return;
+      missing.forEach(function (r) { state.marks.push(r); });
+      save();
+      ga('wordbook_bulk_add');
+      paintBulk();
+      updateSetMeta(set);
+      repaintSetStars(set);
+      renderStatus();
+      msg.textContent = missing.length + '枚追加しました（単語帳は合計' + bookRefs().length + '枚）';
+      var undo = document.createElement('button');
+      undo.type = 'button';
+      undo.textContent = '取り消す';
+      undo.addEventListener('click', function () {
+        state.marks = state.marks.filter(function (r) { return missing.indexOf(r) < 0; });
+        save();
+        paintBulk();
+        updateSetMeta(set);
+        repaintSetStars(set);
+        renderStatus();
+        msg.textContent = '一括追加を取り消しました（単語帳は合計' + bookRefs().length + '枚）';
+      });
+      msg.appendChild(undo);
+    });
+    wrap.appendChild(bulk);
+    wrap.appendChild(msg);
+    paintBulk();
+    bulkPainters.push({ setId: set.id, paint: paintBulk });
+    return wrap;
+  }
+  var bulkPainters = [];
+  function repaintSetStars(set) {
+    var btns = document.querySelectorAll('.wb-star[data-ref]');
+    Array.prototype.forEach.call(btns, function (btn) {
+      var ref = btn.getAttribute('data-ref');
+      var p = splitRef(ref);
+      if (p && p.setId === set.id) paintStar(btn, ref);
+    });
   }
   function renderSetCards(set, list) {
     list.innerHTML = '';
@@ -535,6 +597,7 @@
         toggleMark(ref);
         paintStar(btn, ref);
         updateSetMeta(set);
+        bulkPainters.forEach(function (bp) { if (bp.setId === set.id) bp.paint(); });
       });
       row.appendChild(btn);
       list.appendChild(row);
