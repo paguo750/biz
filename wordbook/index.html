@@ -166,32 +166,15 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <div class="wrap">
 <p class="crumbs"><a href="/">トップ</a> ＞ 自作単語帳</p>
 <h1>自作単語帳</h1>
-<p>このサイトの単語カード（全11セット・480枚）の中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
-<div class="wb-status" id="wb-status">読み込み中…</div>
-<div class="wb-mission" id="wb-mission" style="display:none"></div>
-<div class="wb-error" id="wb-error" style="display:none">単語カードのデータを読み込めませんでした。通信環境を確認して、このページを再読み込みしてください。</div>
 <div class="wb-tabs" role="tablist">
-  <button type="button" id="tab-add" class="on">カードを追加</button>
+  <button type="button" id="tab-study" class="on">学習する</button>
   <button type="button" id="tab-book">わたしの単語帳</button>
-  <button type="button" id="tab-study">学習する</button>
+  <button type="button" id="tab-add">カードを追加</button>
   <button type="button" id="tab-game">育成ゲーム</button>
   <button type="button" id="tab-data">データ・あいことば</button>
 </div>
 
-<section id="view-add">
-  <h2>カードを追加する</h2>
-  <p>セットを開いて、必要なカードに★を付けてください。★は各カードのページでも付け外しできます。付けたカードは「わたしの単語帳」に集まります。</p>
-  <div id="wb-sets"></div>
-</section>
-
-<section id="view-book" style="display:none">
-  <h2>わたしの単語帳</h2>
-  <p id="wb-book-summary"></p>
-  <div id="wb-book-list"></div>
-  <p><button type="button" class="wb-star on" id="wb-goto-study" style="padding:10px 18px">この単語帳で学習をはじめる</button></p>
-</section>
-
-<section id="view-study" style="display:none">
+<section id="view-study">
   <h2>学習する</h2>
   <div class="wb-resume" id="wb-resume" style="display:none">
     <p id="wb-resume-msg" style="margin:0 0 8px"></p>
@@ -238,8 +221,27 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       <button type="button" class="wb-move" id="wb-tobook">単語帳に戻る</button>
     </p>
   </div>
-  <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。</p>
+  <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。<br><button type="button" class="wb-star on" id="wb-empty-add" style="padding:10px 18px;margin-top:10px">カードを追加する</button></p>
 </section>
+
+<p>このサイトの単語カード（全11セット・480枚）の中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
+<div class="wb-status" id="wb-status">読み込み中…</div>
+<div class="wb-mission" id="wb-mission" style="display:none"></div>
+<div class="wb-error" id="wb-error" style="display:none">単語カードのデータを読み込めませんでした。通信環境を確認して、このページを再読み込みしてください。</div>
+
+<section id="view-add" style="display:none">
+  <h2>カードを追加する</h2>
+  <p>セットを開いて、必要なカードに★を付けてください。★は各カードのページでも付け外しできます。付けたカードは「わたしの単語帳」に集まります。</p>
+  <div id="wb-sets"></div>
+</section>
+
+<section id="view-book" style="display:none">
+  <h2>わたしの単語帳</h2>
+  <p id="wb-book-summary"></p>
+  <div id="wb-book-list"></div>
+  <p><button type="button" class="wb-star on" id="wb-goto-study" style="padding:10px 18px">この単語帳で学習をはじめる</button></p>
+</section>
+
 
 <section id="view-game" style="display:none">
   <h2>ビジネスマン育成</h2>
@@ -532,6 +534,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     $('tab-' + k).addEventListener('click', function () { showView(k); });
   });
   $('wb-goto-study').addEventListener('click', function () { showView('study'); });
+  var emptyAdd = $('wb-empty-add');
+  if (emptyAdd) emptyAdd.addEventListener('click', function () { showView('add'); });
 
   /* ---------- add view ---------- */
   function markCountOf(set) {
@@ -1333,6 +1337,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   save();
   renderSets();
   renderStatus();
+  showView('study');
   ga('wordbook_open');
 })();
 </script>
