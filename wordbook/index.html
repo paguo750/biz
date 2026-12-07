@@ -59,21 +59,24 @@
 #wb-study-count{text-align:right}
 .wb-flash .wb-flash-set{color:var(--muted);font-size:.82rem;margin:0 0 8px}
 .wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
-.wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
+.wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;color:var(--navy-dark)}
 .wb-flash .wb-flash-hint{color:var(--muted);font-size:.85rem;margin:12px 0 0}
-/* コマンドボタン3段配置（2026-12-07 Ikeda指示）:
-   1段目=左「解説はこちら」右「自作単語帳に入れる」／
-   2段目=まだ・答えを見る・覚えた／3段目=前へ・次へ・全画面 */
+/* コマンドボタン配置（2026-12-07 Ikeda指示）:
+   1段目=「解説はこちら」（通常サイズ）／
+   2段目=まだ・答えを見る・覚えた／3段目=前へ・次へ・全画面。
+   自作単語帳への入れる／外すはカード右上の★切替ボタンで行う */
 .wb-study-nav{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .wb-nav-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.wb-nav-row1{justify-content:space-between}
-.wb-nav-row1 button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-nav-row1{justify-content:flex-start}
 .wb-nav-row2{justify-content:center}
 .wb-nav-row3{justify-content:flex-start}
+.wb-nav-row label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:.95rem}
+.wb-nav-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--navy);cursor:pointer}
 .wb-nav-row3 .wb-nav-right{margin-left:auto}
 .wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
 .wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
 .wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
+.wb-study-nav button.still-btn{border-color:#b03a3a;color:#b03a3a}
 .wb-fs-btn{margin-left:auto}
 .wb-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
 #wb-study-main.wb-pseudo-fs .wb-exit,#wb-study-main:fullscreen .wb-exit{display:block}
@@ -93,7 +96,6 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 #wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{order:3;flex:none;text-align:center;font-size:1.05rem;margin:2px 0}
 #wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}
 #wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:8px 13px;font-size:.95rem}
-#wb-study-main.wb-pseudo-fs .wb-nav-row1 button,#wb-study-main:fullscreen .wb-nav-row1 button{padding:10px 4px;font-size:.85rem}
 #wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-prev::after,#wb-study-main:fullscreen #wb-prev::after{content:"‹";font-size:2rem}
@@ -209,14 +211,15 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     <div class="wb-study-nav">
       <div class="wb-nav-row wb-nav-row1">
         <button type="button" id="wb-explain">解説はこちら</button>
-        <button type="button" id="wb-star-toggle">☆ 自作単語帳に入れる</button>
       </div>
       <div class="wb-nav-row wb-nav-row2">
-        <button type="button" id="wb-still">まだ</button>
+        <button type="button" id="wb-still" class="still-btn">まだ</button>
         <button type="button" id="wb-flip" class="primary">答えを見る</button>
         <button type="button" id="wb-known" class="known-btn">覚えた</button>
       </div>
       <div class="wb-nav-row wb-nav-row3">
+        <label><input type="checkbox" id="wb-unlearned"> 未習得のみ</label>
+        <label><input type="checkbox" id="wb-shuffle-check"> シャッフル</label>
         <button type="button" id="wb-prev">← 前へ</button>
         <button type="button" id="wb-next">次へ →</button>
         <button type="button" id="wb-fullscreen" class="wb-fs-btn wb-nav-right">⛶ 全画面</button>
@@ -748,10 +751,25 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
   /* ---------- study ---------- */
   var deck = [], studyPos = 0, flipped = false, studyReady = false;
+  var studyUnlearned = false, studyShuffle = false;
+  function buildDeckRefs() {
+    var refs = bookRefs();
+    if (studyUnlearned) {
+      refs = refs.filter(function (r) { return state.known.indexOf(r) < 0; });
+    }
+    if (studyShuffle) {
+      refs = refs.slice();
+      for (var i = refs.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = refs[i]; refs[i] = refs[j]; refs[j] = t;
+      }
+    }
+    return refs;
+  }
   function prepareStudy() {
-    deck = bookRefs();
+    deck = buildDeckRefs();
     $('wb-study-done').style.display = 'none';
-    if (deck.length === 0) {
+    if (bookRefs().length === 0) {
       $('wb-study-empty').style.display = 'block';
       $('wb-study-main').style.display = 'none';
       $('wb-resume').style.display = 'none';
@@ -760,7 +778,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     }
     $('wb-study-empty').style.display = 'none';
     var bp = (state.bookmark && typeof state.bookmark.pos === 'number') ? state.bookmark.pos : 0;
-    if (bp > 0 && bp < deck.length && !studyReady) {
+    if (bp > 0 && bp < deck.length && !studyReady && !studyUnlearned && !studyShuffle) {
       $('wb-resume-msg').textContent =
         '前回の続きがあります（' + (bp + 1) + '枚目／全' + deck.length + '枚）。どこから始めますか？';
       $('wb-resume').style.display = 'block';
@@ -770,6 +788,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     } else {
       $('wb-resume').style.display = 'none';
       $('wb-study-main').style.display = 'block';
+      if (studyPos >= deck.length) studyPos = Math.max(deck.length - 1, 0);
       showCard();
     }
   }
@@ -790,6 +809,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   $('wb-resume-no').addEventListener('click', function () { startStudy(0); });
   function currentRef() { return deck[studyPos]; }
   function showCard() {
+    if (deck.length === 0) {
+      flipped = false;
+      $('wb-study-count').textContent = '0 / 0 枚';
+      $('wb-flash-set').textContent = '';
+      $('wb-flash-front').textContent = '未習得のカードがありません（すべて「覚えた」になっています）。「未習得のみ」を外すと全カードを学習できます。';
+      $('wb-flash-front').style.display = 'block';
+      $('wb-flash-back').style.display = 'none';
+      $('wb-flash-hint').style.display = 'none';
+      if (typeof paintStudyTools === 'function') paintStudyTools();
+      return;
+    }
     var info = resolve(currentRef());
     if (!info) return;
     flipped = false;
@@ -832,6 +862,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     renderStatus();
   }
   function advance() {
+    if (deck.length === 0) return;
     if (studyPos >= deck.length - 1) { completePass(); return; }
     studyPos++;
     state.bookmark = { pos: studyPos };
@@ -907,10 +938,9 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   };
   function paintStudyTools() {
     var ref = currentRef();
-    var star = $('wb-star-toggle'), exBtn = $('wb-explain');
-    if (!star || !exBtn) return;
+    var exBtn = $('wb-explain');
+    if (!exBtn) return;
     var on = ref && state.marks.indexOf(ref) >= 0;
-    star.textContent = on ? '★ 単語帳に入っています' : '☆ 自作単語帳に入れる';
     var anchor = null, base = null;
     if (ref) {
       var i = ref.lastIndexOf(':');
@@ -922,19 +952,48 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     exBtn.textContent = anchor ? '解説はこちら →' : '解説はこちら（準備中）';
     exBtn.onclick = anchor ? function () { location.href = base + '#' + anchor; } : null;
     var bm = $('wb-bookmark');
-    if (bm) { bm.textContent = on ? '★' : '☆'; bm.classList.toggle('on', !!on); }
+    if (bm) {
+      bm.textContent = on ? '★' : '☆';
+      bm.classList.toggle('on', !!on);
+      bm.setAttribute('aria-pressed', on ? 'true' : 'false');
+      bm.setAttribute('aria-label', on ? '自作単語帳に入っています。タップで外す' : '自作単語帳に入れる');
+      bm.title = on ? '自作単語帳に入っています（タップで外す）' : '自作単語帳に入れる';
+    }
     var bar = $('wb-progress-bar');
     if (bar && deck.length) bar.style.width = ((studyPos + 1) / deck.length * 100) + '%';
   }
-  var starBtn = $('wb-star-toggle');
-  if (starBtn) starBtn.addEventListener('click', function () {
+  var bmBtn = $('wb-bookmark');
+  if (bmBtn) bmBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
     var ref = currentRef(); if (!ref) return;
     var i = state.marks.indexOf(ref);
     if (i >= 0) state.marks.splice(i, 1); else state.marks.push(ref);
     save(); paintStudyTools(); renderStatus();
   });
-  var bmBtn = $('wb-bookmark');
-  if (bmBtn) bmBtn.addEventListener('click', function (e) { e.stopPropagation(); if (starBtn) starBtn.click(); });
+  var unlearnedCheck = $('wb-unlearned');
+  if (unlearnedCheck) unlearnedCheck.addEventListener('change', function () {
+    studyUnlearned = unlearnedCheck.checked;
+    deck = buildDeckRefs();
+    studyPos = 0;
+    studyReady = true;
+    $('wb-resume').style.display = 'none';
+    $('wb-study-done').style.display = 'none';
+    $('wb-study-empty').style.display = 'none';
+    $('wb-study-main').style.display = 'block';
+    showCard();
+  });
+  var shuffleCheck = $('wb-shuffle-check');
+  if (shuffleCheck) shuffleCheck.addEventListener('change', function () {
+    studyShuffle = shuffleCheck.checked;
+    deck = buildDeckRefs();
+    studyPos = 0;
+    studyReady = true;
+    $('wb-resume').style.display = 'none';
+    $('wb-study-done').style.display = 'none';
+    $('wb-study-empty').style.display = 'none';
+    $('wb-study-main').style.display = 'block';
+    showCard();
+  });
   var exitBtn = $('wb-exit');
   if (exitBtn) exitBtn.addEventListener('click', function () { if (fsBtn) fsBtn.click(); });
 
@@ -942,6 +1001,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   $('wb-flip').addEventListener('click', flip);
   $('wb-known').addEventListener('click', function () {
     var ref = currentRef();
+    if (!ref) return;
     if (state.known.indexOf(ref) < 0) {
       state.known.push(ref);
       ensureDayStats();
