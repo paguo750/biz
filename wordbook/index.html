@@ -67,9 +67,20 @@
    2段目=まだ・答えを見る・覚えた／3段目=未習得のみ・シャッフル・前へ・次へ・全画面。
    全段中央揃え。自作単語帳への入れる／外すはカード右上の★切替ボタンで行う。
    カードを少し小さくし、ボタンスペースは約1.5倍に広げる */
-.wb-study-nav{display:flex;flex-direction:column;gap:20px;margin:16px 0}
+.wb-study-nav{display:flex;flex-direction:column;gap:12px;margin:10px 0 16px}
+#wb-study-main{display:flex;flex-direction:column}
+.wb-fs-cta{order:0;display:block;width:100%;padding:16px 12px;border-radius:14px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.22);margin:0 0 4px}
+.wb-fs-cta b{display:block;font-size:1.18rem;line-height:1.35}
+.wb-fs-cta span{display:block;font-size:.88rem;opacity:.92;margin-top:3px}
+#wb-study-main .wb-flash{order:1}
+#wb-study-main .wb-progress{order:2}
+#wb-study-main #wb-study-count{order:3;margin:2px 0!important}
+#wb-study-main .wb-study-nav{order:4}
+#wb-study-main .wb-note{order:5}
+#wb-study-main.wb-pseudo-fs .wb-fs-cta,#wb-study-main:fullscreen .wb-fs-cta{display:none}
+.wb-nav-row2 button{flex:1 1 0;max-width:170px;padding-left:6px;padding-right:6px;white-space:nowrap}
 .wb-nav-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
-.wb-nav-row label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:1.02rem;padding:6px 0}
+.wb-nav-row label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:1.02rem;padding:9px 16px;border:1px solid #c6cbd0;border-radius:999px;background:#fff;color:#26231f}
 .wb-nav-row input[type="checkbox"]{width:24px;height:24px;accent-color:var(--navy);cursor:pointer}
 .wb-study-nav button{padding:17px 20px;line-height:1.3;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1.08rem}
 .wb-nav-row3 button{padding:10px 16px;font-size:1rem}
@@ -93,7 +104,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 #wb-study-main.wb-pseudo-fs .wb-flash-hint,#wb-study-main:fullscreen .wb-flash-hint{flex:none}
 #wb-study-main.wb-pseudo-fs .wb-progress,#wb-study-main:fullscreen .wb-progress{order:2;flex:none}
 #wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{order:3;flex:none;text-align:center;font-size:1.05rem;margin:2px 0}
-#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:10px 0 0;padding:6px 0}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:10px 0 0;padding:6px 0;gap:20px}
 #wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:15px 19px;font-size:1.05rem}
 #wb-study-main.wb-pseudo-fs .wb-nav-row3 button,#wb-study-main:fullscreen .wb-nav-row3 button{padding:9px 15px;font-size:.98rem}
 #wb-study-main.wb-pseudo-fs .wb-study-nav button#wb-explain,#wb-study-main:fullscreen .wb-study-nav button#wb-explain{padding:15px 30px;font-size:1.08rem}
@@ -184,6 +195,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     <button type="button" class="wb-move" id="wb-resume-no">最初から</button>
   </div>
   <div id="wb-study-main">
+    <button type="button" id="wb-fullscreen" class="wb-fs-cta"><b>⛶ 全画面表示に切り替える</b><span>全画面表示がおすすめです。集中して勉強できます</span></button>
     <p id="wb-study-count" style="color:var(--muted);margin:8px 0"></p>
     <div class="wb-flash" id="wb-flash">
       <p class="wb-flash-set" id="wb-flash-set"></p>
@@ -207,7 +219,6 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
         <label><input type="checkbox" id="wb-shuffle-check"> シャッフル</label>
         <button type="button" id="wb-prev">← 前へ</button>
         <button type="button" id="wb-next">次へ →</button>
-        <button type="button" id="wb-fullscreen" class="wb-fs-btn wb-nav-right">⛶ 全画面</button>
       </div>
     </div>
     <button type="button" id="wb-exit" class="wb-exit">← 元の画面に戻す</button>
@@ -793,7 +804,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       startStudy(0);
     } else {
       $('wb-resume').style.display = 'none';
-      $('wb-study-main').style.display = 'block';
+      $('wb-study-main').style.display = '';
       if (studyPos >= deck.length) studyPos = Math.max(deck.length - 1, 0);
       showCard();
     }
@@ -803,7 +814,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     studyReady = true;
     $('wb-resume').style.display = 'none';
     $('wb-study-done').style.display = 'none';
-    $('wb-study-main').style.display = 'block';
+    $('wb-study-main').style.display = '';
     state.bookmark = { pos: studyPos };
     save();
     ga('wordbook_study_start');
@@ -985,7 +996,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     $('wb-resume').style.display = 'none';
     $('wb-study-done').style.display = 'none';
     $('wb-study-empty').style.display = 'none';
-    $('wb-study-main').style.display = 'block';
+    $('wb-study-main').style.display = '';
     showCard();
   });
   var shuffleCheck = $('wb-shuffle-check');
@@ -997,7 +1008,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     $('wb-resume').style.display = 'none';
     $('wb-study-done').style.display = 'none';
     $('wb-study-empty').style.display = 'none';
-    $('wb-study-main').style.display = 'block';
+    $('wb-study-main').style.display = '';
     showCard();
   });
   var exitBtn = $('wb-exit');
