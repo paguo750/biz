@@ -61,7 +61,16 @@
 .wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
 .wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
 .wb-flash .wb-flash-hint{color:var(--muted);font-size:.85rem;margin:12px 0 0}
-.wb-study-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+/* コマンドボタン3段配置（2026-12-07 Ikeda指示）:
+   1段目=左「解説はこちら」右「自作単語帳に入れる」／
+   2段目=まだ・答えを見る・覚えた／3段目=前へ・次へ・全画面 */
+.wb-study-nav{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.wb-nav-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wb-nav-row1{justify-content:space-between}
+.wb-nav-row1 button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-nav-row2{justify-content:center}
+.wb-nav-row3{justify-content:flex-start}
+.wb-nav-row3 .wb-nav-right{margin-left:auto}
 .wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
 .wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
 .wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
@@ -82,8 +91,9 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 #wb-study-main.wb-pseudo-fs .wb-flash-hint,#wb-study-main:fullscreen .wb-flash-hint{flex:none}
 #wb-study-main.wb-pseudo-fs .wb-progress,#wb-study-main:fullscreen .wb-progress{order:2;flex:none}
 #wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{order:3;flex:none;text-align:center;font-size:1.05rem;margin:2px 0}
-#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0;justify-content:center}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}
 #wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:8px 13px;font-size:.95rem}
+#wb-study-main.wb-pseudo-fs .wb-nav-row1 button,#wb-study-main:fullscreen .wb-nav-row1 button{padding:10px 4px;font-size:.85rem}
 #wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-prev::after,#wb-study-main:fullscreen #wb-prev::after{content:"‹";font-size:2rem}
@@ -197,14 +207,20 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     </div>
     <div class="wb-progress"><i id="wb-progress-bar"></i></div>
     <div class="wb-study-nav">
-      <button type="button" id="wb-prev">← 前へ</button>
-      <button type="button" id="wb-flip" class="primary">答えを見る</button>
-      <button type="button" id="wb-known" class="known-btn">覚えた</button>
-      <button type="button" id="wb-still">まだ</button>
-      <button type="button" id="wb-next">次へ →</button>
-      <button type="button" id="wb-star-toggle">☆ 単語帳に追加</button>
-      <button type="button" id="wb-explain">詳しい解説はこちら</button>
-      <button type="button" id="wb-fullscreen" class="wb-fs-btn">⛶ 全画面</button>
+      <div class="wb-nav-row wb-nav-row1">
+        <button type="button" id="wb-explain">解説はこちら</button>
+        <button type="button" id="wb-star-toggle">☆ 自作単語帳に入れる</button>
+      </div>
+      <div class="wb-nav-row wb-nav-row2">
+        <button type="button" id="wb-still">まだ</button>
+        <button type="button" id="wb-flip" class="primary">答えを見る</button>
+        <button type="button" id="wb-known" class="known-btn">覚えた</button>
+      </div>
+      <div class="wb-nav-row wb-nav-row3">
+        <button type="button" id="wb-prev">← 前へ</button>
+        <button type="button" id="wb-next">次へ →</button>
+        <button type="button" id="wb-fullscreen" class="wb-fs-btn wb-nav-right">⛶ 全画面</button>
+      </div>
     </div>
     <button type="button" id="wb-exit" class="wb-exit">← 元の画面に戻す</button>
     <div style="display:none">
@@ -843,7 +859,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   }
   var savedScrollY = null;
   function fsPaint() {
-    if (fsBtn) fsBtn.textContent = fsActive() ? '✕ 全画面を終了' : '⛶ 全画面';
+    /* 全画面中は左上の「元の画面に戻す」があるため、下部の終了ボタンは出さない */
+    if (fsBtn) fsBtn.style.display = fsActive() ? 'none' : '';
     var lock = fsActive();
     document.documentElement.classList.toggle('wb-fs-lock', lock);
     document.body.classList.toggle('wb-fs-lock', lock);
@@ -893,7 +910,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     var star = $('wb-star-toggle'), exBtn = $('wb-explain');
     if (!star || !exBtn) return;
     var on = ref && state.marks.indexOf(ref) >= 0;
-    star.textContent = on ? '★ 単語帳に入っています' : '☆ 単語帳に追加';
+    star.textContent = on ? '★ 単語帳に入っています' : '☆ 自作単語帳に入れる';
     var anchor = null, base = null;
     if (ref) {
       var i = ref.lastIndexOf(':');
@@ -902,7 +919,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     }
     exBtn.disabled = !anchor;
     exBtn.classList.toggle('wb-explain-off', !anchor);
-    exBtn.textContent = anchor ? '詳しい解説はこちら →' : '詳しい解説はこちら（準備中）';
+    exBtn.textContent = anchor ? '解説はこちら →' : '解説はこちら（準備中）';
     exBtn.onclick = anchor ? function () { location.href = base + '#' + anchor; } : null;
     var bm = $('wb-bookmark');
     if (bm) { bm.textContent = on ? '★' : '☆'; bm.classList.toggle('on', !!on); }
