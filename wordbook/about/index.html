@@ -61,7 +61,16 @@
 .wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
 .wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
 .wb-flash .wb-flash-hint{color:var(--muted);font-size:.85rem;margin:12px 0 0}
-.wb-study-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+/* コマンドボタン3段配置（2026-12-07 Ikeda指示）:
+   1段目=左「解説はこちら」右「自作単語帳に入れる」／
+   2段目=まだ・答えを見る・覚えた／3段目=前へ・次へ・全画面 */
+.wb-study-nav{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.wb-nav-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wb-nav-row1{justify-content:space-between}
+.wb-nav-row1 button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-nav-row2{justify-content:center}
+.wb-nav-row3{justify-content:flex-start}
+.wb-nav-row3 .wb-nav-right{margin-left:auto}
 .wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
 .wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
 .wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
@@ -82,8 +91,9 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 #wb-study-main.wb-pseudo-fs .wb-flash-hint,#wb-study-main:fullscreen .wb-flash-hint{flex:none}
 #wb-study-main.wb-pseudo-fs .wb-progress,#wb-study-main:fullscreen .wb-progress{order:2;flex:none}
 #wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{order:3;flex:none;text-align:center;font-size:1.05rem;margin:2px 0}
-#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0;justify-content:center}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{order:4;flex:0 1 auto;overflow-y:auto;touch-action:pan-y;margin:8px 0 0;padding:4px 0}
 #wb-study-main.wb-pseudo-fs .wb-study-nav button,#wb-study-main:fullscreen .wb-study-nav button{padding:8px 13px;font-size:.95rem}
+#wb-study-main.wb-pseudo-fs .wb-nav-row1 button,#wb-study-main:fullscreen .wb-nav-row1 button{padding:10px 4px;font-size:.85rem}
 #wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
 #wb-study-main.wb-pseudo-fs #wb-prev::after,#wb-study-main:fullscreen #wb-prev::after{content:"‹";font-size:2rem}
@@ -102,7 +112,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 @media (prefers-color-scheme:dark){#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{background:#211e1a;color:#f0ebe2}#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{color:#b8b0a2}}
 .wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
 .wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
-.wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
+.wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.35rem;border-radius:14px;padding:24px 12px;margin:14px 0 8px;text-decoration:none;box-shadow:0 2px 5px rgba(0,0,0,.12),0 12px 26px rgba(0,0,0,.12)}
 .wb-code{width:100%;box-sizing:border-box;font-size:.8rem;min-height:90px}
 .wb-note{color:var(--muted);font-size:.88rem}
 .wb-board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
@@ -154,8 +164,9 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <div class="wrap">
 <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ 自作単語帳について</p>
 <h1>自作単語帳について</h1>
-<p>ビジネスで必要な知識を、一問一答で手軽に・無料で・効率的に学ぶための道具が、この「自作単語帳」です。隙間時間に一問だけ解くところから始めて、学習で貯まるコインとビジネスマン育成で積み上げが見えます。このサイトの単語カードは、全11セット・480枚あります。その中には、いまの自分の仕事に必要なものと、そうでないものが混ざっています。「自作単語帳」は、必要なカードに★を付けて集め、自分の順番で繰り返し学習するための道具です。</p>
-<a class="wb-bigbtn" href="/wordbook/">自作単語帳を開く</a>
+<a class="wb-bigbtn" href="/wordbook/">★ 自作単語帳を開く →</a>
+<p style="text-align:center;margin:0 0 18px">一問一答の単語カードを集めて、隙間時間に手軽に・無料で・効率的に。登録不要です。</p>
+<p>ビジネスで必要な知識を、一問一答で手軽に・無料で・効率的に学ぶための道具が、この「自作単語帳」です。隙間時間に一問だけ解くところから始めて、学習で貯まるコインとビジネスマン育成で積み上げが見えます。このサイトの単語カードは、全11セット・480枚あります。その中には、いまの自分の仕事に必要なものと、そうでないものが混ざっています。「自作単語帳」は、必要なカードに★を付けて集め、自分の順番で繰り返し学習するための道具です。このサイトの1番の売りとして、単語カード機能の中心に置いています。</p>
 
 <h2>使い方</h2>
 <ol>
