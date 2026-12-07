@@ -194,7 +194,7 @@ kbd {
   .data-table td.keys { white-space: normal; }
 }
 
-/* もっと見る開閉（Ikeda ルール 2026-12-05：羅列は先頭だけ見せ、残りは開閉・DOM には残す） */
+/* もっと見る開閉（運営ルール 2026-12-05：羅列は先頭だけ見せ、残りは開閉・DOM には残す） */
 .more-list { margin: 10px 0 6px; }
 .more-list > summary {
   display: inline-block; border: 1px solid var(--navy); background: var(--bg-soft);

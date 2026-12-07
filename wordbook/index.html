@@ -67,7 +67,7 @@
 .wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
 .wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;color:var(--navy-dark)}
 .wb-flash .wb-flash-hint{color:var(--muted);font-size:.85rem;margin:12px 0 0}
-/* コマンドボタン配置（2026-12-07 Ikeda指示）:
+/* コマンドボタン配置（2026-12-07 運営方針）:
    1段目=「解説はこちら」（一段大きく）／
    2段目=まだ・答えを見る・覚えた／3段目=未習得のみ・シャッフル・前へ・次へ・全画面。
    全段中央揃え。自作単語帳への入れる／外すはカード右上の★切替ボタンで行う。
@@ -564,17 +564,53 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     });
     return c;
   }
+  var addGroups = [];
+  function updateGroupMeta(gi) {
+    var g = addGroups[gi];
+    if (!g) return;
+    var el = $('wb-groupmeta-' + gi);
+    if (!el) return;
+    var cards = 0, marks = 0;
+    g.sets.forEach(function (set) { cards += set.cards.length; marks += markCountOf(set); });
+    el.textContent = '（' + g.sets.length + 'セット・' + cards + '枚／★ ' + marks + '枚）';
+  }
   function renderSets() {
     var wrap = $('wb-sets');
     wrap.innerHTML = '';
-    var lastGroup = null;
+    addGroups = [];
+    var byGroup = {};
     DATA.sets.forEach(function (set) {
-      if (set.group !== lastGroup) {
-        lastGroup = set.group;
-        var h = document.createElement('h3');
-        h.textContent = lastGroup;
-        wrap.appendChild(h);
-      }
+      var gname = set.group || set.subject || 'その他';
+      if (!byGroup[gname]) { byGroup[gname] = { name: gname, sets: [] }; addGroups.push(byGroup[gname]); }
+      byGroup[gname].sets.push(set);
+    });
+    addGroups.forEach(function (g, gi) {
+      var sec = document.createElement('div');
+      sec.className = 'wb-bookgroup';
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'wb-bookgroup-head';
+      head.setAttribute('aria-expanded', 'false');
+      var label = document.createElement('span');
+      label.textContent = '▶ ' + g.name;
+      var cnt = document.createElement('span');
+      cnt.className = 'wb-bookgroup-count';
+      cnt.id = 'wb-groupmeta-' + gi;
+      head.appendChild(label);
+      head.appendChild(cnt);
+      var body = document.createElement('div');
+      body.className = 'wb-bookgroup-body';
+      body.style.display = 'none';
+      head.addEventListener('click', function () {
+        var open = body.style.display !== 'none';
+        body.style.display = open ? 'none' : 'block';
+        head.setAttribute('aria-expanded', open ? 'false' : 'true');
+        label.textContent = (open ? '▶ ' : '▼ ') + g.name;
+      });
+      sec.appendChild(head);
+      sec.appendChild(body);
+      wrap.appendChild(sec);
+      g.sets.forEach(function (set) {
       var det = document.createElement('details');
       det.className = 'wb-set';
       var sum = document.createElement('summary');
@@ -597,11 +633,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
           renderSetCards(set, list);
         }
       });
-      wrap.appendChild(det);
+      body.appendChild(det);
       updateSetMeta(set);
+      });
+      updateGroupMeta(gi);
     });
   }
   function updateSetMeta(set) {
+    addGroups.forEach(function (g, gi) {
+      if (g.sets.indexOf(set) >= 0) updateGroupMeta(gi);
+    });
     var el = $('wb-setmeta-' + set.id.replace(/[^a-z0-9]+/gi, '_'));
     if (el) el.textContent = '（★ ' + markCountOf(set) + ' / ' + set.cards.length + '枚）' +
       (isConquered(set) ? ' 👑制覇！' : '');
@@ -738,6 +779,33 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
   /* ---------- book view ---------- */
   var openBookGroups = {};
+  function bulkRemoveBook(refsToRemove, label) {
+    if (!refsToRemove.length) return;
+    if (!window.confirm(label + 'のカード' + refsToRemove.length + '枚を単語帳からまとめて外しますか？（コインは減りません）')) return;
+    var snapshot = state.marks.slice();
+    state.marks = state.marks.filter(function (r) { return refsToRemove.indexOf(r) < 0; });
+    save();
+    ga('wordbook_bulk_remove_book');
+    renderBook();
+    renderStatus();
+    DATA.sets.forEach(updateSetMeta);
+    bulkPainters.forEach(function (bp) { bp.paint(); });
+    var msg = $('wb-book-msg');
+    msg.textContent = refsToRemove.length + '枚外しました（単語帳は合計' + bookRefs().length + '枚）';
+    var undo = document.createElement('button');
+    undo.type = 'button';
+    undo.textContent = '取り消す';
+    undo.addEventListener('click', function () {
+      state.marks = snapshot;
+      save();
+      renderBook();
+      renderStatus();
+      DATA.sets.forEach(updateSetMeta);
+      bulkPainters.forEach(function (bp) { bp.paint(); });
+      $('wb-book-msg').textContent = '取り消しました（単語帳は合計' + bookRefs().length + '枚）';
+    });
+    msg.appendChild(undo);
+  }
   function renderBook() {
     var refs = bookRefs();
     var total = state.marks.length;
@@ -746,6 +814,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       : '全' + refs.length + '枚。資格・科目ごとに分かれています。見たい分類のボタンを押すと開きます。↑↓で順番を変えられます。学習はこの順番で出題されます。';
     var wrap = $('wb-book-list');
     wrap.innerHTML = '';
+    if (refs.length) {
+      var tools = document.createElement('p');
+      tools.className = 'wb-bulk';
+      var allRm = document.createElement('button');
+      allRm.type = 'button';
+      allRm.className = 'wb-bulk-remove';
+      allRm.textContent = '単語帳のカードを全部まとめて外す（全' + refs.length + '枚）';
+      allRm.addEventListener('click', function () { bulkRemoveBook(refs.slice(), '単語帳の全部'); });
+      tools.appendChild(allRm);
+      wrap.appendChild(tools);
+    }
     var groups = [], byGroup = {};
     refs.forEach(function (ref, vi) {
       var info = resolve(ref);
@@ -783,6 +862,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
         renderBook();
       });
       sec.appendChild(head);
+      var gtools = document.createElement('p');
+      gtools.className = 'wb-bulk';
+      var gRm = document.createElement('button');
+      gRm.type = 'button';
+      gRm.className = 'wb-bulk-remove';
+      gRm.textContent = 'この分類をまとめて外す（' + items.length + '枚）';
+      gRm.addEventListener('click', function () {
+        bulkRemoveBook(items.map(function (it) { return it.ref; }), '「' + gname + '」');
+      });
+      gtools.appendChild(gRm);
+      body.appendChild(gtools);
       items.forEach(function (it) {
         var ref = it.ref, vi = it.vi, info = it.info;
         var row = document.createElement('div');
@@ -1020,7 +1110,12 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       155:'kinsen-hozen',156:'kinsen-hozen',157:'kinsen-hozen',167:'kinsen-hozen',
       158:'kyotakusho-35-2',159:'jomen-37-jiki-aite',160:'jomen-37-jiki-aite',161:'jomen-37-jiki-aite',
       162:'jomen-37-kimei',163:'jomen-37-kisai',164:'jomen-37-kisai',165:'jomen-37-bassoku',
-      166:'chigai-35-37' } }
+      166:'chigai-35-37' } },
+    /* shokenka-explain:start */
+    'shokenka/words/103': { base: '', map: { 103:'/shokenka/shueki-kangen-kaisetsu.html#noi-egI-opex',104:'/shokenka/shueki-kangen-kaisetsu.html#noi-egI-opex',105:'/shokenka/shueki-kangen-kaisetsu.html#noi-egI-opex',106:'/shokenka/shueki-kangen-kaisetsu.html#ncf-capex',107:'/shokenka/shueki-kangen-kaisetsu.html#ncf-capex',108:'/shokenka/shueki-kangen-kaisetsu.html#ncf-capex',109:'/shokenka/shueki-kangen-kaisetsu.html#vacancy-baddebt-kyoekihi',110:'/shokenka/shueki-kangen-kaisetsu.html#vacancy-baddebt-kyoekihi',111:'/shokenka/shueki-kangen-kaisetsu.html#vacancy-baddebt-kyoekihi',112:'/shokenka/shueki-kangen-kaisetsu.html#direct-cap',113:'/shokenka/shueki-kangen-kaisetsu.html#direct-cap',114:'/shokenka/shueki-kangen-kaisetsu.html#direct-cap',115:'/shokenka/shueki-kangen-kaisetsu.html#direct-cap',116:'/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv',117:'/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv',118:'/shokenka/shueki-kangen-kaisetsu.html#reversion-terminal',119:'/shokenka/shueki-kangen-kaisetsu.html#reversion-terminal',120:'/shokenka/shueki-kangen-kaisetsu.html#reversion-terminal',121:'/shokenka/shueki-kangen-kaisetsu.html#dcf-discount-pv',122:'/shokenka/shueki-kangen-kaisetsu.html#holding-rent-market',123:'/shokenka/shueki-kangen-kaisetsu.html#holding-rent-market',124:'/shokenka/shueki-kangen-kaisetsu.html#holding-rent-market',125:'/shokenka/shueki-kangen-kaisetsu.html#method-selection',126:'/shokenka/shueki-kangen-kaisetsu.html#method-selection',127:'/shokenka/shueki-kangen-kaisetsu.html#irr-leverage-btcf',128:'/shokenka/shueki-kangen-kaisetsu.html#irr-leverage-btcf',129:'/shokenka/shueki-kangen-kaisetsu.html#irr-leverage-btcf',130:'/shokenka/shueki-kangen-kaisetsu.html#irr-leverage-btcf',131:'/shokenka/shueki-kangen-kaisetsu.html#oer-depreciation',132:'/shokenka/shueki-kangen-kaisetsu.html#oer-depreciation',133:'/shokenka/shueki-kangen-kaisetsu.html#sale-cost-sensitivity',134:'/shokenka/shueki-kangen-kaisetsu.html#sale-cost-sensitivity' } },
+    'shokenka/words/104-houmu': { base: '', map: { 1:'/shokenka/spc-tosan-kakuri-kaisetsu.html#spc-to-tosan-kakuri',2:'/shokenka/spc-tosan-kakuri-kaisetsu.html#spc-to-tosan-kakuri',3:'/shokenka/spc-tosan-kakuri-kaisetsu.html#spc-to-tosan-kakuri',4:'/shokenka/spc-tosan-kakuri-kaisetsu.html#shinsei-joto',5:'/shokenka/spc-tosan-kakuri-kaisetsu.html#shinsei-joto',6:'/shokenka/spc-tosan-kakuri-kaisetsu.html#shinsei-joto-hitei',7:'/shokenka/spc-tosan-kakuri-kaisetsu.html#mokuteki-seigen',8:'/shokenka/spc-tosan-kakuri-kaisetsu.html#dokuritsu-torishimariyaku',9:'/shokenka/spc-tosan-kakuri-kaisetsu.html#dokuritsu-torishimariyaku',10:'/shokenka/spc-tosan-kakuri-kaisetsu.html#bunbetsu-kanri',11:'/shokenka/spc-tosan-kakuri-kaisetsu.html#mokuteki-seigen',12:'/shokenka/spc-tosan-kakuri-kaisetsu.html#non-recourse',13:'/shokenka/spc-tosan-kakuri-kaisetsu.html#non-recourse',14:'/shokenka/spc-tosan-kakuri-kaisetsu.html#toujou-jinbutsu',15:'/shokenka/spc-tosan-kakuri-kaisetsu.html#toujou-jinbutsu',16:'/shokenka/spc-tosan-kakuri-kaisetsu.html#bunbetsu-kanri',17:'/shokenka/spc-tosan-kakuri-kaisetsu.html#shinsei-joto-hitei',18:'/shokenka/spc-tosan-kakuri-kaisetsu.html#vehicle-sentaku',19:'/shokenka/spc-tosan-kakuri-kaisetsu.html#toujou-jinbutsu',20:'/shokenka/spc-tosan-kakuri-kaisetsu.html#vehicle-sentaku',21:'/shokenka/tmk-kaisetsu.html#tmk-toha',22:'/shokenka/tmk-kaisetsu.html#tmk-toha',23:'/shokenka/tmk-kaisetsu.html#tmk-toha',24:'/shokenka/tmk-kaisetsu.html#shisan-ryudoka-keikaku',25:'/shokenka/tmk-kaisetsu.html#shisan-ryudoka-keikaku',26:'/shokenka/tmk-kaisetsu.html#tokutei-shusshi',27:'/shokenka/tmk-kaisetsu.html#yusen-shusshi-shasai',28:'/shokenka/tmk-kaisetsu.html#yusen-shusshi-shasai',29:'/shokenka/tmk-kaisetsu.html#tokutei-kariire',30:'/shokenka/tmk-kaisetsu.html#tmk-kikan',31:'/shokenka/tmk-kaisetsu.html#tmk-kikan',32:'/shokenka/tmk-kaisetsu.html#gyomu-itaku',33:'/shokenka/tmk-kaisetsu.html#gyomu-itaku',34:'/shokenka/tmk-kaisetsu.html#tokutei-shusshi',35:'/shokenka/tmk-kaisetsu.html#tokutei-kariire',36:'/shokenka/tmk-kaisetsu.html#kusan-keikaku-henko',37:'/shokenka/tmk-kaisetsu.html#gktk-tsukaiwake',38:'/shokenka/tmk-kaisetsu.html#kusan-keikaku-henko',39:'/shokenka/tmk-kaisetsu.html#gktk-tsukaiwake',40:'/shokenka/tmk-kaisetsu.html#gktk-tsukaiwake',41:'/shokenka/toshi-hojin-kaisetsu.html#toshi-hojin-toha',42:'/shokenka/toshi-hojin-kaisetsu.html#toshi-hojin-toha',43:'/shokenka/toshi-hojin-kaisetsu.html#toshi-hojin-toha',44:'/shokenka/toshi-hojin-kaisetsu.html#kiyaku-kariire-bunpai',45:'/shokenka/toshi-hojin-kaisetsu.html#toshiguchi-toshihoujin-sai',46:'/shokenka/toshi-hojin-kaisetsu.html#toshiguchi-toshihoujin-sai',47:'/shokenka/toshi-hojin-kaisetsu.html#kikan-yakuin',48:'/shokenka/toshi-hojin-kaisetsu.html#kikan-yakuin',49:'/shokenka/toshi-hojin-kaisetsu.html#shisan-unyo-itaku',50:'/shokenka/toshi-hojin-kaisetsu.html#hokan-jimu',51:'/shokenka/toshi-hojin-kaisetsu.html#hokan-jimu',52:'/shokenka/toshi-hojin-kaisetsu.html#kikan-yakuin',53:'/shokenka/toshi-hojin-kaisetsu.html#toshiguchi-toshihoujin-sai',54:'/shokenka/toshi-hojin-kaisetsu.html#haraimodoshi-jojo',55:'/shokenka/toshi-hojin-kaisetsu.html#kiyaku-kariire-bunpai',56:'/shokenka/toshi-hojin-kaisetsu.html#kiyaku-kariire-bunpai',57:'/shokenka/toshi-hojin-kaisetsu.html#haraimodoshi-jojo',58:'/shokenka/toshi-hojin-kaisetsu.html#shutoku-kaisan-tmk',59:'/shokenka/toshi-hojin-kaisetsu.html#shutoku-kaisan-tmk',60:'/shokenka/toshi-hojin-kaisetsu.html#shutoku-kaisan-tmk',61:'/shokenka/toshi-hojin-kaisetsu.html#shisan-unyo-itaku',62:'/shokenka/toshi-hojin-kaisetsu.html#shisan-unyo-itaku',63:'/shokenka/gk-tk-kaisetsu.html#gk-tk-toha',64:'/shokenka/gk-tk-kaisetsu.html#gk-tk-toha',65:'/shokenka/gk-tk-kaisetsu.html#tokumei-kumiai-keiyaku',66:'/shokenka/gk-tk-kaisetsu.html#tokumei-kumiai-keiyaku',67:'/shokenka/gk-tk-kaisetsu.html#tokumei-kumiai-sekinin',68:'/shokenka/gk-tk-kaisetsu.html#tokumei-kumiai-sekinin',69:'/shokenka/gk-tk-kaisetsu.html#tokumei-kumiai-sekinin',70:'/shokenka/gk-tk-kaisetsu.html#minashi-yukashoken',71:'/shokenka/gk-tk-kaisetsu.html#minashi-yukashoken',72:'/shokenka/gk-tk-kaisetsu.html#nin-i-kumiai',73:'/shokenka/gk-tk-kaisetsu.html#nin-i-kumiai',74:'/shokenka/gk-tk-kaisetsu.html#nin-i-vs-tokumei',75:'/shokenka/gk-tk-kaisetsu.html#nin-i-vs-tokumei',76:'/shokenka/gk-tk-kaisetsu.html#llp-shibo',77:'/shokenka/gk-tk-kaisetsu.html#llp-shibo',78:'/shokenka/gk-tk-kaisetsu.html#churitsu-shain-shuryo',79:'/shokenka/gk-tk-kaisetsu.html#churitsu-shain-shuryo',80:'/shokenka/gk-tk-kaisetsu.html#churitsu-shain-shuryo',81:'/shokenka/shintaku-kaisetsu.html#shintaku-toha',82:'/shokenka/shintaku-kaisetsu.html#shintaku-toha',83:'/shokenka/shintaku-kaisetsu.html#dokuritsusei-juekiken',84:'/shokenka/shintaku-kaisetsu.html#dokuritsusei-juekiken',85:'/shokenka/shintaku-kaisetsu.html#juekiken-shokenka',86:'/shokenka/shintaku-kaisetsu.html#juekiken-shokenka',87:'/shokenka/shintaku-kaisetsu.html#chujitsu-zenkan',88:'/shokenka/shintaku-kaisetsu.html#chujitsu-zenkan',89:'/shokenka/shintaku-kaisetsu.html#bunbetsu-kanri-menkyo',90:'/shokenka/shintaku-kaisetsu.html#bunbetsu-kanri-menkyo',91:'/shokenka/shintaku-kaisetsu.html#shintaku-kaisha-shoken',92:'/shokenka/shintaku-kaisetsu.html#shintaku-kaisha-shoken',93:'/shokenka/shintaku-kaisetsu.html#jiko-shintaku-joto',94:'/shokenka/shintaku-kaisetsu.html#jiko-shintaku-joto',95:'/shokenka/shintaku-kaisetsu.html#shintaku-toki-tosan-kakuri',96:'/shokenka/shintaku-kaisetsu.html#shintaku-toki-tosan-kakuri',97:'/shokenka/kinshoho-kaisetsu.html#kinshoho-mokuteki-yukashoken',98:'/shokenka/kinshoho-kaisetsu.html#kinshoho-mokuteki-yukashoken',99:'/shokenka/kinshoho-kaisetsu.html#minashi-yukashoken',100:'/shokenka/kinshoho-kaisetsu.html#minashi-yukashoken',101:'/shokenka/kinshoho-kaisetsu.html#dai2shu-gyo',102:'/shokenka/kinshoho-kaisetsu.html#dai2shu-gyo',103:'/shokenka/kinshoho-kaisetsu.html#toshi-unyo-jogen',104:'/shokenka/kinshoho-kaisetsu.html#toshi-unyo-jogen',105:'/shokenka/kinshoho-kaisetsu.html#jiko-boshu-tokurei',106:'/shokenka/kinshoho-kaisetsu.html#jiko-boshu-tokurei',107:'/shokenka/kinshoho-kaisetsu.html#tekikaku-tokutei-toushika',108:'/shokenka/kinshoho-kaisetsu.html#tekikaku-tokutei-toushika',109:'/shokenka/kinshoho-kaisetsu.html#tekikaku-tokutei-toushika',110:'/shokenka/kinshoho-kaisetsu.html#tekigosei-setsumei-shomen',111:'/shokenka/kinshoho-kaisetsu.html#tekigosei-setsumei-shomen',112:'/shokenka/kinshoho-kaisetsu.html#tekigosei-setsumei-shomen',113:'/shokenka/kinshoho-kaisetsu.html#tekigosei-setsumei-shomen',114:'/shokenka/kinshoho-kaisetsu.html#kanyu-kinshi',115:'/shokenka/kinshoho-kaisetsu.html#kanyu-kinshi',116:'/shokenka/kinshoho-kaisetsu.html#kanyu-kinshi',117:'/shokenka/kinshoho-kaisetsu.html#kokoku-kisei',118:'/shokenka/kinshoho-kaisetsu.html#kokoku-kisei',119:'/shokenka/kinshoho-kaisetsu.html#insider',120:'/shokenka/kinshoho-kaisetsu.html#insider',121:'/shokenka/kinshoho-kaisetsu.html#kaisha-kankeisha-seisai',122:'/shokenka/kinshoho-kaisetsu.html#insider',123:'/shokenka/kinshoho-kaisetsu.html#kaisha-kankeisha-seisai',124:'/shokenka/kinshoho-kaisetsu.html#kaisha-kankeisha-seisai',125:'/shokenka/futokuhou-kaisetsu.html#futoku-jigyo-kyoka-kata',126:'/shokenka/futokuhou-kaisetsu.html#futoku-jigyo-kyoka-kata',127:'/shokenka/futokuhou-kaisetsu.html#futoku-jigyo-kyoka-kata',128:'/shokenka/futokuhou-kaisetsu.html#tokurei-jigyo',129:'/shokenka/futokuhou-kaisetsu.html#tokurei-jigyo',130:'/shokenka/futokuhou-kaisetsu.html#shokibo-futoku',131:'/shokenka/futokuhou-kaisetsu.html#shokibo-futoku',132:'/shokenka/futokuhou-kaisetsu.html#futoku-yakkan-shomen',133:'/shokenka/futokuhou-kaisetsu.html#futoku-yakkan-shomen',134:'/shokenka/futokuhou-kaisetsu.html#futoku-yakkan-shomen',135:'/shokenka/futokuhou-kaisetsu.html#cooling-off-hokoku',136:'/shokenka/futokuhou-kaisetsu.html#cooling-off-hokoku',137:'/shokenka/futokuhou-kaisetsu.html#takken-gyo-securitization',138:'/shokenka/futokuhou-kaisetsu.html#takken-gyo-securitization',139:'/shokenka/futokuhou-kaisetsu.html#jusetsu-37jomen',140:'/shokenka/futokuhou-kaisetsu.html#jusetsu-37jomen' } },
+    'shokenka/words/104-kaikei-zeimu': { base: '', map: { 1:'/shokenka/shokenka-kaikei-kaisetsu.html#risk-economic-value',2:'/shokenka/shokenka-kaikei-kaisetsu.html#risk-ratio-5percent',3:'/shokenka/shokenka-kaikei-kaisetsu.html#risk-ratio-5percent',4:'/shokenka/shokenka-kaikei-kaisetsu.html#risk-ratio-5percent',5:'/shokenka/shokenka-kaikei-kaisetsu.html#continuing-involvement',6:'/shokenka/shokenka-kaikei-kaisetsu.html#continuing-involvement',7:'/shokenka/shokenka-kaikei-kaisetsu.html#buyback-guarantee',8:'/shokenka/shokenka-kaikei-kaisetsu.html#buyback-guarantee',9:'/shokenka/shokenka-kaikei-kaisetsu.html#sale-or-financing',10:'/shokenka/shokenka-kaikei-kaisetsu.html#sale-or-financing',11:'/shokenka/shokenka-kaikei-kaisetsu.html#sale-or-financing',12:'/shokenka/shokenka-kaikei-kaisetsu.html#risk-economic-value',13:'/shokenka/shokenka-kaikei-kaisetsu.html#nonrecourse-subordination',14:'/shokenka/shokenka-kaikei-kaisetsu.html#nonrecourse-subordination',15:'/shokenka/shokenka-kaikei-kaisetsu.html#nonrecourse-subordination',16:'/shokenka/shokenka-kaikei-kaisetsu.html#income-approach-noi',17:'/shokenka/shokenka-kaikei-kaisetsu.html#dcf-caprate',18:'/shokenka/shokenka-kaikei-kaisetsu.html#dcf-caprate',19:'/shokenka/shokenka-kaikei-kaisetsu.html#income-approach-noi',20:'/shokenka/shokenka-kaikei-kaisetsu.html#risk-economic-value',21:'/shokenka/spc-renketsu-kaisetsu.html#spc-kogaisha-hantei',22:'/shokenka/spc-renketsu-kaisetsu.html#spc-kogaisha-hantei',23:'/shokenka/spc-renketsu-kaisetsu.html#spc-kogaisha-hantei',24:'/shokenka/spc-renketsu-kaisetsu.html#kaizi-taisho-spc',25:'/shokenka/spc-renketsu-kaisetsu.html#kaizi-taisho-spc',26:'/shokenka/spc-renketsu-kaisetsu.html#kaizi-taisho-spc',27:'/shokenka/spc-renketsu-kaisetsu.html#naibu-torihiki-shokyo',28:'/shokenka/spc-renketsu-kaisetsu.html#naibu-torihiki-shokyo',29:'/shokenka/spc-renketsu-kaisetsu.html#mochibunho-kanren',30:'/shokenka/spc-renketsu-kaisetsu.html#mochibunho-kanren',31:'/shokenka/spc-renketsu-kaisetsu.html#chuki-kaiji-hosho',32:'/shokenka/spc-renketsu-kaisetsu.html#chuki-kaiji-hosho',33:'/shokenka/spc-renketsu-kaisetsu.html#offbalance-risk',34:'/shokenka/spc-renketsu-kaisetsu.html#offbalance-risk',73:'/shokenka/dokan-sei-kaisetsu.html#dokan-sei-toha',74:'/shokenka/dokan-sei-kaisetsu.html#paythrough-passthrough',75:'/shokenka/dokan-sei-kaisetsu.html#paythrough-passthrough',76:'/shokenka/dokan-sei-kaisetsu.html#paythrough-passthrough',77:'/shokenka/dokan-sei-kaisetsu.html#dokan-sei-toha',78:'/shokenka/dokan-sei-kaisetsu.html#90percent-haito',79:'/shokenka/dokan-sei-kaisetsu.html#90percent-haito',80:'/shokenka/dokan-sei-kaisetsu.html#shihai-kokunai-jigyonendo',81:'/shokenka/dokan-sei-kaisetsu.html#shihai-kokunai-jigyonendo',82:'/shokenka/dokan-sei-kaisetsu.html#mitasanai-baai',83:'/shokenka/dokan-sei-kaisetsu.html#tmk-sonkin',84:'/shokenka/dokan-sei-kaisetsu.html#tmk-sonkin',85:'/shokenka/dokan-sei-kaisetsu.html#tmk-sonkin',86:'/shokenka/dokan-sei-kaisetsu.html#shihai-kokunai-jigyonendo',87:'/shokenka/dokan-sei-kaisetsu.html#mitasanai-baai',88:'/shokenka/dokan-sei-kaisetsu.html#ichiji-saii-toushika',89:'/shokenka/dokan-sei-kaisetsu.html#ichiji-saii-toushika',90:'/shokenka/dokan-sei-kaisetsu.html#mitasanai-baai',91:'/shokenka/vehicle-kazei-kaisetsu.html#tmk-toshi-hojin-dokan',92:'/shokenka/vehicle-kazei-kaisetsu.html#tmk-toshi-hojin-dokan',93:'/shokenka/vehicle-kazei-kaisetsu.html#jreit-bunpai-kojin',94:'/shokenka/vehicle-kazei-kaisetsu.html#jreit-bunpai-kojin',95:'/shokenka/vehicle-kazei-kaisetsu.html#jreit-bunpai-kojin',96:'/shokenka/vehicle-kazei-kaisetsu.html#gk-tk-kazei',97:'/shokenka/vehicle-kazei-kaisetsu.html#gk-tk-kazei',98:'/shokenka/vehicle-kazei-kaisetsu.html#gk-tk-kazei',99:'/shokenka/vehicle-kazei-kaisetsu.html#kumiai-passthrough',100:'/shokenka/vehicle-kazei-kaisetsu.html#kumiai-passthrough',101:'/shokenka/vehicle-kazei-kaisetsu.html#shintaku-kazei',102:'/shokenka/vehicle-kazei-kaisetsu.html#shintaku-kazei',103:'/shokenka/vehicle-kazei-kaisetsu.html#shintaku-kazei',104:'/shokenka/vehicle-kazei-kaisetsu.html#gensen-ukehai',105:'/shokenka/vehicle-kazei-kaisetsu.html#gensen-ukehai',106:'/shokenka/vehicle-kazei-kaisetsu.html#gensen-ukehai',107:'/shokenka/vehicle-kazei-kaisetsu.html#vehicle-hikaku',108:'/shokenka/vehicle-kazei-kaisetsu.html#vehicle-hikaku' } }
+    /* shokenka-explain:end */
   };
   function paintStudyTools() {
     var ref = currentRef();
@@ -1034,9 +1129,10 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       if (ex) { anchor = ex.map[ref.slice(i + 1)]; base = ex.base; }
     }
     exBtn.disabled = !anchor;
+    exBtn.style.display = anchor ? '' : 'none';
     exBtn.classList.toggle('wb-explain-off', !anchor);
-    exBtn.textContent = anchor ? '解説はこちら →' : '解説はこちら（準備中）';
-    exBtn.onclick = anchor ? function () { location.href = base + '#' + anchor; } : null;
+    exBtn.textContent = '解説はこちら →';
+    exBtn.onclick = anchor ? function () { location.href = anchor.charAt(0) === '/' ? anchor : base + '#' + anchor; } : null;
     var bm = $('wb-bookmark');
     if (bm) {
       bm.textContent = on ? '★（自作単語帳から外す）' : '☆（自作単語帳に入れる）';
