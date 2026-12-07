@@ -50,7 +50,14 @@
 .wb-bookrow .wb-idx{color:var(--muted);font-size:.85rem;min-width:2em;text-align:right}
 .wb-bookrow .wb-front{flex:1;font-size:.95rem}
 .wb-bookrow .wb-setname{display:block;color:var(--muted);font-size:.78rem}
-.wb-flash{border:2px solid var(--navy);border-radius:14px;padding:26px 18px;margin:14px 0;min-height:150px;background:#fff;cursor:pointer}
+.wb-flash{position:relative;border:2px solid var(--navy);border-radius:14px;padding:26px 18px;margin:14px 0;min-height:340px;background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.wb-corner{position:absolute;z-index:5;width:46px;height:46px;border-radius:12px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:1.25rem;cursor:pointer;line-height:1}
+.wb-corner-bookmark{top:10px;right:10px}
+.wb-corner-bookmark.on{background:var(--navy);color:#fff}
+.wb-corner-check{bottom:10px;right:10px;border-color:#2e7d4f;color:#2e7d4f}
+.wb-progress{height:8px;background:#e8e2f2;border-radius:999px;margin:10px 0 4px;overflow:hidden}
+.wb-progress i{display:block;height:100%;background:var(--navy);border-radius:999px;transition:width .25s}
+#wb-study-count{text-align:right}
 .wb-flash .wb-flash-set{color:var(--muted);font-size:.82rem;margin:0 0 8px}
 .wb-flash .wb-flash-front{font-size:1.25rem;font-weight:700;color:var(--navy-dark);margin:0}
 .wb-flash .wb-flash-back{font-size:1rem;line-height:1.7;margin:0;white-space:pre-line}
@@ -59,6 +66,24 @@
 .wb-study-nav button{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1rem}
 .wb-study-nav button.primary{background:var(--navy);color:#fff;font-weight:700}
 .wb-study-nav button.known-btn{border-color:#2e7d4f;color:#2e7d4f}
+.wb-fs-btn{margin-left:auto}
+.wb-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+#wb-study-main.wb-pseudo-fs .wb-exit,#wb-study-main:fullscreen .wb-exit{display:block}
+#wb-study-main.wb-pseudo-fs .wb-flash,#wb-study-main:fullscreen .wb-flash{min-height:62vh}
+#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{text-align:center;font-size:1.05rem}
+#wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
+#wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;width:52px;height:76px;border-radius:14px;font-size:0;background:#fff}
+#wb-study-main.wb-pseudo-fs #wb-prev::after,#wb-study-main:fullscreen #wb-prev::after{content:"‹";font-size:2rem}
+#wb-study-main.wb-pseudo-fs #wb-next::after,#wb-study-main:fullscreen #wb-next::after{content:"›";font-size:2rem}
+#wb-study-main.wb-pseudo-fs .wb-study-nav,#wb-study-main:fullscreen .wb-study-nav{position:sticky;bottom:0;background:inherit;padding:10px 0}
+@media (max-width:560px){#wb-study-main.wb-pseudo-fs #wb-prev,#wb-study-main:fullscreen #wb-prev,#wb-study-main.wb-pseudo-fs #wb-next,#wb-study-main:fullscreen #wb-next{width:44px;height:64px}}
+.wb-study-nav button.wb-explain-off{background:#eee;color:#888;border-color:#ccc;cursor:default}
+#wb-study-main.wb-pseudo-fs{position:fixed;inset:0;z-index:9999;background:#fdfbf7;color:#26231f;overflow:auto;padding:16px;box-sizing:border-box}
+#wb-study-main:fullscreen{background:#fdfbf7;color:#26231f;overflow:auto;padding:16px;box-sizing:border-box}
+#wb-study-main.wb-pseudo-fs .wb-flash,#wb-study-main:fullscreen .wb-flash{min-height:46vh;display:flex;flex-direction:column;justify-content:center}
+#wb-study-main.wb-pseudo-fs .wb-flash-front,#wb-study-main:fullscreen .wb-flash-front{font-size:1.5rem}
+#wb-study-main.wb-pseudo-fs .wb-flash-back,#wb-study-main:fullscreen .wb-flash-back{font-size:1.15rem}
+@media (prefers-color-scheme:dark){#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{background:#211e1a;color:#f0ebe2}}
 .wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
 .wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.15rem;border-radius:12px;padding:18px 12px;margin:18px 0;text-decoration:none}
@@ -151,14 +176,23 @@
       <p class="wb-flash-set" id="wb-flash-set"></p>
       <p class="wb-flash-front" id="wb-flash-front"></p>
       <p class="wb-flash-back" id="wb-flash-back" style="display:none"></p>
-      <p class="wb-flash-hint" id="wb-flash-hint">カードを押すと答えが出ます</p>
+      <button type="button" class="wb-corner wb-corner-bookmark" id="wb-bookmark" aria-label="自作単語帳に追加">☆</button>
+      <button type="button" class="wb-corner wb-corner-check" id="wb-check" aria-label="覚えた">✓</button>
+      <p class="wb-flash-hint" id="wb-flash-hint">カードを押すと答えが出ます。もう一度押すと表に戻ります（何度でも行き来できます）</p>
     </div>
+    <div class="wb-progress"><i id="wb-progress-bar"></i></div>
     <div class="wb-study-nav">
       <button type="button" id="wb-prev">← 前へ</button>
       <button type="button" id="wb-flip" class="primary">答えを見る</button>
-      <button type="button" id="wb-known" class="known-btn" style="display:none">覚えた</button>
-      <button type="button" id="wb-still" style="display:none">まだ</button>
+      <button type="button" id="wb-known" class="known-btn">覚えた</button>
+      <button type="button" id="wb-still">まだ</button>
       <button type="button" id="wb-next">次へ →</button>
+      <button type="button" id="wb-star-toggle">☆ 単語帳に追加</button>
+      <button type="button" id="wb-explain">詳しい解説はこちら</button>
+      <button type="button" id="wb-fullscreen" class="wb-fs-btn">⛶ 全画面</button>
+    </div>
+    <button type="button" id="wb-exit" class="wb-exit">← 元の画面に戻す</button>
+    <div style="display:none">
     </div>
     <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと進み具合に記録されます。連続学習・今日のミッション・セット制覇でもコインが貯まります（1日の上限は50コイン）。貯めたコインは「育成ゲーム」タブのビジネスマン育成で使えます。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
   </div>
@@ -736,19 +770,22 @@
     $('wb-flash-front').style.display = 'block';
     $('wb-flash-hint').style.display = 'block';
     $('wb-flip').style.display = 'inline-block';
-    $('wb-known').style.display = 'none';
-    $('wb-still').style.display = 'none';
+    $('wb-flip').textContent = '答えを見る';
+    $('wb-known').style.display = 'inline-block';
+    $('wb-still').style.display = 'inline-block';
+    if (typeof paintStudyTools === 'function') paintStudyTools();
   }
   function flip() {
-    if (flipped || deck.length === 0) return;
-    flipped = true;
+    if (deck.length === 0) return;
     var ref = currentRef();
     var info = resolve(ref);
     if (!info) return;
-    $('wb-flash-back').style.display = 'block';
-    $('wb-flash-front').style.display = 'none';
-    $('wb-flash-hint').style.display = 'none';
-    $('wb-flip').style.display = 'none';
+    flipped = !flipped;
+    $('wb-flash-back').style.display = flipped ? 'block' : 'none';
+    $('wb-flash-front').style.display = flipped ? 'none' : 'block';
+    $('wb-flash-hint').style.display = flipped ? 'none' : 'block';
+    $('wb-flip').textContent = flipped ? '表に戻る' : '答えを見る';
+    if (!flipped) return;
     $('wb-known').style.display = 'inline-block';
     $('wb-still').style.display = 'inline-block';
     ensureDaily();
@@ -783,6 +820,72 @@
     ga('wordbook_complete');
     renderStatus();
   }
+
+  // 全画面表示（対応環境はFullscreen API、iOS Safari等は疑似全画面）
+  var fsBtn = $('wb-fullscreen');
+  function fsActive() {
+    return !!(document.fullscreenElement || $('wb-study-main').classList.contains('wb-pseudo-fs'));
+  }
+  function fsPaint() { if (fsBtn) fsBtn.textContent = fsActive() ? '✕ 全画面を終了' : '⛶ 全画面'; }
+  if (fsBtn) fsBtn.addEventListener('click', function () {
+    var el = $('wb-study-main');
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (el.classList.contains('wb-pseudo-fs')) { el.classList.remove('wb-pseudo-fs'); fsPaint(); return; }
+    if (el.requestFullscreen) {
+      var p = el.requestFullscreen();
+      if (p && p.catch) p.catch(function () { el.classList.add('wb-pseudo-fs'); fsPaint(); });
+    } else {
+      el.classList.add('wb-pseudo-fs'); fsPaint();
+    }
+  });
+  document.addEventListener('fullscreenchange', fsPaint);
+  // ★追加・詳しい解説・全画面の戻るボタン（通常表示でも全画面でも同じ操作）
+  var EXPLAIN_MAP = {
+    'takken/words/gyoho': { base: '/takken/35-37-jomen-kaisetsu.html', map: {
+      143:'juyo-jiko-setsumei',144:'juyo-jiko-setsumei',146:'juyo-jiko-setsumei',
+      145:'jomen-35-kimei',149:'jomen-35-kimei',147:'aite-gyosha',148:'it-jusetsu',
+      150:'setsumei-jiko-toki-horei',151:'setsumei-jiko-toki-horei',
+      152:'infra-shido',153:'infra-shido',154:'kizon-tatemono',238:'kizon-tatemono',239:'kizon-tatemono',
+      155:'kinsen-hozen',156:'kinsen-hozen',157:'kinsen-hozen',167:'kinsen-hozen',
+      158:'kyotakusho-35-2',159:'jomen-37-jiki-aite',160:'jomen-37-jiki-aite',161:'jomen-37-jiki-aite',
+      162:'jomen-37-kimei',163:'jomen-37-kisai',164:'jomen-37-kisai',165:'jomen-37-bassoku',
+      166:'chigai-35-37' } }
+  };
+  function paintStudyTools() {
+    var ref = currentRef();
+    var star = $('wb-star-toggle'), exBtn = $('wb-explain');
+    if (!star || !exBtn) return;
+    var on = ref && state.marks.indexOf(ref) >= 0;
+    star.textContent = on ? '★ 単語帳に入っています' : '☆ 単語帳に追加';
+    var anchor = null, base = null;
+    if (ref) {
+      var i = ref.lastIndexOf(':');
+      var ex = EXPLAIN_MAP[ref.slice(0, i)];
+      if (ex) { anchor = ex.map[ref.slice(i + 1)]; base = ex.base; }
+    }
+    exBtn.disabled = !anchor;
+    exBtn.classList.toggle('wb-explain-off', !anchor);
+    exBtn.textContent = anchor ? '詳しい解説はこちら →' : '詳しい解説はこちら（準備中）';
+    exBtn.onclick = anchor ? function () { location.href = base + '#' + anchor; } : null;
+    var bm = $('wb-bookmark');
+    if (bm) { bm.textContent = on ? '★' : '☆'; bm.classList.toggle('on', !!on); }
+    var bar = $('wb-progress-bar');
+    if (bar && deck.length) bar.style.width = ((studyPos + 1) / deck.length * 100) + '%';
+  }
+  var starBtn = $('wb-star-toggle');
+  if (starBtn) starBtn.addEventListener('click', function () {
+    var ref = currentRef(); if (!ref) return;
+    var i = state.marks.indexOf(ref);
+    if (i >= 0) state.marks.splice(i, 1); else state.marks.push(ref);
+    save(); paintStudyTools(); renderStatus();
+  });
+  var bmBtn = $('wb-bookmark');
+  if (bmBtn) bmBtn.addEventListener('click', function (e) { e.stopPropagation(); if (starBtn) starBtn.click(); });
+  var ckBtn = $('wb-check');
+  if (ckBtn) ckBtn.addEventListener('click', function (e) { e.stopPropagation(); $('wb-known').click(); });
+  var exitBtn = $('wb-exit');
+  if (exitBtn) exitBtn.addEventListener('click', function () { if (fsBtn) fsBtn.click(); });
+
   $('wb-flash').addEventListener('click', flip);
   $('wb-flip').addEventListener('click', flip);
   $('wb-known').addEventListener('click', function () {
