@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>支払いサイトと手形・でんさいの基礎｜締日から支払日までの期間と、2つの仕組みの違い｜ビジぱぐ</title>
 <meta name="description" content="支払いサイトと手形・でんさいの基礎を整理します。支払いサイト（締日・支払日・サイト日数）の意味、約束手形の仕組み（振出・裏書・割引・不渡り）、でんさいの仕組み（発生記録・譲渡記録・支払等記録）、両者の違いと紙の手形の電子化の動きまでを解説します。">
 <link rel="canonical" href="https://biz.pug-o.jp/finance/guide-shiharai-site.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="支払いサイトと手形・でんさいの基礎｜締日から支払日までの期間と、2つの仕組みの違い｜ビジぱぐ">
 <meta property="og:description" content="支払いサイトと手形・でんさいの基礎を整理します。支払いサイト（締日・支払日・サイト日数）の意味、約束手形の仕組み（振出・裏書・割引・不渡り）、でんさいの仕組み（発生記録・譲渡記録・支払等記録）、両者の違いと紙の手形の電子化の動きまでを解説します。">
 <meta property="og:url" content="https://biz.pug-o.jp/finance/guide-shiharai-site.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="支払いサイトと手形・でんさいの基礎｜締日から支払日までの期間と、2つの仕組みの違い｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta name="twitter:image:alt" content="支払いサイトと手形・でんさいの基礎｜締日から支払日までの期間と、2つの仕組みの違い｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "財務", "item": "https://biz.pug-o.jp/finance/"}, {"@type": "ListItem", "position": 3, "name": "支払いサイトと手形・でんさいの基礎"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/finance/">財務</a> ＞ 支払いサイトと手形・でんさいの基礎</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/finance/">財務</a> ＞ <span aria-current="page">支払いサイトと手形・でんさいの基礎</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">財務｜実務ガイド</p>
   <h1>支払いサイトと手形・でんさいの基礎</h1>
@@ -105,7 +111,7 @@
 <section class="post-sources">
   <h2>出典（一次情報）</h2>
   <ul>
-    <li><a href="http://www.densai.net/pdf/pamphlet_A002_01.pdf" target="_blank" rel="noopener">でんさいネット</a>「「でんさいとでんさいネットの概要」（でんさいの特長、発生記録・譲渡記録・支払等記録の仕組み、印紙税が非課税であること。2026年12月3日確認）」</li>
+    <li><a href="https://www.densai.net/pdf/pamphlet_A002_01.pdf" target="_blank" rel="noopener">でんさいネット</a>「「でんさいとでんさいネットの概要」（でんさいの特長、発生記録・譲渡記録・支払等記録の仕組み、印紙税が非課税であること。2026年12月3日確認）」</li>
     <li><a href="https://www.jftc.go.jp/event/kousyukai/toriteki_251007siryo1.pdf" target="_blank" rel="noopener">公正取引委員会</a>「取適法（改正下請法）の概要説明資料（支払期日を受領した日から60日以内に定める義務、遅延利息の支払義務。2026年12月3日確認）」</li>
   </ul>
   <p class="src">上記の公表資料をもとに、2026年12月3日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
@@ -130,7 +136,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

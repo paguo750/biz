@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>テーブル機能と構造化参照の使い方｜表をテーブル化する手順と数式の書き方｜ビジぱぐ</title>
 <meta name="description" content="Excelのテーブル機能の作り方と、列名で参照する構造化参照の書き方を整理しました。集計行の追加、データ追加時の自動拡張、通常のセル参照との違いと注意点まで、実務の手順で解説します。">
 <link rel="canonical" href="https://biz.pug-o.jp/excel/guide-table-structured.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="テーブル機能と構造化参照の使い方｜表をテーブル化する手順と数式の書き方｜ビジぱぐ">
 <meta property="og:description" content="Excelのテーブル機能の作り方と、列名で参照する構造化参照の書き方を整理しました。集計行の追加、データ追加時の自動拡張、通常のセル参照との違いと注意点まで、実務の手順で解説します。">
 <meta property="og:url" content="https://biz.pug-o.jp/excel/guide-table-structured.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="テーブル機能と構造化参照の使い方｜表をテーブル化する手順と数式の書き方｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
+<meta name="twitter:image:alt" content="テーブル機能と構造化参照の使い方｜表をテーブル化する手順と数式の書き方｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "テーブル機能と構造化参照（テーブル化・集計行・列名での参照）"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ <span aria-current="page">テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
   <h1>テーブル機能と構造化参照（テーブル化・集計行・列名での参照）</h1>
@@ -133,7 +139,7 @@
       <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
       <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
       <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
-      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の基本手順（入門）</a></li>
       <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
       <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
       <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
@@ -167,7 +173,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

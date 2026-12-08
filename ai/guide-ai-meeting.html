@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>AIで議事録を作る｜文字起こしから決定事項を抜き出す手順と確認の型｜ビジぱぐ</title>
 <meta name="description" content="AIを使って議事録を作る進め方を解説します。録音と文字起こしを用意する段階、AIに要約させる際の指示の出し方、決定事項・保留事項・宿題への整理、そして発言の取り違えを防ぐ人の確認作業まで、手順として整理しました。特定のサービスの推奨は行いません。">
 <link rel="canonical" href="https://biz.pug-o.jp/ai/guide-ai-meeting.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="AIで議事録を作る｜文字起こしから決定事項を抜き出す手順と確認の型｜ビジぱぐ">
 <meta property="og:description" content="AIを使って議事録を作る進め方を解説します。録音と文字起こしを用意する段階、AIに要約させる際の指示の出し方、決定事項・保留事項・宿題への整理、そして発言の取り違えを防ぐ人の確認作業まで、手順として整理しました。特定のサービスの推奨は行いません。">
 <meta property="og:url" content="https://biz.pug-o.jp/ai/guide-ai-meeting.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIで議事録を作る｜文字起こしから決定事項を抜き出す手順と確認の型｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-ai.png">
+<meta name="twitter:image:alt" content="AIで議事録を作る｜文字起こしから決定事項を抜き出す手順と確認の型｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "AIで議事録を作る進め方"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ AIで議事録を作る進め方</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ <span aria-current="page">AIで議事録を作る進め方</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">AI活用｜使い方ガイド</p>
   <h1>AIで議事録を作る進め方</h1>
@@ -134,7 +140,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

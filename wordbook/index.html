@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ</title>
 <meta name="description" content="仕事で使うビジネス知識の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
 <link rel="canonical" href="https://biz.pug-o.jp/wordbook/">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ">
 <meta property="og:description" content="仕事で使うビジネス知識の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
 <meta property="og:url" content="https://biz.pug-o.jp/wordbook/">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-wordbook.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-wordbook.png">
+<meta name="twitter:image:alt" content="自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -44,6 +49,7 @@
 .wb-bulk{margin:8px 0}
 .wb-bulk button{padding:8px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.92rem;font-weight:700}
 .wb-bulk button:disabled{opacity:.45;cursor:default}
+button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-color:#d9a441!important}
 .wb-bulk .wb-bulk-remove{margin-left:8px}
 .wb-bookgroup{margin:0 0 10px}
 .wb-bookgroup-head{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy-dark);cursor:pointer;font-size:1rem;font-weight:700;text-align:left}
@@ -165,14 +171,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 .wb-ik-log{margin:6px 0;padding-left:1.2em;font-size:.9rem}
 
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "自作単語帳"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -181,9 +189,9 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ 自作単語帳</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <span aria-current="page">自作単語帳</span></nav>
 <h1>自作単語帳</h1>
 <div class="wb-tabs" role="tablist">
   <button type="button" id="tab-study" class="on">学習する</button>
@@ -266,7 +274,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
 <section id="view-game" style="display:none">
   <h2>ビジネスマン育成</h2>
-  <p>勉強で貯めたコインの使い道です。スーツ姿のぱぐお（ビジネスマン）を、研修・読書・セミナー・アイテムで育てましょう。経験値が貯まると、新入社員から社長まで昇進します。さらに、単語カードの学習（「覚えた」・セット制覇）が、カテゴリに対応するステータスの伸びを後押しします（学習連動）。</p>
+  <p>勉強で貯めたコインの使い道です。スーツ姿のぱぐお（ビジネスマン）を、研修・読書・セミナー・アイテムで育てましょう。経験値が貯まると、新入社員から社長まで昇進します。さらに、単語カードの学習（「覚えた」・セット制覇）が、カテゴリに対応するステータスの伸びを後押しします（学習連動）。コインはゲーム内だけのもので、換金はできません。現金や、換金可能な報酬・景品との交換もありません。</p>
   <div class="wb-ik-head">
     <div id="wb-ik-figure"></div>
     <div class="wb-ik-info">
@@ -292,10 +300,10 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   <p>単語帳のデータは、この端末のブラウザの中にだけ保存されます（サーバーには送信されません）。別の端末やブラウザへ移したいときは、あいことばを使ってください。</p>
   <h3>あいことばを発行する</h3>
   <p><button type="button" class="wb-move" id="wb-export">あいことばを表示する</button></p>
-  <p><textarea class="wb-code" id="wb-code-out" readonly placeholder="ここにあいことばが表示されます"></textarea></p>
+  <p><textarea class="wb-code" id="wb-code-out" readonly aria-label="あいことば（表示用）" placeholder="ここにあいことばが表示されます"></textarea></p>
   <h3>あいことばで復元する</h3>
   <p class="wb-note">復元すると、いまの単語帳データはあいことばの内容で置き換わります。</p>
-  <p><textarea class="wb-code" id="wb-code-in" placeholder="BWB1- ではじまるあいことばを貼り付けてください"></textarea></p>
+  <p><textarea class="wb-code" id="wb-code-in" aria-label="あいことば（貼り付け用）" placeholder="BWB1- ではじまるあいことばを貼り付けてください"></textarea></p>
   <p><button type="button" class="wb-move" id="wb-import">このあいことばで復元する</button> <span id="wb-import-msg"></span></p>
   <h3>データの消去</h3>
   <p><button type="button" class="wb-move" id="wb-reset" style="border-color:#b03a3a;color:#b03a3a">単語帳のデータをすべて消す</button></p>
@@ -307,7 +315,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>
@@ -661,7 +669,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     bulkRm.className = 'wb-bulk-remove';
     var msg = document.createElement('span');
     msg.className = 'wb-bulk-msg';
+    var armAdd = 0, armRm = 0, armTimer = null;
+    function disarm() { armAdd = 0; armRm = 0; if (armTimer) clearTimeout(armTimer); bulk.classList.remove('wb-armed'); bulkRm.classList.remove('wb-armed'); }
+    function arm(which, n) {
+      disarm();
+      if (which === 'add') { armAdd = n; bulk.classList.add('wb-armed'); bulk.textContent = 'もう一度押すと' + n + '枚を追加'; }
+      else { armRm = n; bulkRm.classList.add('wb-armed'); bulkRm.textContent = 'もう一度押すと' + n + '枚を外す'; }
+      msg.textContent = 'よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      armTimer = setTimeout(function () { disarm(); paintBulk(); msg.textContent = ''; }, 15000);
+    }
     function paintBulk() {
+      disarm();
       var have = markCountOf(set);
       bulk.textContent = 'このセットを全部単語帳に追加（全' + set.cards.length + '枚／追加済み' + have + '枚）';
       bulk.disabled = (have >= set.cards.length);
@@ -694,7 +712,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
         .map(function (c) { return set.id + ':' + c.n; })
         .filter(function (r) { return state.marks.indexOf(r) < 0; });
       if (!missing.length) { paintBulk(); return; }
-      if (!window.confirm('「' + set.title + '」のカード' + missing.length + '枚を自作単語帳に追加しますか？')) return;
+      if (armAdd !== missing.length) { arm('add', missing.length); return; }
+      disarm();
       missing.forEach(function (r) { state.marks.push(r); });
       ga('wordbook_bulk_add');
       afterBulk(missing.length + '枚追加しました（単語帳は合計' + bookRefs().length + '枚）', function () {
@@ -706,7 +725,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
         .map(function (c) { return set.id + ':' + c.n; })
         .filter(function (r) { return state.marks.indexOf(r) >= 0; });
       if (!present.length) { paintBulk(); return; }
-      if (!window.confirm('「' + set.title + '」のカード' + present.length + '枚を自作単語帳から外しますか？（コインは減りません）')) return;
+      if (armRm !== present.length) { arm('remove', present.length); return; }
+      disarm();
       state.marks = state.marks.filter(function (r) { return present.indexOf(r) < 0; });
       ga('wordbook_bulk_remove');
       afterBulk(present.length + '枚外しました（単語帳は合計' + bookRefs().length + '枚）', function () {
@@ -782,9 +802,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
   /* ---------- book view ---------- */
   var openBookGroups = {};
-  function bulkRemoveBook(refsToRemove, label) {
+  function bulkRemoveBook(refsToRemove, label, btn) {
     if (!refsToRemove.length) return;
-    if (!window.confirm(label + 'のカード' + refsToRemove.length + '枚を単語帳からまとめて外しますか？（コインは減りません）')) return;
+    if (btn && btn.getAttribute('data-armed') !== String(refsToRemove.length)) {
+      btn.setAttribute('data-armed', String(refsToRemove.length));
+      btn.classList.add('wb-armed');
+      btn.textContent = 'もう一度押すと' + refsToRemove.length + '枚を外す（コインは減りません）';
+      $('wb-book-msg').textContent = label + 'のカード' + refsToRemove.length + '枚を外します。よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      setTimeout(function () { renderBook(); }, 15000);
+      return;
+    }
     var snapshot = state.marks.slice();
     state.marks = state.marks.filter(function (r) { return refsToRemove.indexOf(r) < 0; });
     save();
@@ -824,7 +851,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       allRm.type = 'button';
       allRm.className = 'wb-bulk-remove';
       allRm.textContent = '単語帳のカードを全部まとめて外す（全' + refs.length + '枚）';
-      allRm.addEventListener('click', function () { bulkRemoveBook(refs.slice(), '単語帳の全部'); });
+      allRm.addEventListener('click', function () { bulkRemoveBook(refs.slice(), '単語帳の全部', allRm); });
       tools.appendChild(allRm);
       wrap.appendChild(tools);
     }
@@ -872,7 +899,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       gRm.className = 'wb-bulk-remove';
       gRm.textContent = 'この分類をまとめて外す（' + items.length + '枚）';
       gRm.addEventListener('click', function () {
-        bulkRemoveBook(items.map(function (it) { return it.ref; }), '「' + gname + '」');
+        bulkRemoveBook(items.map(function (it) { return it.ref; }), '「' + gname + '」', gRm);
       });
       gtools.appendChild(gRm);
       body.appendChild(gtools);
@@ -1487,7 +1514,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     $('wb-import-msg').textContent = '復元しました（単語帳 ' + bookRefs().length + '枚）。';
   });
   $('wb-reset').addEventListener('click', function () {
-    if (!confirm('単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習や育成ゲームの進み具合）をすべて消します。よろしいですか？')) return;
+    var btn = $('wb-reset');
+    if (btn.getAttribute('data-armed') !== '1') {
+      btn.setAttribute('data-armed', '1');
+      btn.classList.add('wb-armed');
+      btn.textContent = 'もう一度押すとすべて消します（取り消せません）';
+      $('wb-import-msg').textContent = '単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習・育成ゲームの進み具合）をすべて消します。よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      setTimeout(function () { btn.removeAttribute('data-armed'); btn.classList.remove('wb-armed'); btn.textContent = '単語帳のデータをすべて消す'; }, 15000);
+      return;
+    }
+    btn.removeAttribute('data-armed'); btn.classList.remove('wb-armed'); btn.textContent = '単語帳のデータをすべて消す';
     state = defaultState();
     save();
     studyReady = false;

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ビジぱぐ</title>
 <meta name="description" content="自作単語帳の使い方まとめ。カードへの★の付け方、並び替え、しおり（続きから再開）、学習コインとランク、セーブとあいことばのやり方、注意書きを説明します。">
 <link rel="canonical" href="https://biz.pug-o.jp/wordbook/about/">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ビジぱぐ">
 <meta property="og:description" content="自作単語帳の使い方まとめ。カードへの★の付け方、並び替え、しおり（続きから再開）、学習コインとランク、セーブとあいことばのやり方、注意書きを説明します。">
 <meta property="og:url" content="https://biz.pug-o.jp/wordbook/about/">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-wordbook.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-wordbook.png">
+<meta name="twitter:image:alt" content="自作単語帳について｜使い方・しおりとコイン・セーブのやり方｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -165,14 +170,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 .wb-ik-log{margin:6px 0;padding-left:1.2em;font-size:.9rem}
 
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "自作単語帳", "item": "https://biz.pug-o.jp/wordbook/"}, {"@type": "ListItem", "position": 3, "name": "自作単語帳の使い方"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -181,9 +188,9 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ 自作単語帳について</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ <span aria-current="page">自作単語帳について</span></nav>
 <h1>自作単語帳について</h1>
 <a class="wb-bigbtn" href="/wordbook/">★ 自作単語帳を開く →</a>
 <p style="text-align:center;margin:0 0 18px">一問一答の単語カードを集めて、隙間時間に手軽に・無料で・効率的に。登録不要です。</p>
@@ -219,7 +226,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 
 <h2>コインの使い道：ビジネスマン育成</h2>
 <p>単語帳の「育成ゲーム」タブでは、貯めたコインを使って、スーツ姿のぱぐお（ビジネスマン）を育成できます。コインを消費して育成アクション（ビジネス書を読む／社内研修を受ける／セミナーに参加する／営業トレーニング／資格取得に挑戦する）やアイテム購入（ボールペン・名刺入れ・スマートウォッチ・高級スーツ）を行うと、経験値と3つのステータス（営業力・企画力・管理力）が伸びます。</p>
-<p>経験値が貯まると昇進します：新入社員 → 主任 → 係長 → 課長 → 次長 → 部長 → 本部長 → 役員 → 社長（9段階）。昇進すると、ネクタイやスーツの色、背景のオフィス（窓・机・本棚・眺望）が少しずつ変わっていきます。育成は「コインの消費先」として作ってあり、育成の中でコインが増える仕掛けはありません。勉強で貯めて、たまに育成に使う、くらいのペースがおすすめです。育成の状態はセーブ（あいことば）にも含まれます。</p>
+<p>経験値が貯まると昇進します：新入社員 → 主任 → 係長 → 課長 → 次長 → 部長 → 本部長 → 役員 → 社長（9段階）。昇進すると、ネクタイやスーツの色、背景のオフィス（窓・机・本棚・眺望）が少しずつ変わっていきます。育成は「コインの消費先」として作ってあり、育成の中でコインが増える仕掛けはありません。コインはゲーム内だけのもので、換金はできません。現金や、換金可能な報酬・景品との交換もありません。勉強で貯めて、たまに育成に使う、くらいのペースがおすすめです。育成の状態はセーブ（あいことば）にも含まれます。</p>
 <h3>学習連動（勉強すると育成も進む）</h3>
 <p>単語帳での学習そのものも、育成を後押しします。カテゴリごとに、対応するステータスが決まっています。</p>
 <ul>
@@ -263,7 +270,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

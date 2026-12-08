@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>生成AIの基礎知識 実践ドリル（全40問）｜ビジぱぐ</title>
 <meta name="description" content="生成AIの仕組み・用語・注意点を定着させる実践ドリル（全40問）。単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。操作手順ではなく、知識として持っておくべき内容に絞っています。">
 <link rel="canonical" href="https://biz.pug-o.jp/ai/drill.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="生成AIの基礎知識 実践ドリル（全40問）｜ビジぱぐ">
 <meta property="og:description" content="生成AIの仕組み・用語・注意点を定着させる実践ドリル（全40問）。単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。操作手順ではなく、知識として持っておくべき内容に絞っています。">
 <meta property="og:url" content="https://biz.pug-o.jp/ai/drill.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="生成AIの基礎知識 実践ドリル（全40問）｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-ai.png">
+<meta name="twitter:image:alt" content="生成AIの基礎知識 実践ドリル（全40問）｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "実践ドリル"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "生成AIとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文章や画像などのコンテンツを新たに作り出すAIの総称です。大量のデータを学習したモデルが、指示（プロンプト）に応じて文章・画像などを生成します。仕事では、文章の下書き、要約、翻訳、アイデア出しなどに使われます。"}}, {"@type": "Question", "name": "LLM（大規模言語モデル）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "膨大な文章を学習し、言葉の並びのパターンを身につけたAIモデルです。入力に続く言葉を確率的に予測して文章を作ります。ChatGPT・Claude・Geminiなどの文章生成AIの中核で、「どのLLMか」は「どのAIサービス・モデルか」とほぼ同じ意味で使われます。"}}, {"@type": "Question", "name": "AIが文章を作る仕組みを、簡単に言うとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "学習した大量の文章のパターンから、「次に来る言葉として自然なもの」を予測してつなげていく仕組みです。事実を検索して答えているわけではないため、もっともらしい誤り（ハルシネーション）が生まれます。ここを押さえると、裏取りが必要な理由が腑に落ちます。"}}, {"@type": "Question", "name": "ハルシネーションとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIが事実でない内容をもっともらしく生成する現象です。存在しない事例・数値・出典を作ることがあります。仕事で使うときは固有名詞と数値を必ず元の資料で確認する、という判断の根拠になります。"}}, {"@type": "Question", "name": "トークンとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIが文章を処理する単位です。入力・出力の長さやAPIの料金はトークン数で測られます。長い資料を読み込ませると料金や処理に影響し、文字数とトークン数が一致しない点も実務で知っておくべき点です。"}}, {"@type": "Question", "name": "コンテキストウィンドウとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIが一度に考慮できる情報量の上限（トークン数）です。会話履歴や読み込ませた資料も含まれるため、上限を超えた情報は考慮から外れることがあります。長い議事録や契約書を渡すときは「全部は読めていないかもしれない」と判断できます。"}}, {"@type": "Question", "name": "AIが最新のニュースや自社の情報を知らないことがあるのは、なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "モデルの知識は学習データの範囲で決まり、学習後に起きた出来事や社内だけの情報は含まれないためです。検索機能と組み合わせたサービスもありますが、原則として「知らなくて当然」という前提で使うのが安全です。"}}, {"@type": "Question", "name": "機密情報を生成AIに入力するときの注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "入力は「外部サービスへの送信」だという点です。サービスやプランによっては、入力内容が学習に使われる場合があります。未公表の決算情報や契約内容などは、利用するサービス・プランのデータの取り扱いを確認してから扱うのが線引きになります。"}}, {"@type": "Question", "name": "個人情報を生成AIに入力するとき、公的には何が求められていますか？", "acceptedAnswer": {"@type": "Answer", "text": "個人情報保護委員会の注意喚起では、（1）その個人情報の利用目的の範囲内であることを十分に確認すること、（2）入力した個人データが機械学習に利用されないこと等を十分に確認すること、が求められています。顧客情報を扱う場面の判断基準になります。"}}, {"@type": "Question", "name": "AIの回答に出てきた「出典」は、そのまま信じてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いけません。存在しない資料や論文を、出典らしく挙げることがあります。報告書などに引用する前に、実在するか、内容が一致するかを自分で確認するのが前提です。"}}, {"@type": "Question", "name": "AIに計算や集計を任せるときの注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文章生成AIは計算そのものが本業ではなく、桁の多い計算や集計で誤ることがあります。金額や数量は表計算ソフトなどで検算するのが安全です。「文章はAI、計算はツール、確認は人」という役割分担が判断の軸になります。"}}, {"@type": "Question", "name": "RAG（検索拡張生成）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "回答の前に社内文書などを検索し、見つけた情報をもとにAIが答える仕組みです。AIが知らない社内情報でも、資料に基づいて回答できます。精度は、検索対象の資料の整備具合に左右されます。"}}, {"@type": "Question", "name": "ファインチューニングとRAGの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ファインチューニングはモデルに追加学習を行う方法、RAGは都度資料を検索して渡す方法です。前者は手間と費用がかかるため、業務利用ではまずRAGで足りるかを検討するのが一般的です。導入相談で用語を取り違えないための知識です。"}}, {"@type": "Question", "name": "マルチモーダルとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文章に加えて、画像・音声・動画など複数の種類の情報を扱えることです。会議の録音から議事録を作る、写真を見せて質問する、といった使い方の前提になります。"}}, {"@type": "Question", "name": "AIエージェントとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "指示を受けて、情報収集やツールの操作など複数の手順を自律的に進めるAIの仕組みです。単発の質問応答と違いタスクの遂行を任せる形のため、任せる範囲と人の確認の置きどころを決めることが重要になります。"}}, {"@type": "Question", "name": "プロンプトに含めると、回答が安定しやすい要素は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "目的（何のための文章か）、前提（誰が・誰に・どんな状況か）、出力の形式（箇条書き・文字数・表形式など）です。指示の出し方の型として覚えておくと、どのAIサービスでも応用できます。"}}, {"@type": "Question", "name": "AIの要約を使うときの注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "要約の過程で、数値・日付・固有名詞が変わったり、重要な条件が落ちたりすることがあります。対外的に使う要約は、原文と突き合わせて要点を確認するのが前提です。"}}, {"@type": "Question", "name": "AIの翻訳を使うときの注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "自然な訳文でも、専門用語や固有名詞、否定のニュアンスを取り違えることがあります。契約や対外文書では、重要部分を原文と見比べる確認が必要です。"}}, {"@type": "Question", "name": "AI生成物の著作権で、仕事上まず押さえるべき点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文化庁の整理では、生成・利用の段階の侵害判断は通常の著作物と同じく「類似性」と「依拠性」で行われます。AIの生成物が既存の著作物に似ていれば侵害になり得るため、広告や公開資料に使う前に人の目で確認するのが線引きです。"}}, {"@type": "Question", "name": "AIが作った文章や画像は、自由に商用利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "一概には言えません。既存の著作物に似た生成物を使うと侵害の可能性があり、サービスごとの利用規約で条件が定められている場合もあります。商品や広告に使うものは、規約の確認と人のチェックを挟むのが安全です。"}}, {"@type": "Question", "name": "バイアスとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIの出力に現れる偏りのことです。学習データの偏りが、表現や判断の傾向として表れることがあります。採用や評価など人に関わる用途では、出力が偏っていないかを確認する視点が必要です。"}}, {"@type": "Question", "name": "ディープフェイクへの実務的な備えは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "本物らしく見える偽の音声・動画が作れるため、音声や映像だけを根拠に送金などの重要手続きを進めないことです。あらかじめ決めた別の連絡手段で確認する、という運用が防衛になります。"}}, {"@type": "Question", "name": "法人向けプランと無料プランで、データの取り扱いはどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般に、法人向けプランでは入力内容を学習に使わないことが規約で明記されるなど、データ保護の条件が手厚くなります。無料・個人向けでは学習に使われる設定の場合があります。「どのサービスか」だけでなく「どのプランか」で判断するのが要点です。"}}, {"@type": "Question", "name": "シャドーAIとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "会社の許可や管理を経ず、従業員が個人的にAIサービスを業務で使うことです。情報漏えいの経路になり得ます。使うなと締めるだけでなく、使えるサービスとルールを会社が用意する議論につながる言葉です。"}}, {"@type": "Question", "name": "ヒューマン・イン・ザ・ループとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIの処理や最終確認に人のチェックを組み込む運用の考え方です。対外文書は人が最終確認する、金額の大きい処理は人が承認する、といった形で設計します。AI活用の責任の所在を明確にするための知識です。"}}, {"@type": "Question", "name": "AIに任せやすい業務と、任せにくい業務の線引きはどう考えますか？", "acceptedAnswer": {"@type": "Answer", "text": "下書き・要約・言い換えなど、人が確認して直せる業務は任せやすく、対外的な最終判断、金額や権利義務に関わる確定、個人の評価などは人が担うのが原則です。間違えたときの影響の大きさで線を引くのが判断の軸です。"}}, {"@type": "Question", "name": "AIの回答が自信ありげでも、根拠として弱いのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIは「正しさ」ではなく「言葉の並びの自然さ」をもとに文章を作るため、自信のある語り口と正しさは一致しないためです。重要な事実は、AIの語り口ではなく元の資料で判断します。"}}, {"@type": "Question", "name": "議事録をAIで作るときの注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "録音や文字起こしには、発言者の氏名などの個人情報や、会議の機密情報が含まれます。使うサービスのデータの取り扱いと社内ルールを確認してから扱い、完成した議事録も発言の取り違えがないか人の確認を挟むのが前提です。"}}, {"@type": "Question", "name": "社内のAIガイドラインを確認すべき理由は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "使ってよいサービス、入力してよい情報の範囲、出力の確認方法は会社ごとに決められているためです。自分の判断が正しくても、会社のルールとずれていれば問題になります。迷ったときの拠りどころとして、まず有無を確認します。"}}, {"@type": "Question", "name": "AI活用で最終判断を人が行うべき理由は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIは判断の材料は出せても、結果の責任は負えないためです。対外発信や契約、金額の確定などは、人が内容を確認し判断したという形を残すことが、トラブル時の説明責任にもつながります。"}}, {"@type": "Question", "name": "システムプロンプトは、利用者の質問とどう役割が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "システムプロンプトは役割や形式、守るルールなど会話全体の前提を与える指示で、利用者の質問はその前提の上で処理されます。設定できる範囲はサービスやプランで異なります。"}}, {"@type": "Question", "name": "出力の形式をそろえたいとき、指示に例を添える方法を何と言いますか？", "acceptedAnswer": {"@type": "Answer", "text": "フューショットプロンプティングです。入力と出力の例をいくつか示してから頼むことで、形式や粒度がそろいやすくなります。"}}, {"@type": "Question", "name": "温度パラメータを低くすると、AIの出力はどうなる傾向がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "決定的で安定した回答になりやすくなります。正確さが求められる作業では低め、アイデア出しでは高め、といった使い分けが一般的です。"}}, {"@type": "Question", "name": "埋め込み（エンベディング）が、文書検索で役立つ理由は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文章を意味の近さを表す数値の並びに変換するため、キーワードが一致しなくても意味の近い文書を探せるからです。RAGの検索の土台にもなっています。"}}, {"@type": "Question", "name": "プロンプトインジェクションとは、どのような手口ですか？", "acceptedAnswer": {"@type": "Answer", "text": "入力の中に本来の指示を上書きする文を紛れ込ませ、AIに意図しない動作をさせる手口です。外部文書やWebページの文章に仕込まれる場合もあります。"}}, {"@type": "Question", "name": "AIのツール利用（関数呼び出し）で、業務連携時に大切な設計は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIが実行できる操作の範囲を限定し、重要な操作は人が確認する設計です。連携先の権限管理もあわせて考える必要があります。"}}, {"@type": "Question", "name": "構造化出力を使う利点と、注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "回答が決まった形式になるため、システムや表計算へ取り込みやすくなります。ただし形式がそろっても内容の正確さは別問題で、結果の確認は必要です。"}}, {"@type": "Question", "name": "会議の文字起こしを議事録に使う前に確認すべき点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "固有名詞や数字の誤変換がないかです。あわせて、録音の可否や音声データの取り扱いも事前に確認します。"}}, {"@type": "Question", "name": "画像生成AIを業務で使うとき、文章生成と共通する注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "実在の人物や既存作品に似た画像の扱いなど、著作権や肖像に関する確認です。指示文の具体性で結果が変わる点も押さえます。"}}, {"@type": "Question", "name": "入力内容がAIの学習に使われるかどうかは、どこで確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "利用するサービスの規約や管理設定です。扱いはプランや設定で異なるため、機密情報や個人情報を入れる前に社内ルールとも照らして確認します。"}}]}]</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ 実践ドリル</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ <span aria-current="page">実践ドリル</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">AI活用｜実践ドリル</p>
   <h1>生成AIの基礎知識 実践ドリル</h1>
@@ -276,7 +282,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

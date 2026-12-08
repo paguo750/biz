@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>お問い合わせ｜ビジぱぐ</title>
 <meta name="description" content="ビジぱぐ（biz.pug-o.jp）へのお問い合わせ方法のご案内です。記事内容の誤りのご指摘などは、ぱぐお公式LINEからお願いします。">
 <link rel="canonical" href="https://biz.pug-o.jp/contact/">
@@ -12,6 +13,9 @@
 <meta property="og:description" content="ビジぱぐ（biz.pug-o.jp）へのお問い合わせ方法のご案内です。記事内容の誤りのご指摘などは、ぱぐお公式LINEからお願いします。">
 <meta property="og:url" content="https://biz.pug-o.jp/contact/">
 <meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
 <link rel="stylesheet" href="/style.css">
@@ -24,14 +28,16 @@
   gtag('js', new Date());
   gtag('config', 'G-669BYPTSKL');
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "お問い合わせ"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -41,7 +47,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
 
 <section class="hub-head">
@@ -68,11 +74,20 @@
   <p style="margin-top:24px; font-size:0.9rem">運営：ビジぱぐ</p>
 </section>
 
+<section>
+  <h2>ご連絡の際に書いていただきたいこと</h2>
+  <ul>
+    <li>対象ページのURL（アドレスバーに表示されているもの）</li>
+    <li>気になった箇所の引用と、正しいと考える内容</li>
+    <li>根拠となる公的資料があれば、その名前（官公庁の公表資料・法令名など）</li>
+  </ul>
+  <p>税制・社会保険・労働関係の制度は改正が多く、適用は個別事情で変わります。当サイトの記事は一般的な知識の整理であり、個別の申告・手続き・経営判断の代わりにはなりません。サイトの成り立ちは「<a href="/about/">ビジぱぐについて</a>」、学習の進め方はトップのカテゴリ一覧からご覧いただけます。</p>
+</section>
 </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

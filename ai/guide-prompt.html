@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>プロンプトの基本の型｜書き方の要素と例文の早見表｜ビジぱぐ</title>
 <meta name="description" content="生成AIへの指示（プロンプト）の基本の型を解説。目的・前提・出力形式など「良い指示」の要素と、下書き・要約・言い換えなど用途別の型8種を、例文つきの早見表で紹介します。どのAIサービスでも使える考え方です。">
 <link rel="canonical" href="https://biz.pug-o.jp/ai/guide-prompt.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="プロンプトの基本の型｜書き方の要素と例文の早見表｜ビジぱぐ">
 <meta property="og:description" content="生成AIへの指示（プロンプト）の基本の型を解説。目的・前提・出力形式など「良い指示」の要素と、下書き・要約・言い換えなど用途別の型8種を、例文つきの早見表で紹介します。どのAIサービスでも使える考え方です。">
 <meta property="og:url" content="https://biz.pug-o.jp/ai/guide-prompt.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="プロンプトの基本の型｜書き方の要素と例文の早見表｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-ai.png">
+<meta name="twitter:image:alt" content="プロンプトの基本の型｜書き方の要素と例文の早見表｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "AI活用", "item": "https://biz.pug-o.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "プロンプトの基本の型"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ プロンプトの基本の型</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/ai/">AI活用</a> ＞ <span aria-current="page">プロンプトの基本の型</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">AI活用｜解説</p>
   <h1>プロンプトの基本の型</h1>
@@ -74,7 +80,7 @@
   <h2>型の早見表</h2>
   <p>用途別の型を、例文つきで一覧にしました。そのままの形で、自分の業務の言葉に置き換えて使えます。</p>
 <table class="data-table">
-<thead><tr><th>型</th><th>使いどころ</th><th>例文</th></tr></thead>
+<thead><tr><th scope="col">型</th><th scope="col">使いどころ</th><th scope="col">例文</th></tr></thead>
 <tbody>
 <tr><td class="keys">下書き型</td><td>メールや案内文のたたき台がほしいとき</td><td>取引先への納期変更のお詫びメールの下書きを作ってください。丁寧なビジネス文で、理由は部品の入荷遅れ、代替案として○日納品を提示する形でお願いします。</td></tr>
 <tr><td class="keys">要約型</td><td>長い資料や議事録の要点をつかむとき</td><td>次の文章を、要点3つに箇条書きで要約してください。数値と日付は変えずに残してください。</td></tr>
@@ -114,7 +120,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

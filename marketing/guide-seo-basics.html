@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>SEOの基礎｜検索エンジンの仕組みと、ページ作りの基本｜ビジぱぐ</title>
 <meta name="description" content="SEOの基礎を解説します。クロール・インデックス登録・検索結果表示という検索エンジンの仕組み、ユーザーの探しものに合うコンテンツを作るという基本、サイトの整理とページ改善の進め方まで、Googleの公式ガイドに基づいて整理しました。">
 <link rel="canonical" href="https://biz.pug-o.jp/marketing/guide-seo-basics.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="SEOの基礎｜検索エンジンの仕組みと、ページ作りの基本｜ビジぱぐ">
 <meta property="og:description" content="SEOの基礎を解説します。クロール・インデックス登録・検索結果表示という検索エンジンの仕組み、ユーザーの探しものに合うコンテンツを作るという基本、サイトの整理とページ改善の進め方まで、Googleの公式ガイドに基づいて整理しました。">
 <meta property="og:url" content="https://biz.pug-o.jp/marketing/guide-seo-basics.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-marketing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SEOの基礎｜検索エンジンの仕組みと、ページ作りの基本｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-marketing.png">
+<meta name="twitter:image:alt" content="SEOの基礎｜検索エンジンの仕組みと、ページ作りの基本｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "マーケティング基礎", "item": "https://biz.pug-o.jp/marketing/"}, {"@type": "ListItem", "position": 3, "name": "SEOの基礎"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/marketing/">マーケティング基礎</a> ＞ SEOの基礎</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/marketing/">マーケティング基礎</a> ＞ <span aria-current="page">SEOの基礎</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">マーケティング基礎｜実務ガイド</p>
   <h1>SEOの基礎</h1>
@@ -125,7 +131,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

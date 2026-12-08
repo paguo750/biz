@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>ピボットテーブルの値フィールド設定｜集計方法の変更と割合・累計などの計算の種類｜ビジぱぐ</title>
 <meta name="description" content="ピボットテーブルの「値フィールドの設定」を使いこなすためのガイドです。合計・個数・平均などの集計方法の選び方と、総計に対する割合・累計・差分といった「計算の種類」の使い方を、実務パターンで整理しました。">
 <link rel="canonical" href="https://biz.pug-o.jp/excel/guide-pivot-value-patterns.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="ピボットテーブルの値フィールド設定｜集計方法の変更と割合・累計などの計算の種類｜ビジぱぐ">
 <meta property="og:description" content="ピボットテーブルの「値フィールドの設定」を使いこなすためのガイドです。合計・個数・平均などの集計方法の選び方と、総計に対する割合・累計・差分といった「計算の種類」の使い方を、実務パターンで整理しました。">
 <meta property="og:url" content="https://biz.pug-o.jp/excel/guide-pivot-value-patterns.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ピボットテーブルの値フィールド設定｜集計方法の変更と割合・累計などの計算の種類｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
+<meta name="twitter:image:alt" content="ピボットテーブルの値フィールド設定｜集計方法の変更と割合・累計などの計算の種類｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "ピボットテーブルの値フィールド設定（集計方法・計算の種類）"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ ピボットテーブルの値フィールド設定（集計方法・計算の種類）</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ <span aria-current="page">ピボットテーブルの値フィールド設定（集計方法・計算の種類）</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
   <h1>ピボットテーブルの値フィールド設定（集計方法・計算の種類）</h1>
@@ -137,7 +143,7 @@
       <li><a href="/excel/drill.html">Excelショートカットキー 実践ドリル</a></li>
       <li><a href="/excel/guide-xlookup.html">解説：XLOOKUP関数の使い方</a></li>
       <li><a href="/excel/guide-pivot.html">解説：ピボットテーブルの作り方</a></li>
-      <li><a href="/excel/guide-joken.html">解説：条件付き書式の使い方</a></li>
+      <li><a href="/excel/guide-joken.html">解説：条件付き書式の基本手順（入門）</a></li>
       <li><a href="/excel/guide-vlookup.html">解説：VLOOKUP関数の使い方</a></li>
       <li><a href="/excel/guide-graph.html">解説：グラフの作り方</a></li>
       <li><a href="/excel/guide-conditional-formatting.html">解説：条件付き書式の使い方</a></li>
@@ -171,7 +177,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

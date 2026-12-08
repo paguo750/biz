@@ -3,17 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>条件付き書式の使い方｜セルの値で色を変える基本ルールと注意点｜ビジぱぐ</title>
+<meta name="theme-color" content="#26292d">
+<title>条件付き書式の基本手順（入門）｜セルの値で色を変える最初のルール｜ビジぱぐ</title>
 <meta name="description" content="条件付き書式の基本を解説します。セルの値に応じて自動で色を変える仕組み、セルの強調表示ルールの手順、データ バーやカラー スケールなどのルールの種類、ルールの管理と優先順位、使うときの注意点まで整理しました。">
 <link rel="canonical" href="https://biz.pug-o.jp/excel/guide-joken.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ビジぱぐ">
-<meta property="og:title" content="条件付き書式の使い方｜セルの値で色を変える基本ルールと注意点｜ビジぱぐ">
+<meta property="og:title" content="条件付き書式の基本手順（入門）｜セルの値で色を変える最初のルール｜ビジぱぐ">
 <meta property="og:description" content="条件付き書式の基本を解説します。セルの値に応じて自動で色を変える仕組み、セルの強調表示ルールの手順、データ バーやカラー スケールなどのルールの種類、ルールの管理と優先順位、使うときの注意点まで整理しました。">
 <meta property="og:url" content="https://biz.pug-o.jp/excel/guide-joken.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="条件付き書式の基本手順（入門）｜セルの値で色を変える最初のルール｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
+<meta name="twitter:image:alt" content="条件付き書式の基本手順（入門）｜セルの値で色を変える最初のルール｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -25,15 +30,16 @@
   gtag('js', new Date());
   gtag('config', 'G-669BYPTSKL');
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "条件付き書式の使い方"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "条件付き書式の基本手順（入門）"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,12 +48,12 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ 条件付き書式の使い方</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/excel/">Excel・業務効率化</a> ＞ <span aria-current="page">条件付き書式の基本手順（入門）</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">Excel・業務効率化｜使い方ガイド</p>
-  <h1>条件付き書式の使い方</h1>
+  <h1>条件付き書式の基本手順（入門）</h1>
   <p class="lead">条件付き書式は、セルの値が条件に合ったときだけ、色やアイコンなどの書式を自動で変える機能です。「目標を超えた売上だけ目立たせたい」「期限を過ぎた行に気づきたい」といった確認作業を、目視の読み取りから自動の色分けに変えられます。</p>
 </section>
 <section>
@@ -153,7 +159,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>

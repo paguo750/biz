@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
 <title>ファネルの設計と見方｜段階ごとの転換率と、詰まりの見つけ方｜ビジぱぐ</title>
 <meta name="description" content="ファネル（購買プロセス）の設計と見方を解説します。段階の定義の決め方、各段階で見る指標、転換率の計算の型、数字の詰まりから直す場所を特定する進め方まで整理しました。特定のツールの推奨は行いません。">
 <link rel="canonical" href="https://biz.pug-o.jp/marketing/guide-funnel.html">
@@ -11,9 +12,13 @@
 <meta property="og:title" content="ファネルの設計と見方｜段階ごとの転換率と、詰まりの見つけ方｜ビジぱぐ">
 <meta property="og:description" content="ファネル（購買プロセス）の設計と見方を解説します。段階の定義の決め方、各段階で見る指標、転換率の計算の型、数字の詰まりから直す場所を特定する進め方まで整理しました。特定のツールの推奨は行いません。">
 <meta property="og:url" content="https://biz.pug-o.jp/marketing/guide-funnel.html">
-<meta property="og:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-marketing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ファネルの設計と見方｜段階ごとの転換率と、詰まりの見つけ方｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp.png">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-marketing.png">
+<meta name="twitter:image:alt" content="ファネルの設計と見方｜段階ごとの転換率と、詰まりの見つけ方｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -28,12 +33,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "マーケティング基礎", "item": "https://biz.pug-o.jp/marketing/"}, {"@type": "ListItem", "position": 3, "name": "ファネル（購買プロセス）の設計と見方"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
       <span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="サイト内メニュー">
       <a href="/">トップ</a>
       <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
       <a href="/news/">ビジネスニュース</a>
@@ -42,9 +48,9 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap">
-<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/marketing/">マーケティング基礎</a> ＞ ファネル（購買プロセス）の設計と見方</p>
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/marketing/">マーケティング基礎</a> ＞ <span aria-current="page">ファネル（購買プロセス）の設計と見方</span></nav>
 <section class="hub-head">
   <p class="hub-eyebrow">マーケティング基礎｜実務ガイド</p>
   <h1>ファネル（購買プロセス）の設計と見方</h1>
@@ -131,7 +137,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="/about/">ビジぱぐについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
       <a href="/contact/">お問い合わせ</a>
