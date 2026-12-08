@@ -223,6 +223,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       <div class="wb-nav-row wb-nav-row3">
         <label><input type="checkbox" id="wb-unlearned"> 未習得のみ</label>
         <label><input type="checkbox" id="wb-shuffle-check"> シャッフル</label>
+        <label><input type="checkbox" id="wb-reverse"> 裏表逆転</label>
         <button type="button" id="wb-prev">← 前へ</button>
         <button type="button" id="wb-next">次へ →</button>
       </div>
@@ -1002,8 +1003,9 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     flipped = false;
     $('wb-study-count').textContent = (studyPos + 1) + ' / ' + deck.length + ' 枚';
     $('wb-flash-set').textContent = info.set.title;
-    $('wb-flash-front').textContent = info.card.f;
-    $('wb-flash-back').textContent = info.card.b;
+    var rev = $('wb-reverse') && $('wb-reverse').checked;
+    $('wb-flash-front').textContent = rev ? info.card.b : info.card.f;
+    $('wb-flash-back').textContent = rev ? info.card.f : info.card.b;
     $('wb-flash-back').style.display = 'none';
     $('wb-flash-front').style.display = 'block';
     $('wb-flash-hint').style.display = 'block';
@@ -1168,6 +1170,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     $('wb-study-main').style.display = '';
     showCard();
   });
+  var reverseCheck = $('wb-reverse');
+  if (reverseCheck) reverseCheck.addEventListener('change', function () { showCard(); });
   var shuffleCheck = $('wb-shuffle-check');
   if (shuffleCheck) shuffleCheck.addEventListener('change', function () {
     studyShuffle = shuffleCheck.checked;
