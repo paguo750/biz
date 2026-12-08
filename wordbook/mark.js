@@ -40,6 +40,7 @@
     '.wbk-bulk-msg button{margin-left:8px;padding:2px 10px;font-weight:400}';
   document.head.appendChild(style);
 
+  var bulkPaint = null;
   var wrap = document.querySelector('.term-cards');
   if (wrap && wrap.parentNode) {
     var p = document.createElement('p');
@@ -66,7 +67,6 @@
     starBtns.forEach(function (pair) { paint(pair[0], pair[1]); });
     if (bulkPaint) bulkPaint();
   }
-  var bulkPaint = null;
   function addBulkButton(anchor) {
     var wrap2 = document.createElement('p');
     wrap2.className = 'wbk-bulk';
