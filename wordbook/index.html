@@ -152,6 +152,18 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 @media (max-height:520px){
 #wb-study-main.wb-pseudo-fs .wb-study-nav button#wb-explain,#wb-study-main:fullscreen .wb-study-nav button#wb-explain{padding:9px 26px;font-size:1.02rem}
 }
+
+/* wb-tidy-20261212 */
+.wb-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.wb-tabs button,.wb-tabs a{flex:0 0 auto;white-space:nowrap}
+.wb-fold{border:1px solid #cfd8e3;border-radius:14px;padding:12px 14px;margin:14px 0;background:#f4f8fc;color:#1c2b36}
+.wb-fold>summary{cursor:pointer;font-weight:800;list-style:none}
+.wb-fold>summary::-webkit-details-marker{display:none}
+.wb-fold>summary::after{content:" ＋開く";font-size:.82rem;color:#5a6b78}
+.wb-fold[open]>summary::after{content:" −閉じる"}
+@media (prefers-color-scheme:dark){.wb-fold{background:#1a242e;color:#e8f1f7;border-color:#33475a}.wb-fold>summary::after{color:#9db4c4}}
+@media (min-width:900px){.wb-fold{padding:14px 18px}}
+
 .wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
 .wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.35rem;border-radius:14px;padding:24px 12px;margin:14px 0 8px;text-decoration:none;box-shadow:0 2px 5px rgba(0,0,0,.12),0 12px 26px rgba(0,0,0,.12)}
@@ -185,6 +197,12 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 .wb-ik-btn-cost{font-weight:700;white-space:nowrap}
 .wb-ik-log{margin:6px 0;padding-left:1.2em;font-size:.9rem}
 
+/* wb-tidy-tweak-20261212 */
+@media (max-width:560px){
+  .wb-duo a{padding:10px 8px;font-size:.92rem}
+  .wb-duo a small{font-size:.72rem}
+  h1{margin:8px 0}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "自作単語帳"}]}</script>
 </head>
@@ -261,10 +279,13 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   <p id="wb-study-empty" style="display:none">単語帳にカードがありません。先に「カードを追加」で★を付けてください。<br><button type="button" class="wb-star on" id="wb-empty-add" style="padding:10px 18px;margin-top:10px">カードを追加する</button></p>
 </section>
 
+<!-- wb-tidy-20261212 -->
+<details class="wb-fold"><summary>📊 学習の記録・今日のミッション</summary>
 <p>このサイトの単語カード（全11セット・480枚）の中から、自分に必要なカードに★を付けて集める、自分専用の単語帳です。並び順は自由に変えられ、フラッシュカード形式で繰り返し学習できます。使い方は<a href="/wordbook/about/">自作単語帳について</a>にもまとめています。</p>
 <div class="wb-status" id="wb-status">読み込み中…</div>
 <div class="wb-mission" id="wb-mission" style="display:none"></div>
 <div class="wb-error" id="wb-error" style="display:none">単語カードのデータを読み込めませんでした。通信環境を確認して、このページを再読み込みしてください。</div>
+</details>
 
 <section id="view-add" style="display:none">
   <h2>カードを追加する</h2>
