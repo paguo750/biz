@@ -144,6 +144,14 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 #wb-study-main.wb-pseudo-fs .wb-flash-front,#wb-study-main:fullscreen .wb-flash-front{font-size:1.5rem}
 #wb-study-main.wb-pseudo-fs .wb-flash-back,#wb-study-main:fullscreen .wb-flash-back{font-size:1.15rem}
 @media (prefers-color-scheme:dark){#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{background:#211e1a;color:#f0ebe2}#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{color:#b8b0a2}}
+/* 全画面チェック一列＋解説拡大 2026-12-12 */
+#wb-study-main.wb-pseudo-fs .wb-nav-row3,#wb-study-main:fullscreen .wb-nav-row3{flex-wrap:nowrap;gap:6px}
+#wb-study-main.wb-pseudo-fs .wb-nav-row3 label,#wb-study-main:fullscreen .wb-nav-row3 label{flex:1 1 0;justify-content:center;padding:8px 2px;font-size:.92rem;gap:4px;white-space:nowrap}
+#wb-study-main.wb-pseudo-fs .wb-nav-row3 input[type="checkbox"],#wb-study-main:fullscreen .wb-nav-row3 input[type="checkbox"]{width:18px;height:18px;flex:none}
+#wb-study-main.wb-pseudo-fs .wb-study-nav button#wb-explain,#wb-study-main:fullscreen .wb-study-nav button#wb-explain{padding:17px 38px;font-size:1.18rem}
+@media (max-height:520px){
+#wb-study-main.wb-pseudo-fs .wb-study-nav button#wb-explain,#wb-study-main:fullscreen .wb-study-nav button#wb-explain{padding:9px 26px;font-size:1.02rem}
+}
 .wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
 .wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.35rem;border-radius:14px;padding:24px 12px;margin:14px 0 8px;text-decoration:none;box-shadow:0 2px 5px rgba(0,0,0,.12),0 12px 26px rgba(0,0,0,.12)}
