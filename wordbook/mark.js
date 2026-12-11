@@ -54,7 +54,7 @@
   function paint(btn, ref) {
     var s = load();
     var on = s.marks.indexOf(ref) >= 0;
-    btn.textContent = on ? '★ 単語帳に入っています' : '☆ 自作単語帳に入れる';
+    btn.textContent = on ? '★ 入っています' : '☆ 単語帳に入れる';
     btn.classList.toggle('on', on);
   }
 
