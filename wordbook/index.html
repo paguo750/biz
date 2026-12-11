@@ -44,6 +44,13 @@
 .wb-cardrow .wb-known-badge{font-size:.75rem;color:#2e7d4f;border:1px solid #2e7d4f;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .wb-star{padding:5px 11px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem;white-space:nowrap}
 .wb-star.on{background:var(--navy);color:#fff}
+.wb-guide{background:#eef6fb;color:#1c2b36;border:2px solid var(--navy);border-radius:14px;padding:12px 16px;margin:12px 0}
+.wb-guide b{color:var(--navy)}
+.wb-guide ol{margin:6px 0 0;padding-left:1.4em}
+.wb-guide li{margin:3px 0}
+.wb-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:12px 22px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;max-width:92vw;text-align:center}
+.wb-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 .wb-move{padding:5px 9px;border-radius:8px;border:1px solid #c6cbd0;background:#fff;color:var(--navy-dark);cursor:pointer}
 .wb-move:disabled{opacity:.35;cursor:default}
 .wb-bulk{margin:8px 0}
@@ -190,7 +197,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <div class="wb-tabs" role="tablist">
   <button type="button" id="tab-study" class="on">学習する</button>
   <button type="button" id="tab-book">わたしの単語帳</button>
-  <button type="button" id="tab-add">カードを追加</button>
+  <button type="button" id="tab-add">＋ カードを追加</button>
   <button type="button" id="tab-game">育成ゲーム</button>
   <button type="button" id="tab-data">データ・あいことば</button>
 </div>
@@ -209,7 +216,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       <p class="wb-flash-set" id="wb-flash-set"></p>
       <p class="wb-flash-front" id="wb-flash-front"></p>
       <p class="wb-flash-back" id="wb-flash-back" style="display:none"></p>
-      <button type="button" class="wb-corner wb-corner-bookmark" id="wb-bookmark" aria-label="自作単語帳に入れる">☆（自作単語帳に入れる）</button>
+      <button type="button" class="wb-corner wb-corner-bookmark" id="wb-bookmark" aria-label="自作単語帳に入れる">☆ 単語帳に入れる</button>
       <p class="wb-flash-hint" id="wb-flash-hint">カードを押すと答えが出ます。もう一度押すと表に戻ります（何度でも行き来できます）</p>
     </div>
     <input type="range" id="wb-seek" class="wb-seek" min="1" max="1" value="1" step="1" aria-label="カードの位置を移動">
@@ -776,8 +783,16 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
   }
   function paintStar(btn, ref) {
     var on = state.marks.indexOf(ref) >= 0;
-    btn.textContent = on ? '★ 入っている' : '☆ 入れる';
+    btn.textContent = on ? '★ 入っています' : '☆ 単語帳に入れる';
     btn.classList.toggle('on', on);
+  }
+  var wbToastTimer = null;
+  function wbToast(text){
+    var t = document.getElementById("wb-toast");
+    if (!t) { t = document.createElement("div"); t.id = "wb-toast"; t.className = "wb-toast"; t.setAttribute("aria-live","polite"); document.body.appendChild(t); }
+    t.textContent = text; t.classList.add("show");
+    clearTimeout(wbToastTimer);
+    wbToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
   }
   function toggleMark(ref) {
     var i = state.marks.indexOf(ref);
@@ -792,6 +807,8 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     }
     save();
     renderStatus();
+    wbToast(i >= 0 ? '単語帳から外しました（合計' + state.marks.length + '枚）'
+                   : '★ 単語帳に追加しました（合計' + state.marks.length + '枚）');
   }
 
   /* ---------- book view ---------- */
@@ -1145,7 +1162,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
     exBtn.onclick = anchor ? function () { window.open(anchor.charAt(0) === '/' ? anchor : base + '#' + anchor, '_blank', 'noopener'); } : null;
     var bm = $('wb-bookmark');
     if (bm) {
-      bm.textContent = on ? '★（自作単語帳から外す）' : '☆（自作単語帳に入れる）';
+      bm.textContent = on ? '★ 入っています（外す）' : '☆ 単語帳に入れる';
       bm.classList.toggle('on', !!on);
       bm.setAttribute('aria-pressed', on ? 'true' : 'false');
       bm.setAttribute('aria-label', on ? '自作単語帳に入っています。タップで外す' : '自作単語帳に入れる');
