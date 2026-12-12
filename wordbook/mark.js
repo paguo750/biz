@@ -14,6 +14,18 @@
 
   var setId = location.pathname.replace(/^\//, '').replace(/\.html$/, '');
 
+  /* 計測（2026-12-13）: 資格 mark.js と同形。全イベントに
+     site/host/page_path/set_id を付ける。保存データには触れない。 */
+  function gaFs(name, extra) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var p = { site: location.hostname, host: location.hostname,
+                page_path: location.pathname, set_id: setId };
+      if (extra) for (var k in extra) p[k] = extra[k];
+      window.gtag('event', name, p);
+    } catch (e) { /* ignore */ }
+  }
+
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
@@ -44,7 +56,13 @@
     '.wbk-bulk .wbk-bulk-remove{margin-left:8px}' +
     '.wbk-bulk-msg{display:block;margin-top:6px;font-size:.9rem}' +
     '.wbk-bulk-msg button{margin-left:8px;padding:2px 10px;font-weight:400}' +
-    '.wbk-bulk button.wbk-armed{background:#fdf6e3;color:#7a5b12;border-color:#d9a441}';
+    '.wbk-bulk button.wbk-armed{background:#fdf6e3;color:#7a5b12;border-color:#d9a441}' +
+    '.wbk-fs{margin-top:8px}' +
+    'html.wbk-fs-lock{overflow:hidden}' +
+    '.term-cards.wbk-pseudo-fs{position:fixed;top:0;left:0;right:0;bottom:0;height:100dvh;z-index:9999;margin:0;overflow:auto;background:#fdfbf7;color:#26292d;padding:56px 12px 24px;box-sizing:border-box}' +
+    '.term-cards:fullscreen{margin:0;overflow:auto;background:#fdfbf7;color:#26292d;padding:56px 12px 24px;box-sizing:border-box}' +
+    '.wbk-exit{display:none;position:fixed;top:12px;left:12px;z-index:10000;padding:10px 16px;border-radius:999px;border:1px solid #3a3f44;background:#fff;color:#26292d;font-weight:700;cursor:pointer}' +
+    '.term-cards.wbk-pseudo-fs .wbk-exit,.term-cards:fullscreen .wbk-exit{display:block}';
   document.head.appendChild(style);
 
   var bulkPaint = null;
@@ -61,6 +79,55 @@
       + (drillMap[setId] ? '／<a href="' + drillMap[setId] + '">実践ドリル（一問一答）で試す →</a>' : '');
     wrap.parentNode.insertBefore(p, wrap);
     addBulkButton(p);
+    /* 全画面で読む（資格カード頁と同形の計測つき、2026-12-13）。
+       開始=wordbook_fullscreen / 終了=wordbook_fullscreen_exit（duration_sec）。
+       終了は左上の「元の画面に戻す」。対応環境は Fullscreen API、
+       iOS Safari 等は疑似全画面。 */
+    var fsBtn = document.createElement('button');
+    fsBtn.type = 'button';
+    fsBtn.className = 'wbk-toggle wbk-fs';
+    fsBtn.id = 'wbk-fullscreen';
+    fsBtn.textContent = '⛶ 全画面で読む';
+    p.appendChild(fsBtn);
+    var exitBtn = document.createElement('button');
+    exitBtn.type = 'button';
+    exitBtn.className = 'wbk-exit';
+    exitBtn.id = 'wbk-exit';
+    exitBtn.textContent = '← 元の画面に戻す';
+    wrap.appendChild(exitBtn);
+    var fsWasActive = false, fsStartedAt = 0;
+    function fsActive() {
+      return !!(document.fullscreenElement || wrap.classList.contains('wbk-pseudo-fs'));
+    }
+    function fsPaint() {
+      var lock = fsActive();
+      if (lock && !fsWasActive) {
+        fsStartedAt = Date.now();
+        gaFs('wordbook_fullscreen', { total: cardEls.length });
+      } else if (!lock && fsWasActive) {
+        gaFs('wordbook_fullscreen_exit',
+             { duration_sec: fsStartedAt ? Math.round((Date.now() - fsStartedAt) / 1000) : 0,
+               total: cardEls.length });
+        fsStartedAt = 0;
+      }
+      fsWasActive = lock;
+      document.documentElement.classList.toggle('wbk-fs-lock', lock);
+    }
+    function toggleFs() {
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (wrap.classList.contains('wbk-pseudo-fs')) {
+        wrap.classList.remove('wbk-pseudo-fs'); fsPaint(); return;
+      }
+      if (wrap.requestFullscreen) {
+        var pr = wrap.requestFullscreen();
+        if (pr && pr.catch) pr.catch(function () {
+          wrap.classList.add('wbk-pseudo-fs'); fsPaint();
+        });
+      } else { wrap.classList.add('wbk-pseudo-fs'); fsPaint(); }
+    }
+    fsBtn.addEventListener('click', toggleFs);
+    exitBtn.addEventListener('click', toggleFs);
+    document.addEventListener('fullscreenchange', fsPaint);
   }
 
   function paint(btn, ref) {
@@ -145,6 +212,7 @@
       if (armAdd !== missing.length) { arm('add', missing.length); return; }
       disarm();
       missing.forEach(function (r) { s.marks.push(r); });
+      gaFs('wordbook_create', { source: 'card_page_bulk', total: s.marks.length });
       afterBulk(s, missing.length + '枚追加しました（単語帳は合計' + s.marks.length + '枚）', function (s2) {
         s2.marks = s2.marks.filter(function (r) { return missing.indexOf(r) < 0; });
       });
@@ -157,6 +225,7 @@
       if (armRm !== present.length) { arm('remove', present.length); return; }
       disarm();
       s.marks = s.marks.filter(function (r) { return present.indexOf(r) < 0; });
+      gaFs('wordbook_bulk_remove', { source: 'card_page_bulk', total: present.length });
       afterBulk(s, present.length + '枚外しました（単語帳は合計' + s.marks.length + '枚）', function (s2) {
         present.forEach(function (r) { if (s2.marks.indexOf(r) < 0) s2.marks.push(r); });
       });
@@ -178,7 +247,10 @@
     btn.addEventListener('click', function () {
       var s = load();
       var idx = s.marks.indexOf(ref);
-      if (idx >= 0) { s.marks.splice(idx, 1); } else { s.marks.push(ref); }
+      if (idx >= 0) { s.marks.splice(idx, 1); } else {
+        s.marks.push(ref);
+        gaFs('wordbook_create', { source: 'card_page', total: s.marks.length });
+      }
       save(s);
       paint(btn, ref);
       if (bulkPaint) bulkPaint();
