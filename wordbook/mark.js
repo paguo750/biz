@@ -22,6 +22,12 @@
     return { v: 1, marks: [], known: [], rewarded: [], coins: 0, flipDaily: null, bookmark: { pos: 0 }, studyDays: [], streakPaid: {}, mission: null, dayStats: null, conquered: [], ikusei: null };
   }
   function save(s) {
+    /* 複数単語帳（2026-12-12）: 使用中の単語帳へ marks を同期する */
+    if (Array.isArray(s.books) && s.books.length) {
+      var active = null;
+      s.books.forEach(function (b) { if (b.id === s.activeBookId) active = b; });
+      if (active) active.marks = s.marks.slice();
+    }
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage unavailable */ }
   }
 
@@ -46,7 +52,13 @@
   if (wrap && wrap.parentNode) {
     var p = document.createElement('p');
     p.className = 'wbk-open';
-    p.innerHTML = '<a href="/wordbook/">📖 自作単語帳を開く</a>（★を付けたカードだけを集めた、自分の単語帳です）';
+    var drillMap = { 'excel/practice-cards': '/excel/practice-drill.html',
+      'ai/cards': '/ai/drill.html', 'terms/cards': '/terms/drill.html',
+      'management/cards': '/management/drill.html', 'manners/cards': '/manners/drill.html',
+      'tenshoku/cards': '/tenshoku/drill.html', 'marketing/cards': '/marketing/drill.html',
+      'accounting/cards': '/accounting/drill.html', 'finance/cards': '/finance/drill.html' };
+    p.innerHTML = '<a href="/wordbook/?set=' + setId + '">📖 自作単語帳を開く</a>（覚えたいカードの「☆ 単語帳に入れる」を押すと★に変わって追加完了。★を付けたカードだけを集めた、自分の単語帳です）'
+      + (drillMap[setId] ? '／<a href="' + drillMap[setId] + '">実践ドリル（一問一答）で試す →</a>' : '');
     wrap.parentNode.insertBefore(p, wrap);
     addBulkButton(p);
   }

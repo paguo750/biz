@@ -180,20 +180,20 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 /* 二本柱・切り替えバー（受験サイトと同じ形 2026-12-08） */
 body{padding-bottom:150px}
 .wb-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.wb-duo a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px 10px;font-weight:800;font-size:1.05rem;background:#fff;color:#412a68;border:2px solid #5b3a8e}
-.wb-duo a small{display:block;font-weight:700;font-size:.82rem;color:#6b5a8a;margin-top:4px}
-.wb-duo a.on{background:#5b3a8e;color:#fff}.wb-duo a.on small{color:#e4dcf5}
-.wb-game-cta{display:block;text-align:center;text-decoration:none;background:#412a68;color:#fff;border-radius:14px;padding:18px 12px;font-size:1.2rem;font-weight:800;margin:16px 0 6px}
+.wb-duo a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px 10px;font-weight:800;font-size:1.05rem;background:#fff;color:#26292d;border:2px solid #3a3f44}
+.wb-duo a small{display:block;font-weight:700;font-size:.82rem;color:#5f6b76;margin-top:4px}
+.wb-duo a.on{background:#3a3f44;color:#fff}.wb-duo a.on small{color:#eef0f2}
+.wb-game-cta{display:block;text-align:center;text-decoration:none;background:#26292d;color:#fff;border-radius:14px;padding:18px 12px;font-size:1.2rem;font-weight:800;margin:16px 0 6px}
 .wb-game-cta-note{text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 12px}
-.switchbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;color:#26231f;border-top:2px solid #5b3a8e;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(65,42,104,.18)}
+.switchbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;color:#26231f;border-top:2px solid #3a3f44;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(65,42,104,.18)}
 .switchbar-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.switchbar .coin-line{grid-column:1/-1;text-align:center;font-weight:900;color:#412a68}
-.switchbar .coin-line small{font-weight:700;color:#6b5a8a}
-.switchbar a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;padding:13px 8px;font-weight:800;background:#fff;color:#412a68;border:2px solid #5b3a8e}
-.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}
+.switchbar .coin-line{grid-column:1/-1;text-align:center;font-weight:900;color:#26292d}
+.switchbar .coin-line small{font-weight:700;color:#5f6b76}
+.switchbar a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;padding:13px 8px;font-weight:800;background:#fff;color:#26292d;border:2px solid #3a3f44}
+.switchbar a[aria-current="page"]{background:#3a3f44;color:#fff}
 .wb-tabs a{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:.95rem;text-decoration:none}
 button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-color:#d9a441!important}
-@media (prefers-color-scheme:dark){.switchbar{background:#1d1826;color:#f0ebe2}.switchbar .coin-line{color:#d9c8ff}.switchbar .coin-line small{color:#b8a8d9}.switchbar a{background:#2a2138;color:#d9c8ff}.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}.wb-duo a{background:#2a2138;color:#e4dcf5}.wb-duo a small{color:#b8a8d9}.wb-duo a.on{background:#5b3a8e;color:#fff}}
+@media (prefers-color-scheme:dark){.switchbar{background:#1b1e21;color:#f0ebe2}.switchbar .coin-line{color:#eef0f2}.switchbar .coin-line small{color:#b8a8d9}.switchbar a{background:#2c3136;color:#eef0f2}.switchbar a[aria-current="page"]{background:#3a3f44;color:#fff}.wb-duo a{background:#2c3136;color:#eef0f2}.wb-duo a small{color:#b8a8d9}.wb-duo a.on{background:#3a3f44;color:#fff}}
 /* wb-tidy-tweak-20261212 */
 @media (max-width:560px){
   .wb-duo a{padding:10px 8px;font-size:.92rem}
@@ -220,13 +220,74 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 .wb-ik-btn-cost{font-weight:700;white-space:nowrap}
 .wb-ik-log{margin:6px 0;padding-left:1.2em;font-size:.9rem}
 
+
+/* 学習ダッシュボード・状態・復習・複数単語帳（2026-12-12、受験から翻案）
+   固定の明るい背景には必ず濃い文字色を付ける（ダークモード対策） */
+.wb-mode-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.wb-mode-row button{padding:9px 14px;border-radius:999px;border:1px solid #3a3f44;background:#fff;color:#26292d;cursor:pointer;font-size:.95rem;font-weight:700}
+.wb-mode-row button[aria-pressed="true"]{background:#3a3f44;color:#fff}
+.wb-mode-row select{padding:9px;border-radius:8px;border:1px solid #3a3f44;background:#fff;color:#26292d;font-size:.95rem;max-width:100%}
+.wb-review-banner{background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:10px;padding:10px 14px;margin:10px 0}
+.wb-review-summary{background:#fff;border:2px solid #3a3f44;color:#26292d;border-radius:12px;padding:14px 16px;margin:14px 0}
+.wb-statusrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0 4px}
+.wb-statusbtn{padding:7px 12px;border-radius:999px;border:1px solid #3a3f44;background:#fff;color:#26292d;cursor:pointer;font-size:.92rem}
+.wb-statusbtn[aria-pressed="true"]{background:#3a3f44;color:#fff;font-weight:700}
+.wb-srs-info{text-align:center;color:#5f6b76;font-size:.88rem;margin:2px 0 8px}
+.wb-continuity{font-weight:700;color:#26292d;margin:6px 0}
+.wb-missions3{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.wb-mission-chip{display:inline-block;border:1px solid #c6cbd0;border-radius:999px;padding:4px 12px;background:#fff;color:#26292d;font-size:.9rem}
+.wb-mission-chip.done{background:#eef6ee;border-color:#2e7d4f;color:#1e4d32;font-weight:700}
+.wb-dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+@media(min-width:40em){.wb-dash-grid{grid-template-columns:repeat(4,1fr)}}
+.wb-dash-cell{background:#fff;border:1px solid #c6cbd0;color:#26292d;border-radius:12px;padding:12px;text-align:center}
+.wb-dash-cell .num{display:block;font-size:1.5rem;font-weight:800;line-height:1.3}
+.wb-dash-cell .lab{display:block;font-size:.85rem;color:#5f6b76}
+.wb-goal{margin:10px 0}
+.wb-goal select{padding:6px;border-radius:8px;border:1px solid #3a3f44;background:#fff;color:#26292d}
+.wb-dash-bar{display:block;background:#e3e6e8;border-radius:999px;height:10px;overflow:hidden;margin:6px 0}
+.wb-dash-bar>i{display:block;height:100%;background:#3a3f44;border-radius:999px}
+.wb-week{display:flex;align-items:flex-end;gap:8px;height:84px;margin:10px 0}
+.wb-week-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+.wb-week-col .bar{width:100%;max-width:36px;background:#9aa7b1;border-radius:4px 4px 0 0}
+.wb-week-col .bar.today{background:#3a3f44}
+.wb-week-col .v{font-size:.85rem;font-weight:700;color:#26292d}
+.wb-week-col .d{font-size:.78rem;color:#5f6b76}
+.wb-dash-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.92rem;color:#26292d}
+.wb-dash-row .name{min-width:9em;font-weight:700}
+.wb-dash-row .wb-dash-bar{flex:1;margin:0}
+.wb-dash-row .pct{white-space:nowrap}
+button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c6cbd0;border-radius:10px;padding:8px 10px;cursor:pointer}
+.wb-badge{display:inline-block;border:1px solid #c9a227;background:#fdf6e3;color:#3a3220;border-radius:999px;padding:3px 10px;margin:0 4px 6px 0;font-size:.88rem;font-weight:700}
+.wb-badge.locked{opacity:.45;background:#fff;border-color:#c6cbd0;color:#5f6b76;font-weight:400}
+.wb-weak-list{margin:6px 0;padding-left:1.4em}
+.wb-weak-list li{margin:0 0 6px}
+.wb-weak-item{width:100%;text-align:left;background:#fff;border:1px solid #c6cbd0;color:#26292d;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.95rem}
+.wb-weak-item .meta{color:#5f6b76;font-size:.85rem}
+.wb-books-ui{background:#fff;border:1px solid #c6cbd0;color:#26292d;border-radius:12px;padding:12px 14px;margin:12px 0}
+.wb-books-ui select,.wb-books-ui input{padding:8px;border-radius:8px;border:1px solid #3a3f44;background:#fff;color:#26292d;font-size:.95rem;max-width:100%}
+.wb-books-ui .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.wb-add-guide{background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:12px 16px;margin:12px 0}
+.wb-add-tools{background:#fff;border:1px solid #c6cbd0;color:#26292d;border-radius:12px;padding:12px 14px;margin:12px 0}
+.wb-add-tools .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.wb-add-tools select{padding:8px;border-radius:8px;border:1px solid #3a3f44;background:#fff;color:#26292d}
+.wb-hide-inbook .wb-cardrow:has(.wb-star.on){display:none}
+@media (prefers-color-scheme:dark){
+.wb-fold{color:#e8f1f7}
+.wb-fold p,.wb-fold h3,.wb-continuity,.wb-dash-row{color:#e8f1f7}
+.wb-fold .wb-note{color:#b8c6d2}
+.wb-status{background:#23272b;color:#eef0f2;border-color:#3a3f44}
+.wb-mission{background:#23272b;color:#eef0f2}
+.wb-week-col .v{color:#e8f1f7}
+.wb-week-col .d{color:#b8c6d2}
+}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="hb hb--biz">
 <div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/about/" class="nav-push">自作単語帳</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/about/">ビジぱぐについて</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
 </header>
 <main id="main">
 <div class="wrap">
@@ -238,10 +299,14 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 
 <h2>使い方</h2>
 <ol>
-<li><strong>マークを付ける</strong>：単語帳の「カードを追加」からセットを開き、必要なカードに★を付けます。各カードのページでも、カード右上の☆（★）ボタンで付け外しできます。</li>
+<li><strong>マークを付ける</strong>：覚えたいカードの「☆ 単語帳に入れる」を押すだけ（★に変われば追加完了）。単語帳の「カードを追加」では、目的別のおすすめ・実力に合わせる・使える時間の目安でもまとめて集められます。各カードのページでも付け外しできます。単語帳は何種類も作って名前を付けられます（例：マナーだけ、転職用、苦手だけ）。</li>
 <li><strong>並び替える</strong>：「わたしの単語帳」で、↑↓ボタンを使って自分の学習したい順番に並び替えます。</li>
 <li><strong>学習する</strong>：「学習する」では、並び替えた順番のままフラッシュカード形式で1枚ずつ確認できます。「覚えた／まだ」で進み具合も記録されます。</li>
 </ol>
+
+<h2>学習ダッシュボード・カードの状態・復習モード</h2>
+<p>単語帳の学習画面の下には「今日のミッション・学習ダッシュボード」があります。今日のカード枚数・学習時間・コイン・連続学習日数、今日／週間の目標（達成でコイン）、過去7日のグラフ、累計、経験値レベルとバッジ、カテゴリ別の習得率、苦手カードの上位、学習の記録が見られます。記録はこの端末のブラウザ内だけに保存されます。</p>
+<p>カードには「未学習・学習中・苦手・習得済み」の状態があり、学習履歴から自動で決まります（カードの下のボタンで手動でも変えられます）。「覚えた」を押すと間隔反復で次回復習日が決まり、翌日→3日後→7日後→14日後→30日後と間隔が伸びます。「まだ」のカードは翌日に戻ります。「習得済み」は、7日以上の間隔を空けた復習でも正解したときになります（1回「覚えた」だけでは学習中です）。苦手カードと復習期限が来たカードは「🔁 復習モード」でまとめて復習でき、終わると正答率と間違えたカードの一覧が出ます。学習モードは「★ 自作単語帳／全カード／🔁 復習モード」の3つで、全カードではカテゴリのセットを選んでそのまま学習できます。</p>
 
 <h2>しおりとコイン</h2>
 <h3>しおり（続きから再開）</h3>
@@ -254,13 +319,14 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
 <li>単語帳を最後まで1周する：+5</li>
 <li>連続学習ボーナス：3日連続で+5／7日連続で+15</li>
 <li>今日のミッション達成：+5</li>
+<li>今日の目標（枚数）達成：+10／週間目標達成：+50（いずれも1日の上限50コインの枠内）</li>
 <li>セット制覇：+20（各セット1回だけ）</li>
 </ul>
 <p>累計コインで学習ランクが表示されます。見習い（0）→ 初級（30）→ 中級（100）→ 上級（250）→ 熟練（500）→ 達人（1,000）。コインは画面の上に静かに表示されるだけで、学習の流れを止めることはありません。貯めたコインは、下の「ビジネスマン育成」で使えます。</p>
 <h3>連続学習日数（ストリーク）</h3>
 <p>学習した日が続くと、画面の上に「○日連続で勉強中」と表示されます。3日連続で+5コイン、7日連続で+15コインのボーナスがあります（1日の上限50コインの枠内です）。連続が途切れてもペナルティはありません。また気持ちを新たに始められます。</p>
 <h3>今日のミッション</h3>
-<p>毎日、日替わりの軽い目標が1つ、画面の上に表示されます（例：カードを10枚めくろう／新しいカードを3枚単語帳に入れよう／「覚えた」を5枚つけよう）。達成すると+5コインです。達成できなくてもペナルティはありません。</p>
+<p>毎日、日替わりの軽い目標が1つ表示されます（例：カードを10枚めくろう／新しいカードを3枚単語帳に入れよう／「覚えた」を5枚つけよう）。達成すると+5コインです。あわせて、ダッシュボードに「カードを10枚めくる／『覚えた』を5枚／解説を1回見る」のチェックリストと、今日・週間の枚数目標も表示されます。達成できなくてもペナルティはありません。連続来訪日数も記録されますが、来訪だけではコインは増えません（コインは学習で貯める形を維持しています）。</p>
 <h3>セット制覇バッジ</h3>
 <p>1つのセットのカードを全部単語帳に入れて、全部「覚えた」にすると、そのセットは「制覇」になり、セット一覧に👑マークが付きます。制覇したセット数（○/11セット）は画面の上に表示され、制覇のときに+20コイン（各セット1回だけ）もらえます。</p>
 
@@ -316,7 +382,7 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
       <a href="/contact/">お問い合わせ</a>
       <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
     </nav>
-    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a><a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
   </div>
 </footer>
