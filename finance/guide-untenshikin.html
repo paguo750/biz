@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
+<title>運転資金と回転期間の考え方｜売上債権・棚卸資産・仕入債務から計算する｜ビジぱぐ</title>
+<meta name="description" content="運転資金と回転期間の考え方を整理します。運転資金＝売上債権＋棚卸資産−仕入債務の計算、回転期間（月数）の出し方、売上が増えると運転資金も増える仕組み、圧縮の打ち手と留意点を数字例つきで解説します。借入の金額と期間の組み立て方も示します。">
+<link rel="canonical" href="https://biz.pug-o.jp/finance/guide-untenshikin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="運転資金と回転期間の考え方｜売上債権・棚卸資産・仕入債務から計算する｜ビジぱぐ">
+<meta property="og:description" content="運転資金と回転期間の考え方を整理します。運転資金＝売上債権＋棚卸資産−仕入債務の計算、回転期間（月数）の出し方、売上が増えると運転資金も増える仕組み、圧縮の打ち手と留意点を数字例つきで解説します。借入の金額と期間の組み立て方も示します。">
+<meta property="og:url" content="https://biz.pug-o.jp/finance/guide-untenshikin.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="運転資金と回転期間の考え方｜売上債権・棚卸資産・仕入債務から計算する｜ビジぱぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta name="twitter:image:alt" content="運転資金と回転期間の考え方｜売上債権・棚卸資産・仕入債務から計算する｜ビジぱぐ">
+<link rel="stylesheet" href="/style.css?v=20261211a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "財務", "item": "https://biz.pug-o.jp/finance/"}, {"@type": "ListItem", "position": 3, "name": "運転資金と回転期間の考え方"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--biz">
+<div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/finance/">財務</a> ＞ <span aria-current="page">運転資金と回転期間の考え方</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">財務｜実務ガイド</p>
+  <h1>運転資金と回転期間の考え方</h1>
+  <p class="lead">運転資金は、売上が現金になるまでの間に、仕入や経費の支払いで先に出ていく資金のことです。売上債権と棚卸資産に寝ている金額から、仕入債務で猶予されている金額を引いた残りが、会社が用意すべき運転資金の目安になります。計算方法と、売上増減との関係を整理します。</p>
+</section>
+<section>
+  <h2>運転資金とは（必要額の計算）</h2>
+  <p>事業では、商品を仕入れて在庫し、販売して売掛金となり、回収して現金になるまでに時間がかかります。その間、仕入代金や人件費、家賃などの支払いは先に発生します。この時間差を埋めるために必要な資金が運転資金です。</p>
+  <p>必要額の目安は、運転資金＝売上債権＋棚卸資産−仕入債務で計算します。たとえば売上債権1,500万円、棚卸資産900万円、仕入債務1,000万円なら、運転資金は1,500＋900−1,000＝1,400万円です。月商が1,000万円（年間売上高12,000万円）なら、月商の1.4か月分に当たります。</p>
+</section>
+<section>
+  <h2>回転期間の計算と読み方</h2>
+  <p>回転期間は、残高が何か月分の売上に当たるかを示す指標です。売上高を分母にする簡易な計算では、売上債権回転期間は1,500万円÷月商1,000万円＝1.5か月、棚卸資産回転期間は900万円÷1,000万円＝0.9か月、仕入債務回転期間は1,000万円÷1,000万円＝1.0か月となります。差し引き1.5＋0.9−1.0＝1.4か月が、運転資金の月商倍率と一致します。</p>
+  <p>棚卸資産や仕入債務は売上原価を分母にする計算方法もあり、その場合は数字が変わります。大切なのは定義をそろえて推移を比べることです。回転期間が延びていく場合は、回収の遅れ、在庫の滞留、支払条件の短縮など、原因を分けて確認します。業種によって適正な水準は異なるため、同業種との比較や自社の推移で読むことが基本です。</p>
+</section>
+<section>
+  <h2>売上が増えると運転資金も増える</h2>
+  <p>運転資金は売上規模に比例して増えます。回転期間が1.4か月のまま月商が1,000万円から1,200万円へ20％増えると、運転資金は1,400万円から1,680万円へ、280万円増えます。利益率が5％なら、増えた月商200万円に対する利益の増加は月10万円程度であり、運転資金の増加280万円を利益の蓄積だけでまかなうには時間がかかります。</p>
+  <p>これが、売上が伸びている会社ほど資金繰りが苦しくなりやすい理由です。受注増や新規取引の開始が決まった時点で、運転資金の増加分を見込み、自己資金や借入枠でどうまかなうかを先に計画しておくことが、成長局面の資金管理の要点です。逆に売上が減る局面では、売掛金の回収が進んで運転資金が解放され、一時的に現金が増えることもあります。</p>
+</section>
+<section>
+  <h2>運転資金を圧縮する打ち手</h2>
+  <p>圧縮の方向は3つです。売上債権は、請求を早く出す、回収条件を見直す、滞留債権を減らすことで回転期間を短くできます。棚卸資産は、発注量や安全在庫の見直し、滞留在庫の処分で圧縮できます。仕入債務は、支払条件の交渉で期間を延ばす方向ですが、取引先との関係や仕入価格との兼ね合いがあり、一方的な延長は信用を損ないます。</p>
+  <p>打ち手は金額で評価できます。月商1,000万円の会社で回転期間を0.1か月短くできれば、運転資金は100万円減ります。借入を100万円減らすのと同じ効果が、条件や在庫の管理で生まれる計算です。ただし在庫を削りすぎると欠品で売上を失い、回収条件の厳格化は取引先の離反につながる場合もあるため、事業への影響と合わせて判断します。</p>
+  <ul>
+    <li>売上債権：請求の早期化、回収条件の見直し、滞留債権の削減</li>
+    <li>棚卸資産：発注量と安全在庫の見直し、滞留在庫の処分</li>
+    <li>仕入債務：取引先との関係を保ちながらの支払条件の交渉</li>
+  </ul>
+</section>
+<section>
+  <h2>資金繰り表・借入との関係</h2>
+  <p>運転資金の必要額が分かると、借入の金額と期間の組み立てがしやすくなります。恒常的に必要な運転資金は長期の借入や自己資金で、季節的に膨らむ分は短期の借入で、という対応関係が基本の考え方です。短期借入で恒常的な運転資金をまかない続けると、借換えが止まった時点で不足する形になります。</p>
+  <p>月次では、売上債権・棚卸資産・仕入債務の残高と回転期間を追い、資金繰り表の入金・支払予定と突き合わせます。残高の動きと現金の動きが説明できる状態を保つことが、運転資金管理の実務です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>運転資金の計算ができると、「売上が増えるのになぜ現金が減るのか」を数字で説明でき、受注や取引条件の決定に資金の観点を入れられます。大きな受注を受ける前に、回収条件と運転資金の増加分を確認する習慣が、無理な成長による資金不足を防ぎます。</p>
+  <p>金融機関への運転資金の相談でも、必要額の計算根拠（残高と回転期間、売上見込み）を示せることが、金額の妥当性を伝える材料になります。</p>
+</section>
+
+<section class="points-box">
+  <h2>計算する前のチェックリスト</h2>
+  <ul>
+    <li>売上債権（売掛金・受取手形）、棚卸資産、仕入債務（買掛金・支払手形）の残高を拾ったか</li>
+    <li>月商（年間売上高÷12）を計算したか</li>
+    <li>回転期間の分母（売上高か売上原価か）の定義をそろえたか</li>
+    <li>取引先ごとの回収条件・支払条件を把握したか</li>
+    <li>売上が増減した場合の運転資金の増減を試算したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.jfc.go.jp/n/finance/search/01_sinkikaigyou_m.html" target="_blank" rel="noopener">日本政策金融公庫</a>「融資制度と申込みに必要な書類の案内（決算書・確定申告書、場合により試算表や見積書、資金繰り表の様式など、審査で確認される資料の範囲。2026年12月12日確認）」</li>
+    <li><a href="https://www.meti.go.jp/policy/economy/keiei_innovation/sangyokinyu/locaben/sheet.html" target="_blank" rel="noopener">経済産業省</a>「ローカルベンチマーク（ロカベン）シートの案内（個別企業の経営状態を把握するツールで、財務面の「6つの指標」と非財務面のシートで構成される。2026年12月12日確認）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月12日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/finance/">財務（カテゴリトップ）</a></li>
+      <li><a href="/finance/cards.html" data-recirc="next">財務 単語カード</a></li>
+      <li><a href="/finance/drill.html" data-recirc="next">財務 実践ドリル</a></li>
+  </ul>
+  <details class="more-list"><summary>もっと見る（残り18件）</summary>
+  <ul class="set-list">
+      <li><a href="/finance/guide-shikin-guri.html" data-recirc="next">ガイド：資金繰り表の作り方と読み方</a></li>
+      <li><a href="/finance/guide-ginko-yushi.html" data-recirc="next">ガイド：銀行との付き合い方と融資資料の基礎</a></li>
+      <li><a href="/finance/guide-yoshin-kaishu.html" data-recirc="next">ガイド：売掛金の与信管理と回収の進め方</a></li>
+      <li><a href="/finance/guide-risk-hedge.html" data-recirc="next">ガイド：為替・金利リスクとヘッジ手段の基礎</a></li>
+      <li><a href="/finance/guide-shiharai-site.html" data-recirc="next">ガイド：支払いサイトと手形・でんさいの基礎</a></li>
+      <li><a href="/finance/guide-nozei-yotei.html" data-recirc="next">ガイド：納税の支払い時期を見込んだ資金計画</a></li>
+      <li><a href="/finance/guide-genka-keisan.html" data-recirc="next">ガイド：原価計算の実務</a></li>
+      <li><a href="/finance/guide-naibu-tousei.html" data-recirc="next">ガイド：内部統制と監査対応の基礎</a></li>
+      <li><a href="/finance/guide-chuki-keikaku.html" data-recirc="next">ガイド：中期経営計画と数値計画の作り方</a></li>
+      <li><a href="/finance/guide-kessansho-yomikata.html" data-recirc="next">ガイド：決算書の読み方（貸借対照表・損益計算書・キャッシュフロー）</a></li>
+      <li><a href="/finance/guide-zaimu-shihyo.html" data-recirc="next">ガイド：財務指標の見方と計算（安全性・収益性・効率性）</a></li>
+      <li><a href="/finance/guide-yosan-kanri.html" data-recirc="next">ガイド：予算管理と予実差異分析の進め方</a></li>
+      <li><a href="/finance/guide-yushi-shinsa.html" data-recirc="next">ガイド：融資審査で金融機関が見ているポイント</a></li>
+      <li><a href="/finance/guide-cashflow-keiei.html" data-recirc="next">ガイド：キャッシュフロー経営と黒字倒産の防ぎ方</a></li>
+      <li><a href="/finance/guide-setsubi-toshi.html" data-recirc="next">ガイド：設備投資の判断（回収期間と投資対効果）</a></li>
+      <li><a href="/finance/guide-son-eki-bunki.html" data-recirc="next">ガイド：損益分岐点と限界利益の計算</a></li>
+      <li><a href="/finance/guide-chotatsu-hikaku.html" data-recirc="next">ガイド：資金調達手段の比較（融資・リース・ファクタリング等）</a></li>
+      <li><a href="/finance/guide-gekiji-zaimu-hokoku.html" data-recirc="next">ガイド：月次財務報告と経営会議で見る数字</a></li>
+  </ul>
+  </details>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：日本政策金融公庫・経済産業省｜最終更新：2026年12月12日</p></aside>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

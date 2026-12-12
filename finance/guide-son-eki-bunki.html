@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
+<title>損益分岐点と限界利益の計算｜固定費・変動費の分け方と安全余裕率｜ビジぱぐ</title>
+<meta name="description" content="損益分岐点と限界利益の計算方法を整理します。固定費と変動費の分け方、限界利益と限界利益率、損益分岐点売上高＝固定費÷限界利益率の計算、安全余裕率の読み方、価格や費用の変更時の使い方を解説します。月次管理への組み込み方も示します。">
+<link rel="canonical" href="https://biz.pug-o.jp/finance/guide-son-eki-bunki.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="損益分岐点と限界利益の計算｜固定費・変動費の分け方と安全余裕率｜ビジぱぐ">
+<meta property="og:description" content="損益分岐点と限界利益の計算方法を整理します。固定費と変動費の分け方、限界利益と限界利益率、損益分岐点売上高＝固定費÷限界利益率の計算、安全余裕率の読み方、価格や費用の変更時の使い方を解説します。月次管理への組み込み方も示します。">
+<meta property="og:url" content="https://biz.pug-o.jp/finance/guide-son-eki-bunki.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="損益分岐点と限界利益の計算｜固定費・変動費の分け方と安全余裕率｜ビジぱぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta name="twitter:image:alt" content="損益分岐点と限界利益の計算｜固定費・変動費の分け方と安全余裕率｜ビジぱぐ">
+<link rel="stylesheet" href="/style.css?v=20261211a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "財務", "item": "https://biz.pug-o.jp/finance/"}, {"@type": "ListItem", "position": 3, "name": "損益分岐点と限界利益の計算"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--biz">
+<div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/finance/">財務</a> ＞ <span aria-current="page">損益分岐点と限界利益の計算</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">財務｜実務ガイド</p>
+  <h1>損益分岐点と限界利益の計算</h1>
+  <p class="lead">損益分岐点は、利益がちょうどゼロになる売上高のことです。費用を固定費と変動費に分け、売上から変動費を引いた限界利益で固定費をまかなうという構造で見ると、「あといくら売れば黒字か」「値下げしても大丈夫か」が計算できます。計算手順と数字例を整理します。</p>
+</section>
+<section>
+  <h2>固定費と変動費の分け方</h2>
+  <p>変動費は、売上の増減に比例して増減する費用です。材料費、商品仕入、外注費、販売手数料などが代表例です。固定費は、売上の増減にかかわらず一定額かかる費用で、人件費（基本給部分）、家賃、減価償却費、保険料、支払利息などが当たります。</p>
+  <p>実際には、残業代のように一部が連動する費用や、売上規模が変わると段階的に増える費用もあります。厳密な分類にこだわりすぎず、自社の費用構造で金額の大きいものから、連動するかしないかで分けることが実務的です。分け方を一度決めたら、期間ごとに同じ基準で続けることが比較の前提になります。</p>
+</section>
+<section>
+  <h2>限界利益と限界利益率</h2>
+  <p>限界利益は売上高から変動費を引いた金額で、固定費をまかない、利益を生む源泉です。限界利益率は限界利益÷売上高で、売上が1円増えたときに限界利益が何円増えるかを示します。</p>
+  <p>たとえば売上高12,000万円、変動費7,200万円なら、限界利益は4,800万円、限界利益率は40％です。固定費が3,600万円なら、利益は4,800万円−3,600万円＝1,200万円となります。限界利益率は、商品構成や仕入価格、値引きの状況で変わるため、月次で追うと採算の変化に早く気づけます。</p>
+</section>
+<section>
+  <h2>損益分岐点売上高の計算</h2>
+  <p>損益分岐点売上高は、固定費÷限界利益率で計算します。固定費3,600万円、限界利益率40％なら、3,600万円÷0.4＝9,000万円です。売上高が9,000万円のとき、限界利益は9,000万円×40％＝3,600万円で固定費とちょうど釣り合い、利益はゼロになります。</p>
+  <p>現在の売上高12,000万円との差は3,000万円で、安全余裕率は（12,000万円−9,000万円）÷12,000万円＝25％です。売上が25％下がっても赤字にならない余裕がある、と読めます。安全余裕率が小さい場合は、売上の少しの下振れで赤字になる構造であり、固定費の水準や限界利益率の改善が課題になります。</p>
+  <ul>
+    <li>限界利益＝売上高−変動費（12,000万円−7,200万円＝4,800万円）</li>
+    <li>限界利益率＝限界利益÷売上高（40％）</li>
+    <li>損益分岐点売上高＝固定費÷限界利益率（3,600万円÷0.4＝9,000万円）</li>
+    <li>安全余裕率＝（売上高−損益分岐点売上高）÷売上高（25％）</li>
+  </ul>
+</section>
+<section>
+  <h2>固定費・価格が変わった場合の使い方</h2>
+  <p>損益分岐点は、条件変更の影響を試算する道具になります。採用や設備投資で固定費が400万円増えて4,000万円になれば、損益分岐点売上高は4,000万円÷0.4＝10,000万円へ上がります。増えた固定費をまかなうには、売上を1,000万円増やす必要がある計算です。</p>
+  <p>値下げの判断にも使えます。価格を下げると限界利益率が下がり、損益分岐点売上高は上がります。数量の増加でそれを上回れるかを確認せずに値下げすると、売上は増えても利益は減る結果になりかねません。逆に、仕入価格の交渉や商品構成の見直しで限界利益率が上がれば、同じ固定費でも損益分岐点は下がります。</p>
+</section>
+<section>
+  <h2>月次管理への組み込み方</h2>
+  <p>損益分岐点は年次だけでなく、月次でも計算できます。固定費を月額に直し、その月の限界利益率で割れば、月次の損益分岐点売上高が出ます。月次試算表と合わせて「今月は分岐点をどれだけ上回ったか」を見る形が、経営会議での共有に使いやすい形です。</p>
+  <p>季節性で売上が変動する事業では、閑散期に分岐点を下回る月があっても、年間で上回っていれば問題ない場合があります。月次の分岐点と年間の累計の両方で見ることが、読み違いを防ぎます。また、減価償却費のような現金の出ない固定費を含むため、損益分岐点を超えていても現金が不足することはあり、資金繰り表とは役割を分けて使います。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>損益分岐点が分かると、売上目標の根拠が説明できるようになります。「月商いくら以上で黒字か」が共有されると、営業目標や経費の判断が同じ物差しで行えます。</p>
+  <p>新規事業や新商品の検討でも、固定費の増加分と限界利益率から、必要な売上規模を先に試算できます。始める前に分岐点を確認することが、採算の見通しを立てる基本手順です。</p>
+</section>
+
+<section class="points-box">
+  <h2>計算する前のチェックリスト</h2>
+  <ul>
+    <li>費用を、売上に連動する変動費と、連動しない固定費に分けたか</li>
+    <li>限界利益（売上高−変動費）と限界利益率を計算したか</li>
+    <li>固定費に、人件費・家賃・減価償却費・支払利息などを含めたか</li>
+    <li>対象期間（月次か年次か）をそろえて計算したか</li>
+    <li>現在の売上高と損益分岐点売上高の差（安全余裕）を確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.meti.go.jp/policy/economy/keiei_innovation/sangyokinyu/locaben/sheet.html" target="_blank" rel="noopener">経済産業省</a>「ローカルベンチマーク（ロカベン）シートの案内（個別企業の経営状態を把握するツールで、財務面の「6つの指標」と非財務面のシートで構成される。2026年12月12日確認）」</li>
+    <li><a href="https://www.chusho.meti.go.jp/zaimu/youryou/sien/index.html" target="_blank" rel="noopener">中小企業庁</a>「中小会計要領の活用に対する支援策（自己資本比率などの経営指標を業種別に示す中小企業実態基本調査や、財務データを入力して同業種内での位置付けを算出する経営自己診断システムの案内。2026年12月12日確認）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月12日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/finance/">財務（カテゴリトップ）</a></li>
+      <li><a href="/finance/cards.html" data-recirc="next">財務 単語カード</a></li>
+      <li><a href="/finance/drill.html" data-recirc="next">財務 実践ドリル</a></li>
+  </ul>
+  <details class="more-list"><summary>もっと見る（残り18件）</summary>
+  <ul class="set-list">
+      <li><a href="/finance/guide-shikin-guri.html" data-recirc="next">ガイド：資金繰り表の作り方と読み方</a></li>
+      <li><a href="/finance/guide-ginko-yushi.html" data-recirc="next">ガイド：銀行との付き合い方と融資資料の基礎</a></li>
+      <li><a href="/finance/guide-yoshin-kaishu.html" data-recirc="next">ガイド：売掛金の与信管理と回収の進め方</a></li>
+      <li><a href="/finance/guide-risk-hedge.html" data-recirc="next">ガイド：為替・金利リスクとヘッジ手段の基礎</a></li>
+      <li><a href="/finance/guide-shiharai-site.html" data-recirc="next">ガイド：支払いサイトと手形・でんさいの基礎</a></li>
+      <li><a href="/finance/guide-nozei-yotei.html" data-recirc="next">ガイド：納税の支払い時期を見込んだ資金計画</a></li>
+      <li><a href="/finance/guide-genka-keisan.html" data-recirc="next">ガイド：原価計算の実務</a></li>
+      <li><a href="/finance/guide-naibu-tousei.html" data-recirc="next">ガイド：内部統制と監査対応の基礎</a></li>
+      <li><a href="/finance/guide-chuki-keikaku.html" data-recirc="next">ガイド：中期経営計画と数値計画の作り方</a></li>
+      <li><a href="/finance/guide-kessansho-yomikata.html" data-recirc="next">ガイド：決算書の読み方（貸借対照表・損益計算書・キャッシュフロー）</a></li>
+      <li><a href="/finance/guide-zaimu-shihyo.html" data-recirc="next">ガイド：財務指標の見方と計算（安全性・収益性・効率性）</a></li>
+      <li><a href="/finance/guide-yosan-kanri.html" data-recirc="next">ガイド：予算管理と予実差異分析の進め方</a></li>
+      <li><a href="/finance/guide-yushi-shinsa.html" data-recirc="next">ガイド：融資審査で金融機関が見ているポイント</a></li>
+      <li><a href="/finance/guide-cashflow-keiei.html" data-recirc="next">ガイド：キャッシュフロー経営と黒字倒産の防ぎ方</a></li>
+      <li><a href="/finance/guide-untenshikin.html" data-recirc="next">ガイド：運転資金と回転期間の考え方</a></li>
+      <li><a href="/finance/guide-setsubi-toshi.html" data-recirc="next">ガイド：設備投資の判断（回収期間と投資対効果）</a></li>
+      <li><a href="/finance/guide-chotatsu-hikaku.html" data-recirc="next">ガイド：資金調達手段の比較（融資・リース・ファクタリング等）</a></li>
+      <li><a href="/finance/guide-gekiji-zaimu-hokoku.html" data-recirc="next">ガイド：月次財務報告と経営会議で見る数字</a></li>
+  </ul>
+  </details>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：経済産業省・中小企業庁｜最終更新：2026年12月12日</p></aside>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

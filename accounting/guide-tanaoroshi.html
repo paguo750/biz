@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
+<title>棚卸と在庫評価の経理処理｜実地棚卸の進め方と売上原価の計算例｜ビジぱぐ</title>
+<meta name="description" content="棚卸と在庫評価の経理処理を解説します。実地棚卸の準備と数え方、棚卸表の作成、在庫の評価方法（最終仕入原価法・総平均法など）の考え方、売上原価の計算例、帳簿との差異の扱いまで実務の手順を整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/accounting/guide-tanaoroshi.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="棚卸と在庫評価の経理処理｜実地棚卸の進め方と売上原価の計算例｜ビジぱぐ">
+<meta property="og:description" content="棚卸と在庫評価の経理処理を解説します。実地棚卸の準備と数え方、棚卸表の作成、在庫の評価方法（最終仕入原価法・総平均法など）の考え方、売上原価の計算例、帳簿との差異の扱いまで実務の手順を整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/accounting/guide-tanaoroshi.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="棚卸と在庫評価の経理処理｜実地棚卸の進め方と売上原価の計算例｜ビジぱぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta name="twitter:image:alt" content="棚卸と在庫評価の経理処理｜実地棚卸の進め方と売上原価の計算例｜ビジぱぐ">
+<link rel="stylesheet" href="/style.css?v=20261211a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "経理", "item": "https://biz.pug-o.jp/accounting/"}, {"@type": "ListItem", "position": 3, "name": "棚卸と在庫評価の経理処理"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--biz">
+<div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/accounting/">経理</a> ＞ <span aria-current="page">棚卸と在庫評価の経理処理</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">経理｜実務ガイド</p>
+  <h1>棚卸と在庫評価の経理処理</h1>
+  <p class="lead">棚卸は、決算日などに実際の在庫数を数え、在庫金額を確定させる作業です。在庫金額が決まると、その期の売上原価と利益が決まります。数え方を間違えると利益の金額がそのまま狂うため、準備と確認の手順が大切です。実地棚卸の進め方と在庫評価、売上原価の計算例を整理します。決算整理全体の中での位置づけは「決算整理仕訳の進め方」のページで扱っています。</p>
+</section>
+<section>
+  <h2>棚卸の目的とタイミング</h2>
+  <p>商品や原材料を扱う会社では、仕入れたものがすべて売れるわけではなく、期末に在庫が残ります。売上原価は「期首棚卸高＋当期仕入高－期末棚卸高」で計算するため、期末の在庫金額を確定させる棚卸が、利益計算の前提になります。</p>
+  <p>棚卸は決算日に行うのが基本ですが、月次決算で毎月行う会社や、品目を分けて循環的に数える会社もあります。いずれの場合も、数える時点での在庫の動き（入庫・出庫）をどう扱うかを決めておくことが、正確さの前提です。</p>
+</section>
+<section>
+  <h2>実地棚卸の進め方</h2>
+  <p>準備として、保管場所ごとに品目と数量を記録する棚卸表を用意し、担当者と確認者を決めます。棚卸の間は入出庫を止めるのが理想で、止められない場合は、棚卸時点の前後の動きを記録して調整します。数え終わった品目には目印を付け、二重数えと数え漏れを防ぎます。</p>
+  <p>破損品や、長く動いていない滞留在庫は、通常の在庫と分けて記録します。売れる見込みのない在庫を通常の単価で評価すると、在庫金額が実態より大きくなります。処分の判断や評価の見直しは、記録をもとに経営側と確認します。</p>
+  <ol>
+    <li>棚卸の日時・対象範囲・担当者を決め、棚卸表を準備する</li>
+    <li>入出庫を止める、または棚卸時点の動きを記録する取り決めをする</li>
+    <li>品目ごとに数量を数え、棚卸表に記録して目印を付ける</li>
+    <li>破損品・滞留在庫を分けて記録する</li>
+    <li>棚卸表を集計し、帳簿数量と突き合わせて差異を確認する</li>
+  </ol>
+</section>
+<section>
+  <h2>在庫の評価方法</h2>
+  <p>在庫金額は「数量×単価」で求めます。単価の付け方には、期末に最も近い仕入れの単価で評価する最終仕入原価法、期中の仕入単価を平均する総平均法・移動平均法、古いものから出庫したとみなす先入先出法などがあります。評価方法は、資産の区分ごとに選んで届け出るもので、届出をしていない場合は最終仕入原価法が法定の評価方法とされています。</p>
+  <p>評価方法は一度選ぶと継続が前提で、変更には承認の手続きが要ります。自社がどの方法で届け出ているかは、設立時の届出書の控えなどで確認し、毎期同じ方法で計算します。</p>
+</section>
+<section>
+  <h2>売上原価の計算例</h2>
+  <p>計算例（総平均法）：ある商品の期首在庫が100個で100,000円、当期の仕入れが300個で360,000円だったとします。平均単価は（100,000円＋360,000円）÷（100個＋300個）＝1,150円です。期末在庫が100個なら期末棚卸高は100個×1,150円＝115,000円となり、売上原価は100,000円＋360,000円－115,000円＝345,000円です。</p>
+  <p>このように、期末在庫を多く見積もるほど売上原価は小さくなり、利益は大きくなります。数量の数え間違いや単価の付け間違いが利益に直結するため、棚卸表の集計と単価計算は、別の人が検算する体制が望ましいところです。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>帳簿数量と実地数量に差がある場合は、入出庫の記録漏れ、破損・紛失、数え間違いなど、原因を確認してから帳簿を修正します。差異の理由と修正内容は、棚卸表とあわせて記録に残します。棚卸表は決算の書類として、確定申告書の提出期限の翌日から原則7年間保存します。</p>
+  <p>在庫評価の方法や、滞留在庫の評価の見直しは、会計と税務で扱いが異なる部分があります。このページは一般的な手続きの整理であり、自社の在庫にどう適用するかは、顧問税理士などへの確認を前提にしてください。</p>
+</section>
+
+<section class="points-box">
+  <h2>棚卸のチェックリスト</h2>
+  <ul>
+    <li>棚卸の日時と対象範囲、担当者を事前に決めて周知したか</li>
+    <li>棚卸中は入出庫を止める、または動きを記録する取り決めをしたか</li>
+    <li>数えた数量を棚卸表に記録し、二重数え・数え漏れを防ぐ工夫をしたか</li>
+    <li>在庫の単価の付け方（評価方法）を届出内容と一致させているか</li>
+    <li>帳簿数量との差異の理由を確認し、記録に残したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/hojin/7081/04.htm" target="_blank" rel="noopener">国税庁</a>「法人税基本通達 棚卸資産の評価の方法（低価法における期末時価の考え方など、評価方法に関する通達）」</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm" target="_blank" rel="noopener">国税庁</a>「No.5930 帳簿書類等の保存期間（棚卸表などの決算書類は確定申告書の提出期限の翌日から原則7年間保存）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月12日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/accounting/">経理（カテゴリトップ）</a></li>
+      <li><a href="/accounting/cards.html" data-recirc="next">経理 単語カード</a></li>
+      <li><a href="/accounting/drill.html" data-recirc="next">経理 実践ドリル</a></li>
+  </ul>
+  <details class="more-list"><summary>もっと見る（残り18件）</summary>
+  <ul class="set-list">
+      <li><a href="/accounting/guide-gekiji-kessan.html" data-recirc="next">ガイド：月次決算の進め方とチェックリスト</a></li>
+      <li><a href="/accounting/guide-urikake-shokin.html" data-recirc="next">ガイド：売掛金の管理と入金消込の実務</a></li>
+      <li><a href="/accounting/guide-invoice-jitsumu.html" data-recirc="next">ガイド：インボイス制度の実務対応</a></li>
+      <li><a href="/accounting/guide-kessan-seiri.html" data-recirc="next">ガイド：決算整理仕訳の進め方</a></li>
+      <li><a href="/accounting/guide-kotei-shisan.html" data-recirc="next">ガイド：固定資産の管理と減価償却の実務</a></li>
+      <li><a href="/accounting/guide-shohizei-jitsumu.html" data-recirc="next">ガイド：消費税の実務</a></li>
+      <li><a href="/accounting/guide-keiri-calendar.html" data-recirc="next">ガイド：経理の年間カレンダーと申告スケジュール</a></li>
+      <li><a href="/accounting/guide-nencho-keiri.html" data-recirc="next">ガイド：年末調整と経理の接続</a></li>
+      <li><a href="/accounting/guide-shiwake-kanjo.html" data-recirc="next">ガイド：仕訳と勘定科目の基礎</a></li>
+      <li><a href="/accounting/guide-seikyu-shiharai.html" data-recirc="next">ガイド：請求書の発行と支払業務の流れ</a></li>
+      <li><a href="/accounting/guide-keihi-seisan.html" data-recirc="next">ガイド：経費精算のルールとチェックの進め方</a></li>
+      <li><a href="/accounting/guide-gensen-choshu.html" data-recirc="next">ガイド：源泉徴収の実務（給与と報酬の納付まで）</a></li>
+      <li><a href="/accounting/guide-denshi-choubo.html" data-recirc="next">ガイド：電子帳簿保存法への実務対応</a></li>
+      <li><a href="/accounting/guide-kyuyo-keisan.html" data-recirc="next">ガイド：給与計算と社会保険料の経理処理</a></li>
+      <li><a href="/accounting/guide-kaigake-shiharai.html" data-recirc="next">ガイド：買掛金と支払管理の実務</a></li>
+      <li><a href="/accounting/guide-karibarai.html" data-recirc="next">ガイド：仮払金・立替金・前払金の管理</a></li>
+      <li><a href="/accounting/guide-shohizei-shinkoku.html" data-recirc="next">ガイド：消費税の申告・納付と簡易課税の基礎</a></li>
+      <li><a href="/accounting/guide-shohyo-hozon.html" data-recirc="next">ガイド：帳簿書類と証憑の保存ルール</a></li>
+  </ul>
+  </details>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：国税庁・国税庁｜最終更新：2026年12月12日</p></aside>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

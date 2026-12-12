@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
+<title>仮払金・立替金・前払金の管理｜仮勘定を残さない精算ルールと残高確認｜ビジぱぐ</title>
+<meta name="description" content="仮払金・立替金・前払金の管理を解説します。3つの科目の使い分け、仮払いの申請と精算期限、立替金の回収、前払金の期間按分、月次での残高確認と古い残高の解消まで、仮勘定を滞留させない管理の型を整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/accounting/guide-karibarai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="仮払金・立替金・前払金の管理｜仮勘定を残さない精算ルールと残高確認｜ビジぱぐ">
+<meta property="og:description" content="仮払金・立替金・前払金の管理を解説します。3つの科目の使い分け、仮払いの申請と精算期限、立替金の回収、前払金の期間按分、月次での残高確認と古い残高の解消まで、仮勘定を滞留させない管理の型を整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/accounting/guide-karibarai.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="仮払金・立替金・前払金の管理｜仮勘定を残さない精算ルールと残高確認｜ビジぱぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta name="twitter:image:alt" content="仮払金・立替金・前払金の管理｜仮勘定を残さない精算ルールと残高確認｜ビジぱぐ">
+<link rel="stylesheet" href="/style.css?v=20261211a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "経理", "item": "https://biz.pug-o.jp/accounting/"}, {"@type": "ListItem", "position": 3, "name": "仮払金・立替金・前払金の管理"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--biz">
+<div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/accounting/">経理</a> ＞ <span aria-current="page">仮払金・立替金・前払金の管理</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">経理｜実務ガイド</p>
+  <h1>仮払金・立替金・前払金の管理</h1>
+  <p class="lead">仮払金・立替金・前払金は、いずれも「お金は出たが、費用や回収が確定していない」状態を表す科目です。便利な反面、精算されないまま残ると、経費の計上漏れや使途不明の温床になります。3つの科目の使い分けと、残高を滞留させない管理の型を整理します。経費精算の流れは「経費精算のルールとチェックの進め方」のページで扱っています。</p>
+</section>
+<section>
+  <h2>3つの科目の使い分け</h2>
+  <p>仮払金は、金額や使途が確定していない支出に、概算で現金を渡した場合などに使います。出張旅費の概算払いが代表例です。精算のときに、実際の経費へ振り替えて残高を消します。</p>
+  <p>立替金は、会社が本来負担すべきでない金額を一時的に立て替えた場合に使います。従業員や取引先への立替払いが該当し、後で回収するか、給与などから精算します。前払金は、将来の商品やサービスの代金を先に支払った場合に使います。家賃や保険料の前払いなどが該当し、期間の経過に応じて費用へ振り替えます。</p>
+  <ul>
+    <li>仮払金：使途・金額が未確定の概算払い。精算時に経費へ振り替える</li>
+    <li>立替金：一時的な立替払い。後で相手から回収・精算する</li>
+    <li>前払金：将来分の代金の先払い。期間に応じて費用へ振り替える</li>
+  </ul>
+</section>
+<section>
+  <h2>仮払いの申請と精算ルール</h2>
+  <p>仮払いは、申請時に使途と概算額、精算予定日を明記させ、承認を受けてから渡します。精算は、支出が確定したら速やかに行い、証憑を添えて実際の経費を報告し、余った現金は返金します。精算期限を「帰社後1週間以内」などと決めておくと、滞留を防げます。</p>
+  <p>仮払金の残高は、担当者ごとの明細で管理し、月次決算の確認項目に入れます。期限を過ぎた残高は、本人と上長に確認し、精算を促します。仮払いが常態化している支出は、会社カードや請求書払いへの切り替えも検討します。</p>
+</section>
+<section>
+  <h2>立替金の回収と前払金の按分</h2>
+  <p>立替金は、相手先と回収予定日を明細に記録し、予定日を過ぎたら確認します。従業員への立替分を給与から差し引く場合は、賃金の全額払いの原則との関係で、労使協定などの根拠が必要になることがあります。安易な天引きは避け、扱いを事前に決めておきます。</p>
+  <p>前払金は、対象期間にわたって費用へ振り替えます。たとえば、1年分の保険料を前払いした場合は、毎月12分の1ずつを保険料へ振り替える方法や、決算時に未経過分だけを前払費用として残す方法があります。どちらの方法でも、契約書の対象期間をもとに計算し、方法を継続します。</p>
+</section>
+<section>
+  <h2>月次での残高確認</h2>
+  <p>月次決算では、仮払金・立替金・前払金の残高明細を確認します。見るポイントは、残高の内容が説明できるか、滞留期間が長くなっていないか、精算や回収の予定が立っているかです。理由の説明できない残高は、計上漏れや精算漏れのサインです。</p>
+  <p>決算時点では、仮勘定の残高を原則として解消します。内容が確定したものは本来の科目へ振り替え、回収不能なものは理由を確認したうえで処理を判断します。決算書に内容不明の仮勘定が残ると、数字の信頼性が下がります。</p>
+  <ol>
+    <li>仮勘定の残高明細を、相手先・担当者ごとに作成する</li>
+    <li>各残高の内容と、精算・回収の予定日を確認する</li>
+    <li>期限を過ぎた分は、担当者と上長に確認して精算を促す</li>
+    <li>確定した分を本来の科目へ振り替え、残高を減らす</li>
+    <li>決算前には、残っている残高の内容をすべて説明できる状態にする</li>
+  </ol>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>仮勘定は、あくまで一時的な置き場です。「とりあえず仮払金に入れておく」運用が広がると、月次決算の数字が実態からずれ、決算期にまとめて解消する負担も大きくなります。発生した時点で本来の科目に計上できるものは、その場で計上するのが基本です。</p>
+  <p>仮払いの精算に使う証憑は、他の経費証憑と同じく、確定申告書の提出期限の翌日から原則7年間保存します。精算書と証憑をセットで保存すると、後からの確認が容易になります。</p>
+</section>
+
+<section class="points-box">
+  <h2>仮勘定管理のチェックリスト</h2>
+  <ul>
+    <li>仮払金・立替金・前払金の使い分けを、社内で統一しているか</li>
+    <li>仮払いごとに精算期限を決め、期限を過ぎた分を催促しているか</li>
+    <li>仮勘定の残高を、相手先・担当者ごとの明細で管理しているか</li>
+    <li>前払金は、対象期間に応じて費用へ振り替えているか</li>
+    <li>決算時点で、内容の分からない仮勘定残高が残っていないか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html" target="_blank" rel="noopener">厚生労働省</a>「労働条件・職場環境に関するルール（賃金は全額払いが原則で、控除は法令に基づく場合や労使協定がある場合に限られる）」</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm" target="_blank" rel="noopener">国税庁</a>「No.5930 帳簿書類等の保存期間（帳簿書類は確定申告書の提出期限の翌日から原則7年間保存）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月12日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/accounting/">経理（カテゴリトップ）</a></li>
+      <li><a href="/accounting/cards.html" data-recirc="next">経理 単語カード</a></li>
+      <li><a href="/accounting/drill.html" data-recirc="next">経理 実践ドリル</a></li>
+  </ul>
+  <details class="more-list"><summary>もっと見る（残り18件）</summary>
+  <ul class="set-list">
+      <li><a href="/accounting/guide-gekiji-kessan.html" data-recirc="next">ガイド：月次決算の進め方とチェックリスト</a></li>
+      <li><a href="/accounting/guide-urikake-shokin.html" data-recirc="next">ガイド：売掛金の管理と入金消込の実務</a></li>
+      <li><a href="/accounting/guide-invoice-jitsumu.html" data-recirc="next">ガイド：インボイス制度の実務対応</a></li>
+      <li><a href="/accounting/guide-kessan-seiri.html" data-recirc="next">ガイド：決算整理仕訳の進め方</a></li>
+      <li><a href="/accounting/guide-kotei-shisan.html" data-recirc="next">ガイド：固定資産の管理と減価償却の実務</a></li>
+      <li><a href="/accounting/guide-shohizei-jitsumu.html" data-recirc="next">ガイド：消費税の実務</a></li>
+      <li><a href="/accounting/guide-keiri-calendar.html" data-recirc="next">ガイド：経理の年間カレンダーと申告スケジュール</a></li>
+      <li><a href="/accounting/guide-nencho-keiri.html" data-recirc="next">ガイド：年末調整と経理の接続</a></li>
+      <li><a href="/accounting/guide-shiwake-kanjo.html" data-recirc="next">ガイド：仕訳と勘定科目の基礎</a></li>
+      <li><a href="/accounting/guide-seikyu-shiharai.html" data-recirc="next">ガイド：請求書の発行と支払業務の流れ</a></li>
+      <li><a href="/accounting/guide-keihi-seisan.html" data-recirc="next">ガイド：経費精算のルールとチェックの進め方</a></li>
+      <li><a href="/accounting/guide-gensen-choshu.html" data-recirc="next">ガイド：源泉徴収の実務（給与と報酬の納付まで）</a></li>
+      <li><a href="/accounting/guide-denshi-choubo.html" data-recirc="next">ガイド：電子帳簿保存法への実務対応</a></li>
+      <li><a href="/accounting/guide-kyuyo-keisan.html" data-recirc="next">ガイド：給与計算と社会保険料の経理処理</a></li>
+      <li><a href="/accounting/guide-kaigake-shiharai.html" data-recirc="next">ガイド：買掛金と支払管理の実務</a></li>
+      <li><a href="/accounting/guide-tanaoroshi.html" data-recirc="next">ガイド：棚卸と在庫評価の経理処理</a></li>
+      <li><a href="/accounting/guide-shohizei-shinkoku.html" data-recirc="next">ガイド：消費税の申告・納付と簡易課税の基礎</a></li>
+      <li><a href="/accounting/guide-shohyo-hozon.html" data-recirc="next">ガイド：帳簿書類と証憑の保存ルール</a></li>
+  </ul>
+  </details>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：厚生労働省・国税庁｜最終更新：2026年12月12日</p></aside>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

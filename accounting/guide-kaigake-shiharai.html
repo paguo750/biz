@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
+<title>買掛金と支払管理の実務｜仕入計上から支払予定・残高照合までの進め方｜ビジぱぐ</title>
+<meta name="description" content="買掛金と支払管理の実務を解説します。仕入・外注費の計上タイミング、仕入先ごとの支払条件と支払予定表の作り方、請求書との突合、残高照合と古い残高の確認、支払遅延を防ぐ管理の型まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/accounting/guide-kaigake-shiharai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="買掛金と支払管理の実務｜仕入計上から支払予定・残高照合までの進め方｜ビジぱぐ">
+<meta property="og:description" content="買掛金と支払管理の実務を解説します。仕入・外注費の計上タイミング、仕入先ごとの支払条件と支払予定表の作り方、請求書との突合、残高照合と古い残高の確認、支払遅延を防ぐ管理の型まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/accounting/guide-kaigake-shiharai.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="買掛金と支払管理の実務｜仕入計上から支払予定・残高照合までの進め方｜ビジぱぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta name="twitter:image:alt" content="買掛金と支払管理の実務｜仕入計上から支払予定・残高照合までの進め方｜ビジぱぐ">
+<link rel="stylesheet" href="/style.css?v=20261211a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "経理", "item": "https://biz.pug-o.jp/accounting/"}, {"@type": "ListItem", "position": 3, "name": "買掛金と支払管理の実務"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--biz">
+<div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/accounting/">経理</a> ＞ <span aria-current="page">買掛金と支払管理の実務</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">経理｜実務ガイド</p>
+  <h1>買掛金と支払管理の実務</h1>
+  <p class="lead">買掛金は、仕入や外注の代金を後払いにする場合の「支払い待ちのお金」です。支払い漏れや二重払いは、取引先との信頼を損なうだけでなく、資金繰りの見通しも狂わせます。仕入先ごとの条件管理、支払予定表の作成、残高の照合という管理の型を整理します。請求書の受領から振込までの流れは「請求書の発行と支払業務の流れ」のページで扱っています。</p>
+</section>
+<section>
+  <h2>買掛金と未払金の使い分け</h2>
+  <p>買掛金は、通常の営業取引（商品の仕入や外注加工など）で発生した後払いの代金に使います。これに対して、固定資産の購入代金や、営業取引以外の未払いは未払金として区別するのが一般的です。区分の基準は会社ごとに決めて継続しますが、買掛金に営業取引の債務を集めておくと、仕入先への支払管理と残高確認がしやすくなります。</p>
+  <p>計上のタイミングは、請求書が届いた日ではなく、納品を受けて検収した日（役務の提供を受けた日）が基本です。請求書の到着を待って計上すると、月末に納品済み・未請求の分が漏れ、月次決算の仕入高や買掛金残高が実態とずれます。</p>
+</section>
+<section>
+  <h2>支払条件の管理と支払予定表</h2>
+  <p>仕入先ごとに、締め日、支払日、支払方法（振込・口座振替など）、振込手数料の負担を決めて一覧化します。条件は契約書や注文書で定めるもので、変更があった場合は一覧を更新し、経理と購買の双方で共有します。</p>
+  <p>支払予定表は、支払日ごとに「誰に・いくら・どの口座へ」支払うかをまとめた表です。請求書の確認が終わったものから登録し、支払日の前に合計額を確認して、預金残高との見合いを取ります。資金繰りの見通しは、この支払予定表と入金予定表を合わせて作ります。</p>
+  <ul>
+    <li>仕入先名、締め日、支払日、支払方法、振込手数料の負担</li>
+    <li>支払予定日ごとの合計額と、預金残高との見合い</li>
+    <li>源泉徴収が必要な支払いでは、差し引く税額と差引支払額</li>
+    <li>口座振替など、自動で引き落とされる支払いの区別</li>
+  </ul>
+</section>
+<section>
+  <h2>請求書との突合と支払いの実行</h2>
+  <p>支払いの前に、請求書の金額を発注内容や納品・検収の記録と突き合わせます。単価や数量の違い、値引きの反映漏れ、同じ請求書の二重登録がないかを確認します。確認済みの請求書には処理済みの印を付け、二重払いを防ぎます。</p>
+  <p>振込データは、支払予定表から作成し、作成者以外の人が金額と振込先を照合して承認します。振込先口座の変更連絡は、請求書の記載だけで変更せず、従来の連絡先への確認など、決めた手順で確認します。支払い後は、通帳の出金と支払予定を照合し、買掛金の残高を減らす処理（消込）を行います。</p>
+</section>
+<section>
+  <h2>残高照合と古い残高の確認</h2>
+  <p>月次では、買掛金の合計残高が仕入先ごとの明細（買掛金元帳）の合計と一致しているかを確認します。あわせて、仕入先から残高確認書や請求明細が届く場合は、自社の明細と突き合わせます。差がある場合は、計上漏れ、支払いの消込漏れ、値引きの未反映など、原因を特定します。</p>
+  <p>支払日を過ぎても残っている買掛金は、理由を確認します。請求書が届いていない、金額に相違があって保留している、支払い自体を忘れている、といった理由ごとに、対応と期限を決めます。古い残高を放置すると、決算の負債の金額が実態とずれます。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>支払いの遅延は、取引先の資金繰りに影響し、取引条件の悪化や取引停止につながることがあります。中小受託取引適正化法（取適法）の対象取引では、支払期日は給付を受領した日から60日以内でできる限り短い期間内に定める必要があり、遅延した場合は年率14.6％の遅延利息の支払いが求められます。対象取引かどうかは、公式案内で確認してください。</p>
+  <p>支払管理は、経理だけの仕事ではありません。発注する部門が納品・検収の記録を早く回すことで、計上と支払いの両方が正確になります。締め日までの記録の提出を、社内の約束として徹底することが大切です。</p>
+</section>
+
+<section class="points-box">
+  <h2>買掛金・支払管理のチェックリスト</h2>
+  <ul>
+    <li>仕入先ごとに締め日・支払日・支払方法を決め、一覧化したか</li>
+    <li>納品・検収の時点で仕入を計上し、請求書の到着を待っていないか</li>
+    <li>支払予定表を、支払日ごとに金額と振込先が分かる形で作っているか</li>
+    <li>買掛金の残高が、仕入先ごとの明細の合計と一致しているか</li>
+    <li>長く残っている買掛金の理由（未請求・保留など）を確認しているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.meti.go.jp/press/2025/11/20251111007/20251111007.html" target="_blank" rel="noopener">経済産業省</a>「サプライチェーン全体での支払の適正化について（取適法の施行と、支払期日を受領から60日以内に定める考え方）」</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm" target="_blank" rel="noopener">国税庁</a>「No.5930 帳簿書類等の保存期間（買掛金元帳などの帳簿は確定申告書の提出期限の翌日から原則7年間保存）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月12日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/accounting/">経理（カテゴリトップ）</a></li>
+      <li><a href="/accounting/cards.html" data-recirc="next">経理 単語カード</a></li>
+      <li><a href="/accounting/drill.html" data-recirc="next">経理 実践ドリル</a></li>
+  </ul>
+  <details class="more-list"><summary>もっと見る（残り18件）</summary>
+  <ul class="set-list">
+      <li><a href="/accounting/guide-gekiji-kessan.html" data-recirc="next">ガイド：月次決算の進め方とチェックリスト</a></li>
+      <li><a href="/accounting/guide-urikake-shokin.html" data-recirc="next">ガイド：売掛金の管理と入金消込の実務</a></li>
+      <li><a href="/accounting/guide-invoice-jitsumu.html" data-recirc="next">ガイド：インボイス制度の実務対応</a></li>
+      <li><a href="/accounting/guide-kessan-seiri.html" data-recirc="next">ガイド：決算整理仕訳の進め方</a></li>
+      <li><a href="/accounting/guide-kotei-shisan.html" data-recirc="next">ガイド：固定資産の管理と減価償却の実務</a></li>
+      <li><a href="/accounting/guide-shohizei-jitsumu.html" data-recirc="next">ガイド：消費税の実務</a></li>
+      <li><a href="/accounting/guide-keiri-calendar.html" data-recirc="next">ガイド：経理の年間カレンダーと申告スケジュール</a></li>
+      <li><a href="/accounting/guide-nencho-keiri.html" data-recirc="next">ガイド：年末調整と経理の接続</a></li>
+      <li><a href="/accounting/guide-shiwake-kanjo.html" data-recirc="next">ガイド：仕訳と勘定科目の基礎</a></li>
+      <li><a href="/accounting/guide-seikyu-shiharai.html" data-recirc="next">ガイド：請求書の発行と支払業務の流れ</a></li>
+      <li><a href="/accounting/guide-keihi-seisan.html" data-recirc="next">ガイド：経費精算のルールとチェックの進め方</a></li>
+      <li><a href="/accounting/guide-gensen-choshu.html" data-recirc="next">ガイド：源泉徴収の実務（給与と報酬の納付まで）</a></li>
+      <li><a href="/accounting/guide-denshi-choubo.html" data-recirc="next">ガイド：電子帳簿保存法への実務対応</a></li>
+      <li><a href="/accounting/guide-kyuyo-keisan.html" data-recirc="next">ガイド：給与計算と社会保険料の経理処理</a></li>
+      <li><a href="/accounting/guide-tanaoroshi.html" data-recirc="next">ガイド：棚卸と在庫評価の経理処理</a></li>
+      <li><a href="/accounting/guide-karibarai.html" data-recirc="next">ガイド：仮払金・立替金・前払金の管理</a></li>
+      <li><a href="/accounting/guide-shohizei-shinkoku.html" data-recirc="next">ガイド：消費税の申告・納付と簡易課税の基礎</a></li>
+      <li><a href="/accounting/guide-shohyo-hozon.html" data-recirc="next">ガイド：帳簿書類と証憑の保存ルール</a></li>
+  </ul>
+  </details>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：経済産業省・国税庁｜最終更新：2026年12月12日</p></aside>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

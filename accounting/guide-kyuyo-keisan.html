@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
+<title>給与計算と社会保険料の経理処理｜総支給から控除・預り金・納付までの流れ｜ビジぱぐ</title>
+<meta name="description" content="給与計算と社会保険料の経理処理を解説します。総支給額から源泉所得税・住民税・社会保険料を控除して差引支給額を求める流れ、健康保険・厚生年金の折半と標準報酬月額、預り金の仕訳と納付期限まで整理しました。">
+<link rel="canonical" href="https://biz.pug-o.jp/accounting/guide-kyuyo-keisan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="給与計算と社会保険料の経理処理｜総支給から控除・預り金・納付までの流れ｜ビジぱぐ">
+<meta property="og:description" content="給与計算と社会保険料の経理処理を解説します。総支給額から源泉所得税・住民税・社会保険料を控除して差引支給額を求める流れ、健康保険・厚生年金の折半と標準報酬月額、預り金の仕訳と納付期限まで整理しました。">
+<meta property="og:url" content="https://biz.pug-o.jp/accounting/guide-kyuyo-keisan.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="給与計算と社会保険料の経理処理｜総支給から控除・預り金・納付までの流れ｜ビジぱぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-accounting.png">
+<meta name="twitter:image:alt" content="給与計算と社会保険料の経理処理｜総支給から控除・預り金・納付までの流れ｜ビジぱぐ">
+<link rel="stylesheet" href="/style.css?v=20261211a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "経理", "item": "https://biz.pug-o.jp/accounting/"}, {"@type": "ListItem", "position": 3, "name": "給与計算と社会保険料の経理処理"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--biz">
+<div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/accounting/">経理</a> ＞ <span aria-current="page">給与計算と社会保険料の経理処理</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">経理｜実務ガイド</p>
+  <h1>給与計算と社会保険料の経理処理</h1>
+  <p class="lead">給与計算は、総支給額から税金と社会保険料を差し引き、従業員への振込額を決める作業です。差し引いた金額は会社の預り金として、期限までに国や自治体へ納めます。経理の視点から、計算の流れと控除項目の扱い、仕訳と納付のタイミングを整理します。源泉所得税の求め方は「源泉徴収の実務」のページで扱っています。</p>
+</section>
+<section>
+  <h2>給与計算の流れ</h2>
+  <p>給与計算は、勤怠の締めから始まります。基本給や各種手当に、残業代などの変動分を加えて総支給額を求め、そこから源泉所得税、住民税、健康保険料、厚生年金保険料、雇用保険料などを控除して、差引支給額を計算します。賃金は、通貨で、直接本人に、全額を、毎月1回以上、一定の期日に支払うのが原則です（労働基準法第24条の賃金支払いの5原則）。税金や社会保険料の控除は、法令に基づく例外として認められています。</p>
+  <p>計算結果は給与明細で従業員に示し、振込データを作成します。給与計算の担当者と、振込の承認者を分けるなど、金額の改ざんや誤りを防ぐ体制も大切です。</p>
+  <ol>
+    <li>勤怠データを締め、出勤日数・残業時間などを確定する</li>
+    <li>基本給・手当・残業代などを合計して総支給額を求める</li>
+    <li>源泉所得税・住民税・社会保険料・雇用保険料を計算して控除する</li>
+    <li>差引支給額を確定し、給与明細を作成する</li>
+    <li>振込データを承認し、支払日に実行する</li>
+  </ol>
+</section>
+<section>
+  <h2>社会保険料の計算（標準報酬月額と折半）</h2>
+  <p>健康保険料と厚生年金保険料は、実際の給与額そのものではなく、等級に当てはめた「標準報酬月額」に保険料率を掛けて計算します。標準報酬月額は、毎年4月から6月の報酬をもとに算定基礎届を提出して決定され（定時決定）、その年の9月から翌年8月まで使われます。昇給などで報酬が大きく変わった場合は、随時改定で見直します。</p>
+  <p>保険料は会社と従業員で折半します。計算例：標準報酬月額が300,000円の従業員の厚生年金保険料は、料率18.3％で300,000円×18.3％＝54,900円となり、従業員負担分と会社負担分はそれぞれ27,450円です。健康保険の料率は加入する保険者や都道府県で異なるため、最新の料率表で確認します。雇用保険料は賃金総額に料率を掛けて求め、料率は事業の種類と年度で変わります。</p>
+</section>
+<section>
+  <h2>控除項目の経理処理（預り金と法定福利費）</h2>
+  <p>給与を計上するときは、総支給額を給与手当などの費用とし、控除した源泉所得税・住民税・社会保険料（従業員負担分）を預り金、差引支給額を未払金（または普通預金）として記録します。預り金は、納付するまで会社が預かっているお金であり、会社の費用ではありません。</p>
+  <p>会社負担分の社会保険料は、法定福利費として費用に計上します。従業員負担分と会社負担分を合わせた金額を、納付期限までに納めます。預り金の残高が納付額と一致しているかを、月次で確認することが大切です。</p>
+  <ul>
+    <li>源泉所得税・住民税・社会保険料（従業員負担分）：預り金として計上し、納付時に取り崩す</li>
+    <li>社会保険料（会社負担分）：法定福利費として費用に計上する</li>
+    <li>差引支給額：未払金として計上し、振込時に取り崩す</li>
+  </ul>
+</section>
+<section>
+  <h2>納付のタイミング</h2>
+  <p>控除した金額の納付期限は項目ごとに異なります。源泉所得税は原則として給与を支払った月の翌月10日まで、住民税の特別徴収分も翌月10日までです。健康保険・厚生年金保険の保険料は、対象月の翌月末日までに納付します。たとえば4月分の保険料の納付期限は5月末日です。当月支払う給与からは、前月分の保険料を差し引くことができるため、控除と納付の対応関係を整理しておきます。</p>
+  <p>雇用保険料と労災保険料（労働保険料）は、毎月の納付ではなく、年度更新で1年分を申告・納付するのが基本です。従業員から毎月控除した雇用保険料は、預り金として管理し、年度更新の納付と精算します。</p>
+</section>
+<section>
+  <h2>使うときの注意点</h2>
+  <p>給与計算の誤りは、従業員の生活と信頼に直結します。入社・退社、扶養の変更、住所変更などの異動情報が、計算に反映されているかを毎月確認します。標準報酬月額の決定通知が届いたら、給与計算の設定と照合します。</p>
+  <p>保険料率や税額表は改定されることがあります。年度の切り替え時期には、最新の料率と税額表を使っているかを確認してください。個別の加入要件や届出の判断は、日本年金機構や労働局などの公式案内の確認を前提にしてください。</p>
+</section>
+
+<section class="points-box">
+  <h2>給与計算・経理処理のチェックリスト</h2>
+  <ul>
+    <li>勤怠データ（出勤日数・残業時間など）を締切日までに確定しているか</li>
+    <li>標準報酬月額が、定時決定・随時改定の結果と一致しているか</li>
+    <li>源泉所得税・住民税・社会保険料の控除額を、根拠資料と照合しているか</li>
+    <li>控除した金額を預り金として計上し、納付期限を管理しているか</li>
+    <li>会社負担分の社会保険料を、法定福利費として計上しているか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20140527.html" target="_blank" rel="noopener">日本年金機構</a>「従業員の報酬月額の届出（算定基礎届は4〜6月の報酬で届出し、標準報酬月額は9月から翌年8月まで使用）」</li>
+    <li><a href="https://www.nenkin.go.jp/service/pamphlet/kaigai/Payment_Guide.files/Payment_Guide_Japanese.pdf" target="_blank" rel="noopener">日本年金機構</a>「厚生年金保険料等の納付（納付期限は対象月の翌月末日、被保険者負担分は標準報酬月額×保険料率÷2の折半）」</li>
+    <li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html" target="_blank" rel="noopener">厚生労働省</a>「労働条件・職場環境に関するルール（賃金支払いの5原則：通貨払い・直接払い・全額払い・毎月1回以上払い・一定期日払い）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月12日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/accounting/">経理（カテゴリトップ）</a></li>
+      <li><a href="/accounting/cards.html" data-recirc="next">経理 単語カード</a></li>
+      <li><a href="/accounting/drill.html" data-recirc="next">経理 実践ドリル</a></li>
+  </ul>
+  <details class="more-list"><summary>もっと見る（残り18件）</summary>
+  <ul class="set-list">
+      <li><a href="/accounting/guide-gekiji-kessan.html" data-recirc="next">ガイド：月次決算の進め方とチェックリスト</a></li>
+      <li><a href="/accounting/guide-urikake-shokin.html" data-recirc="next">ガイド：売掛金の管理と入金消込の実務</a></li>
+      <li><a href="/accounting/guide-invoice-jitsumu.html" data-recirc="next">ガイド：インボイス制度の実務対応</a></li>
+      <li><a href="/accounting/guide-kessan-seiri.html" data-recirc="next">ガイド：決算整理仕訳の進め方</a></li>
+      <li><a href="/accounting/guide-kotei-shisan.html" data-recirc="next">ガイド：固定資産の管理と減価償却の実務</a></li>
+      <li><a href="/accounting/guide-shohizei-jitsumu.html" data-recirc="next">ガイド：消費税の実務</a></li>
+      <li><a href="/accounting/guide-keiri-calendar.html" data-recirc="next">ガイド：経理の年間カレンダーと申告スケジュール</a></li>
+      <li><a href="/accounting/guide-nencho-keiri.html" data-recirc="next">ガイド：年末調整と経理の接続</a></li>
+      <li><a href="/accounting/guide-shiwake-kanjo.html" data-recirc="next">ガイド：仕訳と勘定科目の基礎</a></li>
+      <li><a href="/accounting/guide-seikyu-shiharai.html" data-recirc="next">ガイド：請求書の発行と支払業務の流れ</a></li>
+      <li><a href="/accounting/guide-keihi-seisan.html" data-recirc="next">ガイド：経費精算のルールとチェックの進め方</a></li>
+      <li><a href="/accounting/guide-gensen-choshu.html" data-recirc="next">ガイド：源泉徴収の実務（給与と報酬の納付まで）</a></li>
+      <li><a href="/accounting/guide-denshi-choubo.html" data-recirc="next">ガイド：電子帳簿保存法への実務対応</a></li>
+      <li><a href="/accounting/guide-kaigake-shiharai.html" data-recirc="next">ガイド：買掛金と支払管理の実務</a></li>
+      <li><a href="/accounting/guide-tanaoroshi.html" data-recirc="next">ガイド：棚卸と在庫評価の経理処理</a></li>
+      <li><a href="/accounting/guide-karibarai.html" data-recirc="next">ガイド：仮払金・立替金・前払金の管理</a></li>
+      <li><a href="/accounting/guide-shohizei-shinkoku.html" data-recirc="next">ガイド：消費税の申告・納付と簡易課税の基礎</a></li>
+      <li><a href="/accounting/guide-shohyo-hozon.html" data-recirc="next">ガイド：帳簿書類と証憑の保存ルール</a></li>
+  </ul>
+  </details>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：日本年金機構・日本年金機構・厚生労働省｜最終更新：2026年12月12日</p></aside>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>

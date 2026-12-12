@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26292d">
+<title>設備投資の判断｜回収期間と投資対効果の計算、資金計画との合わせ方｜ビジぱぐ</title>
+<meta name="description" content="設備投資の判断方法を整理します。投資額の全体像（付帯費用・運転資金）、回収期間法、投資利益率、現在価値で見る考え方、感度分析と、借入返済・減価償却・税制措置との関係を数字例つきで解説します。投資後の実績確認の進め方も示します。">
+<link rel="canonical" href="https://biz.pug-o.jp/finance/guide-setsubi-toshi.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ビジぱぐ">
+<meta property="og:title" content="設備投資の判断｜回収期間と投資対効果の計算、資金計画との合わせ方｜ビジぱぐ">
+<meta property="og:description" content="設備投資の判断方法を整理します。投資額の全体像（付帯費用・運転資金）、回収期間法、投資利益率、現在価値で見る考え方、感度分析と、借入返済・減価償却・税制措置との関係を数字例つきで解説します。投資後の実績確認の進め方も示します。">
+<meta property="og:url" content="https://biz.pug-o.jp/finance/guide-setsubi-toshi.html">
+<meta property="og:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="設備投資の判断｜回収期間と投資対効果の計算、資金計画との合わせ方｜ビジぱぐ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-finance.png">
+<meta name="twitter:image:alt" content="設備投資の判断｜回収期間と投資対効果の計算、資金計画との合わせ方｜ビジぱぐ">
+<link rel="stylesheet" href="/style.css?v=20261211a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "財務", "item": "https://biz.pug-o.jp/finance/"}, {"@type": "ListItem", "position": 3, "name": "設備投資の判断（回収期間と投資対効果）"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="hb hb--biz">
+<div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
+</header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/finance/">財務</a> ＞ <span aria-current="page">設備投資の判断（回収期間と投資対効果）</span></nav>
+<section class="hub-head">
+  <p class="hub-eyebrow">財務｜実務ガイド</p>
+  <h1>設備投資の判断（回収期間と投資対効果）</h1>
+  <p class="lead">設備投資は、大きな現金を先に出し、将来の売上やコスト削減で回収する判断です。回収に何年かかるか、投資に対してどれだけ利益が得られるか、そして資金繰りが耐えられるかを分けて確認することが判断の土台です。代表的な計算方法と、数字例での確認手順を整理します。</p>
+</section>
+<section>
+  <h2>投資額と効果の全体像をそろえる</h2>
+  <p>投資額は設備の本体価格だけではありません。搬入・据付工事、電気工事、試運転、研修、旧設備の撤去費用など、稼働までに必要な支出を含めた総額で判断します。生産量が増える場合は、材料や売掛金の増加に伴う運転資金の増加も、実質的な投資の一部です。</p>
+  <p>効果の側は、売上増加による粗利の増加、材料費・外注費・人件費などの削減、品質向上による不良率の低下などを、金額に直して見積もります。見積もりには前提（稼働率、単価、受注量）を明記し、前提が崩れた場合の幅も合わせて持っておくことが大切です。</p>
+</section>
+<section>
+  <h2>回収期間法の計算</h2>
+  <p>回収期間法は、投資額を年間の回収額（投資によって増える現金の流れ）で割り、何年で元が取れるかを見る方法です。たとえば投資総額1,200万円、年間の増分キャッシュフロー（利益の増加分に減価償却費を加えた現金ベースの回収額）が300万円なら、回収期間は1,200万円÷300万円＝4.0年です。</p>
+  <p>回収期間が設備の使用可能期間より十分に短いかが、まずの判断材料になります。計算が単純で分かりやすい反面、回収後の効果や、お金の時間価値（将来の現金は現在の現金より価値が低いこと）を考慮しない点が限界です。回収額が年ごとに変わる場合は、累計が投資額に達する年を追って計算します。</p>
+  <ul>
+    <li>回収期間＝投資総額÷年間の増分キャッシュフロー</li>
+    <li>数字例：1,200万円÷300万円＝4.0年</li>
+    <li>比べる相手：設備の使用可能期間・耐用年数、借入の返済期間</li>
+  </ul>
+</section>
+<section>
+  <h2>投資利益率と現在価値の考え方</h2>
+  <p>投資利益率（ROI）は、年平均の利益増加分÷投資額で見る方法です。利益の増加分が年平均180万円、投資額1,200万円なら15％となります。借入の金利と比べることで、借りて投資する意味があるかの目安にもなります。ただし利益は減価償却の方法で変わるため、現金ベースの回収期間と合わせて見ることが大切です。</p>
+  <p>現在価値で見る方法（正味現在価値、NPV）は、将来の回収額を割引率で現在の価値に直し、投資額と比べます。たとえば年300万円の回収が5年間続き、割引率5％なら、現在価値は300万円×4.329（年金現価係数）＝約1,299万円で、投資額1,200万円を約99万円上回ります。割引率の設定で結果が変わるため、自社の借入金利などを参考に前提を明記して使います。</p>
+</section>
+<section>
+  <h2>感度分析で前提の弱さを見る</h2>
+  <p>投資判断の見積もりは、売上増加や稼働率などの前提に依存します。前提が10〜20％下振れた場合に回収期間が何年になるかを試算する感度分析を行うと、判断の余裕の大きさが見えます。たとえば回収額が300万円から240万円（20％減）になれば、回収期間は1,200万円÷240万円＝5.0年へ延びます。</p>
+  <p>下振れ時にも借入返済と資金繰りが耐えられるかを確認することが、感度分析の目的です。受注が確定している投資と、見込みに依存する投資では、前提の確実性が違います。段階的に投資する、リースや中古設備で初期支出を抑えるといった選択肢も、リスクの調整手段になります。</p>
+</section>
+<section>
+  <h2>資金計画・減価償却・税制との関係</h2>
+  <p>設備投資の資金は、自己資金、借入、リース、割賦などの組み合わせでまかないます。借入の場合は返済期間を設備の使用期間や回収期間と合わせ、月々の返済額を資金繰り表に入れて確認します。購入代金の支払いが稼働前に集中する場合は、その時期の残高にも注意が必要です。</p>
+  <p>会計上は、設備の取得価額を耐用年数にわたって減価償却費として費用化します。現金の支出は購入時に出ますが、費用は数年に分かれるため、投資直後は現金が減り、利益への影響は緩やかに現れます。税制面では、中小企業経営強化税制や中小企業投資促進税制のように、一定の設備投資で特別償却や税額控除を受けられる場合がありますが、対象設備や手続きの順序に要件があるため、投資前に確認が必要です。</p>
+</section>
+<section>
+  <h2>実務で何に活きるか</h2>
+  <p>回収期間、投資利益率、感度分析をそろえておくと、設備投資の可否を感覚ではなく前提と数字で議論できます。投資後に実績を追い、見積もりと比べることで、次の投資判断の精度も上がります。</p>
+  <p>金融機関への設備資金の相談でも、見積書に加えて回収計画と返済計画を示せることが、金額と期間の妥当性を伝える材料になります。投資は、買う判断と資金の判断をセットで行うことが実務の形です。</p>
+</section>
+
+<section class="points-box">
+  <h2>判断する前のチェックリスト</h2>
+  <ul>
+    <li>投資額に、付帯工事・搬入・初期費用など本体以外の支出を含めたか</li>
+    <li>投資によって増える売上・減る費用を、根拠とともに見積もったか</li>
+    <li>維持費、修繕、保険、人員など投資後に増える費用を含めたか</li>
+    <li>回収期間と、設備の使用可能期間・耐用年数を比べたか</li>
+    <li>購入代金の支払いと借入返済が、資金繰り表で無理のない形か確認したか</li>
+  </ul>
+</section>
+<section class="post-sources">
+  <h2>出典（一次情報）</h2>
+  <ul>
+    <li><a href="https://j-net21.smrj.go.jp/publicsupport/ffsr28000000caa6.html" target="_blank" rel="noopener">中小企業基盤整備機構（J-Net21）</a>「中小企業経営強化税制・中小企業投資促進税制の解説（一定の設備投資で特別償却や税額控除を受けられる場合があること、対象設備・要件・手続きの順序の確認ポイント。2026年12月12日確認）」</li>
+    <li><a href="https://www.chusho.meti.go.jp/faq/faq/faq18_shokibo.html" target="_blank" rel="noopener">中小企業庁</a>「小規模企業対策に関するよくある質問（設備購入代金の一部を無利子で融資する制度や、設備を割賦販売・リースで導入できる小規模企業設備資金制度の案内。2026年12月12日確認）」</li>
+    <li><a href="https://www.jfc.go.jp/n/finance/search/01_sinkikaigyou_m.html" target="_blank" rel="noopener">日本政策金融公庫</a>「融資制度と申込みに必要な書類の案内（決算書・確定申告書、場合により試算表や見積書、資金繰り表の様式など、審査で確認される資料の範囲。2026年12月12日確認）」</li>
+  </ul>
+  <p class="src">上記の公表資料をもとに、2026年12月12日に確認して整理しました。制度や料率・期限は年度や条件で変わる場合があります。実際の手続きでは、必ず最新の公式案内を確認してください。</p>
+</section>
+<aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
+  <h2>あわせて学ぶ</h2>
+  <ul class="set-list">
+      <li><a href="/finance/">財務（カテゴリトップ）</a></li>
+      <li><a href="/finance/cards.html" data-recirc="next">財務 単語カード</a></li>
+      <li><a href="/finance/drill.html" data-recirc="next">財務 実践ドリル</a></li>
+  </ul>
+  <details class="more-list"><summary>もっと見る（残り18件）</summary>
+  <ul class="set-list">
+      <li><a href="/finance/guide-shikin-guri.html" data-recirc="next">ガイド：資金繰り表の作り方と読み方</a></li>
+      <li><a href="/finance/guide-ginko-yushi.html" data-recirc="next">ガイド：銀行との付き合い方と融資資料の基礎</a></li>
+      <li><a href="/finance/guide-yoshin-kaishu.html" data-recirc="next">ガイド：売掛金の与信管理と回収の進め方</a></li>
+      <li><a href="/finance/guide-risk-hedge.html" data-recirc="next">ガイド：為替・金利リスクとヘッジ手段の基礎</a></li>
+      <li><a href="/finance/guide-shiharai-site.html" data-recirc="next">ガイド：支払いサイトと手形・でんさいの基礎</a></li>
+      <li><a href="/finance/guide-nozei-yotei.html" data-recirc="next">ガイド：納税の支払い時期を見込んだ資金計画</a></li>
+      <li><a href="/finance/guide-genka-keisan.html" data-recirc="next">ガイド：原価計算の実務</a></li>
+      <li><a href="/finance/guide-naibu-tousei.html" data-recirc="next">ガイド：内部統制と監査対応の基礎</a></li>
+      <li><a href="/finance/guide-chuki-keikaku.html" data-recirc="next">ガイド：中期経営計画と数値計画の作り方</a></li>
+      <li><a href="/finance/guide-kessansho-yomikata.html" data-recirc="next">ガイド：決算書の読み方（貸借対照表・損益計算書・キャッシュフロー）</a></li>
+      <li><a href="/finance/guide-zaimu-shihyo.html" data-recirc="next">ガイド：財務指標の見方と計算（安全性・収益性・効率性）</a></li>
+      <li><a href="/finance/guide-yosan-kanri.html" data-recirc="next">ガイド：予算管理と予実差異分析の進め方</a></li>
+      <li><a href="/finance/guide-yushi-shinsa.html" data-recirc="next">ガイド：融資審査で金融機関が見ているポイント</a></li>
+      <li><a href="/finance/guide-cashflow-keiei.html" data-recirc="next">ガイド：キャッシュフロー経営と黒字倒産の防ぎ方</a></li>
+      <li><a href="/finance/guide-untenshikin.html" data-recirc="next">ガイド：運転資金と回転期間の考え方</a></li>
+      <li><a href="/finance/guide-son-eki-bunki.html" data-recirc="next">ガイド：損益分岐点と限界利益の計算</a></li>
+      <li><a href="/finance/guide-chotatsu-hikaku.html" data-recirc="next">ガイド：資金調達手段の比較（融資・リース・ファクタリング等）</a></li>
+      <li><a href="/finance/guide-gekiji-zaimu-hokoku.html" data-recirc="next">ガイド：月次財務報告と経営会議で見る数字</a></li>
+  </ul>
+  </details>
+  <div class="ad-slot" aria-hidden="true"></div>
+<aside class="source-note"><p>出典：中小企業基盤整備機構（J-Net21）・中小企業庁・日本政策金融公庫｜最終更新：2026年12月12日</p></aside>
+</div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="/about/">ビジぱぐについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
+    </nav>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
+    <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+</footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
+</body>
+</html>
