@@ -1730,6 +1730,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     $('wb-flash-hint').style.display = flipped ? 'none' : 'block';
     $('wb-flip').textContent = flipped ? '表に戻る' : '答えを見る';
     if (!flipped) return;
+    gaFs('wordbook_card_flip', {});
     gaFs('wordbook_card_flip', {set_id: info.set.id, position: studyPos + 1, total: deck.length});
     $('wb-known').style.display = 'inline-block';
     $('wb-still').style.display = 'inline-block';
@@ -1899,6 +1900,8 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   $('wb-known').addEventListener('click', function () {
     var ref = currentRef();
     if (!ref) return;
+    gaFs('answer_submit', {source: 'wordbook', result: 'correct'});
+    gaFs('answer_correct', {source: 'wordbook', result: 'correct'});
     gaFs('answer_submit', {source: 'wordbook', result: 'correct', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1});
     gaFs('answer_correct', {source: 'wordbook', result: 'correct', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1});
     if (state.known.indexOf(ref) < 0) {
@@ -1926,6 +1929,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   });
   $('wb-still').addEventListener('click', function () {
     var ref = currentRef();
+    if (ref) { gaFs('answer_submit', {source: 'wordbook', result: 'incorrect'}); gaFs('answer_incorrect', {source: 'wordbook', result: 'incorrect'}); }
     if (ref) { gaFs('answer_submit', {source: 'wordbook', result: 'incorrect', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1}); gaFs('answer_incorrect', {source: 'wordbook', result: 'incorrect', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1}); }
     if (ref) {
       if (!Array.isArray(state.weak)) state.weak = [];
@@ -4215,6 +4219,6 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   ga('wordbook_open', { total: state.marks.length });
 })();
 </script>
-<script src="/recirc.js" defer></script>
+<script src="../recirc.js" defer></script>
 </body>
 </html>
