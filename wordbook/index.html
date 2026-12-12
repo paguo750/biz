@@ -511,6 +511,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 
 <p style="margin-top:28px"><a href="/wordbook/about/">自作単語帳について（使い方・注意）</a>／<a href="/#categories">学ぶカテゴリ一覧へ</a></p>
 </div>
+<section class="pv-batch3-daily" style="margin:20px auto;max-width:860px;padding:14px 16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">今日の1問から</h2><p style="color:#333">毎日少しずつ積み上げるのが近道です。<a data-recirc="daily" href="/wordbook/">今日の単語カードを始める</a></p></section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -532,10 +533,17 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   var DAILY_CAP = 50;
   var RANKS = [[0, '見習い'], [30, '初級'], [100, '中級'], [250, '上級'], [500, '熟練'], [1000, '達人']];
   function $(id) { return document.getElementById(id); }
-  function ga(name) {
+  function ga(name, params) {
     if (typeof window.gtag === 'function') {
-      try { window.gtag('event', name, {}); } catch (e) { /* ignore */ }
+      try { window.gtag('event', name, params || {}); } catch (e) { /* ignore */ }
     }
+  }
+  /* 全画面計測（2026-12-12）: 開始=wordbook_fullscreen / 終了=wordbook_fullscreen_exit。
+     site/host は hostname（GA4標準hostnameでもサイト別人数が取れる） */
+  function gaFs(name, extra) {
+    var p = { site: location.hostname, host: location.hostname, page_path: location.pathname };
+    if (extra) for (var k in extra) p[k] = extra[k];
+    ga(name, p);
   }
   function today() {
     var d = new Date();
@@ -1395,10 +1403,14 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     return !!(document.fullscreenElement || $('wb-study-main').classList.contains('wb-pseudo-fs'));
   }
   var savedScrollY = null;
+  var fsWasActive = false, fsStartedAt = 0;
   function fsPaint() {
     /* 全画面中は左上の「元の画面に戻す」があるため、下部の終了ボタンは出さない */
     if (fsBtn) fsBtn.style.display = fsActive() ? 'none' : '';
     var lock = fsActive();
+    if (lock && !fsWasActive) { fsStartedAt = Date.now(); gaFs('wordbook_fullscreen'); }
+    else if (!lock && fsWasActive) { gaFs('wordbook_fullscreen_exit', { duration_sec: fsStartedAt ? Math.round((Date.now() - fsStartedAt) / 1000) : 0 }); fsStartedAt = 0; }
+    fsWasActive = lock;
     document.documentElement.classList.toggle('wb-fs-lock', lock);
     document.body.classList.toggle('wb-fs-lock', lock);
     if (lock && savedScrollY === null) {
@@ -3078,9 +3090,9 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
     });
   }
-  /* トップ等から /wordbook/#game のようにタブへ直行できる */
+  /* トップ等から /wordbook/#tab-game のようにタブへ直行できる */
   try {
-    var hashTab = String(location.hash || '').replace('#', '');
+    var hashTab = String(location.hash || '').replace('#', '').replace(/^tab-/, '');
     if (['study', 'book', 'add', 'game', 'data'].indexOf(hashTab) >= 0
         && hashTab !== 'study') {
       setTimeout(function () { showView(hashTab); }, 0);
@@ -3805,5 +3817,6 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 })();
 </script>
 
+<script src="../recirc.js" defer></script>
 </body>
 </html>
