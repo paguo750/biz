@@ -44,6 +44,13 @@
 .wb-cardrow .wb-known-badge{font-size:.75rem;color:#2e7d4f;border:1px solid #2e7d4f;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .wb-star{padding:5px 11px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:.95rem;white-space:nowrap}
 .wb-star.on{background:var(--navy);color:#fff}
+.wb-guide{background:#eef6fb;color:#1c2b36;border:2px solid var(--navy);border-radius:14px;padding:12px 16px;margin:12px 0}
+.wb-guide b{color:var(--navy)}
+.wb-guide ol{margin:6px 0 0;padding-left:1.4em}
+.wb-guide li{margin:3px 0}
+.wb-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:12px 22px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;max-width:92vw;text-align:center}
+.wb-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 .wb-move{padding:5px 9px;border-radius:8px;border:1px solid #c6cbd0;background:#fff;color:var(--navy-dark);cursor:pointer}
 .wb-move:disabled{opacity:.35;cursor:default}
 .wb-bulk{margin:8px 0}
@@ -136,6 +143,26 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 #wb-study-main.wb-pseudo-fs .wb-flash-front,#wb-study-main:fullscreen .wb-flash-front{font-size:1.5rem}
 #wb-study-main.wb-pseudo-fs .wb-flash-back,#wb-study-main:fullscreen .wb-flash-back{font-size:1.15rem}
 @media (prefers-color-scheme:dark){#wb-study-main.wb-pseudo-fs,#wb-study-main:fullscreen{background:#211e1a;color:#f0ebe2}#wb-study-main.wb-pseudo-fs #wb-study-count,#wb-study-main:fullscreen #wb-study-count{color:#b8b0a2}}
+/* 全画面チェック一列＋解説拡大 2026-12-12 */
+#wb-study-main.wb-pseudo-fs .wb-nav-row3,#wb-study-main:fullscreen .wb-nav-row3{flex-wrap:nowrap;gap:6px}
+#wb-study-main.wb-pseudo-fs .wb-nav-row3 label,#wb-study-main:fullscreen .wb-nav-row3 label{flex:1 1 0;justify-content:center;padding:8px 2px;font-size:.92rem;gap:4px;white-space:nowrap}
+#wb-study-main.wb-pseudo-fs .wb-nav-row3 input[type="checkbox"],#wb-study-main:fullscreen .wb-nav-row3 input[type="checkbox"]{width:18px;height:18px;flex:none}
+#wb-study-main.wb-pseudo-fs .wb-study-nav button#wb-explain,#wb-study-main:fullscreen .wb-study-nav button#wb-explain{padding:17px 38px;font-size:1.18rem}
+@media (max-height:520px){
+#wb-study-main.wb-pseudo-fs .wb-study-nav button#wb-explain,#wb-study-main:fullscreen .wb-study-nav button#wb-explain{padding:9px 26px;font-size:1.02rem}
+}
+
+/* wb-tidy-20261212 */
+.wb-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.wb-tabs button,.wb-tabs a{flex:0 0 auto;white-space:nowrap}
+.wb-fold{border:1px solid #cfd8e3;border-radius:14px;padding:12px 14px;margin:14px 0;background:#f4f8fc;color:#1c2b36}
+.wb-fold>summary{cursor:pointer;font-weight:800;list-style:none}
+.wb-fold>summary::-webkit-details-marker{display:none}
+.wb-fold>summary::after{content:" ＋開く";font-size:.82rem;color:#5a6b78}
+.wb-fold[open]>summary::after{content:" −閉じる"}
+@media (prefers-color-scheme:dark){.wb-fold{background:#1a242e;color:#e8f1f7;border-color:#33475a}.wb-fold>summary::after{color:#9db4c4}}
+@media (min-width:900px){.wb-fold{padding:14px 18px}}
+
 .wb-resume{background:#fdf6e3;border:1px solid #e3cf8a;border-radius:10px;padding:12px 14px;margin:12px 0}
 .wb-error{background:#fdeeee;border:1px solid #d88;border-radius:10px;padding:12px 14px;margin:12px 0;color:#8a2a2a}
 .wb-bigbtn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:1.35rem;border-radius:14px;padding:24px 12px;margin:14px 0 8px;text-decoration:none;box-shadow:0 2px 5px rgba(0,0,0,.12),0 12px 26px rgba(0,0,0,.12)}
@@ -149,6 +176,30 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 @media (max-width:560px){.wb-board{grid-template-columns:repeat(5,1fr)}}
 .wb-dice{font-size:2.4rem;text-align:center;margin:6px 0;min-height:3rem}
 .wb-msg{border:2px solid var(--navy);border-radius:14px;padding:14px 16px;background:#fff;margin:12px 0;white-space:pre-line;line-height:1.7}
+
+/* 二本柱・切り替えバー（受験サイトと同じ形 2026-12-08） */
+body{padding-bottom:150px}
+.wb-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.wb-duo a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px 10px;font-weight:800;font-size:1.05rem;background:#fff;color:#412a68;border:2px solid #5b3a8e}
+.wb-duo a small{display:block;font-weight:700;font-size:.82rem;color:#6b5a8a;margin-top:4px}
+.wb-duo a.on{background:#5b3a8e;color:#fff}.wb-duo a.on small{color:#e4dcf5}
+.wb-game-cta{display:block;text-align:center;text-decoration:none;background:#412a68;color:#fff;border-radius:14px;padding:18px 12px;font-size:1.2rem;font-weight:800;margin:16px 0 6px}
+.wb-game-cta-note{text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.switchbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;color:#26231f;border-top:2px solid #5b3a8e;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(65,42,104,.18)}
+.switchbar-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.switchbar .coin-line{grid-column:1/-1;text-align:center;font-weight:900;color:#412a68}
+.switchbar .coin-line small{font-weight:700;color:#6b5a8a}
+.switchbar a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;padding:13px 8px;font-weight:800;background:#fff;color:#412a68;border:2px solid #5b3a8e}
+.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}
+.wb-tabs a{padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:.95rem;text-decoration:none}
+button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-color:#d9a441!important}
+@media (prefers-color-scheme:dark){.switchbar{background:#1d1826;color:#f0ebe2}.switchbar .coin-line{color:#d9c8ff}.switchbar .coin-line small{color:#b8a8d9}.switchbar a{background:#2a2138;color:#d9c8ff}.switchbar a[aria-current="page"]{background:#5b3a8e;color:#fff}.wb-duo a{background:#2a2138;color:#e4dcf5}.wb-duo a small{color:#b8a8d9}.wb-duo a.on{background:#5b3a8e;color:#fff}}
+/* wb-tidy-tweak-20261212 */
+@media (max-width:560px){
+  .wb-duo a{padding:10px 8px;font-size:.92rem}
+  .wb-duo a small{font-size:.72rem}
+  h1{margin:8px 0}
+}
 
 /* businessman ikusei (biz-only) */
 .wb-ik-head{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
@@ -170,25 +221,20 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 .wb-ik-log{margin:6px 0;padding-left:1.2em;font-size:.9rem}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "自作単語帳", "item": "https://biz.pug-o.jp/wordbook/"}, {"@type": "ListItem", "position": 3, "name": "自作単語帳の使い方"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="hb hb--biz">
 <div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a>
-      <a href="/wordbook/about/" class="nav-push">自作単語帳</a>
-      <a href="/news/">ビジネスニュース</a>
-      <a href="/#categories">学ぶカテゴリ</a>
-      <a href="/about/">ビジぱぐについて</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/about/" class="nav-push">自作単語帳</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/about/">ビジぱぐについて</a></nav>
 </header>
 <main id="main">
 <div class="wrap">
-<nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ <span aria-current="page">自作単語帳について</span></nav>
+<p class="crumbs"><a href="/">トップ</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ 自作単語帳について</p>
 <h1>自作単語帳について</h1>
 <a class="wb-bigbtn" href="/wordbook/">★ 自作単語帳を開く →</a>
 <p style="text-align:center;margin:0 0 18px">一問一答の単語カードを集めて、隙間時間に手軽に・無料で・効率的に。登録不要です。</p>
-<p>ビジネスで必要な知識を、一問一答で手軽に・無料で・効率的に学ぶための道具が、この「自作単語帳」です。隙間時間に一問だけ解くところから始めて、学習で貯まるコインとビジネスマン育成で積み上げが見えます。このサイトの単語カードは、全11セット・480枚あります。その中には、いまの自分の仕事に必要なものと、そうでないものが混ざっています。「自作単語帳」は、必要なカードに★を付けて集め、自分の順番で繰り返し学習するための道具です。このサイトの1番の売りとして、単語カード機能の中心に置いています。</p>
+<p>ビジネスで必要な知識を、一問一答で手軽に・無料で・効率的に学ぶための道具が、この「自作単語帳」です。隙間時間に一問だけ解くところから始めて、学習で貯まるコインとビジネスマン育成で積み上げが見えます。このサイトの単語カードには、仕事で使う言葉がカテゴリごとに集まっています。その中には、いまの自分の仕事に必要なものと、そうでないものが混ざっています。「自作単語帳」は、必要なカードに★を付けて集め、自分の順番で繰り返し学習するための道具です。このサイトの1番の売りとして、単語カード機能の中心に置いています。</p>
 
 <h2>使い方</h2>
 <ol>
@@ -247,17 +293,17 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
 <h2>関連リンク</h2>
 <ul>
 <li><a href="/wordbook/">自作単語帳を開く</a></li>
-<li><a href="/excel/practice-cards.html">単語カード：Excel実践編</a>（40枚）</li>
-<li><a href="/backoffice/cards.html">単語カード：経理・総務の基礎</a>（30枚）</li>
-<li><a href="/ai/cards.html">AI用語 単語カード</a>（40枚）</li>
-<li><a href="/terms/cards.html">単語カード：ビジネス用語・フレームワーク</a>（40枚）</li>
-<li><a href="/management/cards.html">単語カード：経営・経済の基礎</a>（40枚）</li>
-<li><a href="/manners/cards.html">単語カード：ビジネスマナー・文書</a>（90枚）</li>
-<li><a href="/tenshoku/cards.html">単語カード：転職</a>（30枚）</li>
-<li><a href="/marketing/cards.html">単語カード：マーケティング基礎</a>（40枚）</li>
-<li><a href="/startup/cards.html">単語カード：起業・副業の基礎</a>（30枚）</li>
-<li><a href="/accounting/cards.html">単語カード：経理</a>（50枚）</li>
-<li><a href="/finance/cards.html">単語カード：財務</a>（50枚）</li>
+<li><a href="/excel/practice-cards.html">単語カード：Excel実践編</a></li>
+<li><a href="/backoffice/cards.html">単語カード：経理・総務の基礎</a></li>
+<li><a href="/ai/cards.html">AI用語 単語カード</a></li>
+<li><a href="/terms/cards.html">単語カード：ビジネス用語・フレームワーク</a></li>
+<li><a href="/management/cards.html">単語カード：経営・経済の基礎</a></li>
+<li><a href="/manners/cards.html">単語カード：ビジネスマナー・文書</a></li>
+<li><a href="/tenshoku/cards.html">単語カード：転職</a></li>
+<li><a href="/marketing/cards.html">単語カード：マーケティング基礎</a></li>
+<li><a href="https://fukugyo.pug-o.jp/startup/cards.html">起業・副業の基礎 単語カード</a></li>
+<li><a href="/accounting/cards.html">単語カード：経理</a></li>
+<li><a href="/finance/cards.html">単語カード：財務</a></li>
 <li><a href="/#categories">学ぶカテゴリ一覧</a></li>
 </ul>
 </div>
@@ -270,7 +316,7 @@ html.wb-fs-lock,body.wb-fs-lock{overflow:hidden!important;overscroll-behavior:no
       <a href="/contact/">お問い合わせ</a>
       <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">ぱぐお公式LINE（友だち追加）</a>
     </nav>
-    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a></p>
+    <p class="src">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></p>
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
   </div>
 </footer>
