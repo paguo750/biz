@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#26292d">
-<title>Excel実践編 実践ドリル（全40問）｜関数とピボットの知識｜ビジぱぐ</title>
-<meta name="description" content="Excelの関数とピボットテーブルの知識を定着させる実践ドリル（全40問）。VLOOKUPとXLOOKUPの違い、SUMIFSとCOUNTIFSの使い分け、#N/Aエラーの読み方、ピボットテーブルの考え方など、単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。">
+<title>Excel実践編 実践ドリル｜関数とピボットの知識｜ビジぱぐ</title>
+<meta name="description" content="Excelの関数とピボットテーブルの知識を定着させる実践ドリル。VLOOKUPとXLOOKUPの違い、SUMIFSとCOUNTIFSの使い分け、#N/Aエラーの読み方、ピボットテーブルの考え方など、単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。">
 <link rel="canonical" href="https://biz.pug-o.jp/excel/practice-drill.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビジぱぐ">
-<meta property="og:title" content="Excel実践編 実践ドリル（全40問）｜関数とピボットの知識｜ビジぱぐ">
-<meta property="og:description" content="Excelの関数とピボットテーブルの知識を定着させる実践ドリル（全40問）。VLOOKUPとXLOOKUPの違い、SUMIFSとCOUNTIFSの使い分け、#N/Aエラーの読み方、ピボットテーブルの考え方など、単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。">
+<meta property="og:title" content="Excel実践編 実践ドリル｜関数とピボットの知識｜ビジぱぐ">
+<meta property="og:description" content="Excelの関数とピボットテーブルの知識を定着させる実践ドリル。VLOOKUPとXLOOKUPの違い、SUMIFSとCOUNTIFSの使い分け、#N/Aエラーの読み方、ピボットテーブルの考え方など、単語カードで学んだ知識を思い出す練習ができます。自己チェックと苦手問題だけの復習つき。">
 <meta property="og:url" content="https://biz.pug-o.jp/excel/practice-drill.html">
 <meta property="og:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Excel実践編 実践ドリル（全40問）｜関数とピボットの知識｜ビジぱぐ">
+<meta property="og:image:alt" content="Excel実践編 実践ドリル｜関数とピボットの知識｜ビジぱぐ">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
-<meta name="twitter:image:alt" content="Excel実践編 実践ドリル（全40問）｜関数とピボットの知識｜ビジぱぐ">
+<meta name="twitter:image:alt" content="Excel実践編 実践ドリル｜関数とピボットの知識｜ビジぱぐ">
 <link rel="stylesheet" href="/style.css?v=20261211a">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -33,13 +33,13 @@
   gtag('js', new Date());
   gtag('config', 'G-669BYPTSKL');
 </script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "Excel実践編", "item": "https://biz.pug-o.jp/excel/practice.html"}, {"@type": "ListItem", "position": 4, "name": "実践ドリル"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VLOOKUP関数を使うための、表の作りの前提は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索値が、表の左端の列にあることです。その列で検索し、同じ行の右側の列から値を取り出します。取り出したい列が検索列より左にある場合は使えません。"}}, {"@type": "Question", "name": "XLOOKUP関数がVLOOKUPより柔軟な点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索する列と値を取り出す列を別々に指定できるため、取り出す列が検索列の左側にあっても使えます。見つからなかった場合の表示も引数で指定できます。"}}, {"@type": "Question", "name": "INDEX関数とMATCH関数の組み合わせで、行と列の交点の値を取ることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。MATCHで縦方向の位置と横方向の位置をそれぞれ求め、INDEXで交点の値を取り出します。「商品×月」のような表の引き方に使われます。"}}, {"@type": "Question", "name": "「部門と月の両方を指定して金額を合計したい」場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "SUMIFS関数です。複数の条件を指定して合計できます。条件が一つの場合はSUMIFでも構いません。"}}, {"@type": "Question", "name": "SUMIF系とCOUNTIF系の使い分けは何で判断しますか？", "acceptedAnswer": {"@type": "Answer", "text": "「金額を足すのか、件数を数えるのか」で判断します。合計はSUMIF・SUMIFS、個数はCOUNTIF・COUNTIFS、平均はAVERAGEIF・AVERAGEIFSです。"}}, {"@type": "Question", "name": "フィルターで絞り込んだ行だけを合計したい場合、通常のSUMとSUBTOTALのどちらが向きますか？", "acceptedAnswer": {"@type": "Answer", "text": "SUBTOTALです。通常のSUMは隠れた行も含めて合計しますが、SUBTOTALは表示中の行だけを対象にできます（引数の指定によります）。"}}, {"@type": "Question", "name": "「この部門での最高額」を、並べ替えずに取り出す関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "MAXIFS関数です。複数の条件に合うセルの最大値を返します。最小値はMINIFSです。"}}, {"@type": "Question", "name": "RANK関数とLARGE関数の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "RANKは指定した数値が範囲の中で「何番目か」という順位を返します。LARGEは「上からn番目に大きい値」そのものを返します。順位を知りたいのか、値自体を取り出したいのかで使い分けます。"}}, {"@type": "Question", "name": "#N/Aエラーが出たとき、最初に確認すべき点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索値と表の側の表記がそろっているかです。全角・半角の違いや、見えない空白の混入で一致しないことが多くあります。表の側に本当に値がない場合も含め、「見つからなかった」という情報として読みます。"}}, {"@type": "Question", "name": "IF関数で条件を何重にも入れ子にすると、どのような問題が起きやすくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "数式が読みにくくなり、修正時のミスが増えます。区分表示のような用途では便利な関数ですが、条件が増えたら表引き（VLOOKUP等）への置き換えも検討するのが実務です。"}}, {"@type": "Question", "name": "IFERROR関数は、作成中の数式にも付けたままにするのがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "作成中は外しておく方が実務的です。エラーの原因まで隠してしまうため、原因を確認してから、仕上げの段階で付け直します。"}}, {"@type": "Question", "name": "ROUND関数と、セルの表示形式による丸めの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ROUNDは値そのものを丸めますが、表示形式は見た目だけを丸め、元の値は残ります。合計のズレを防ぎたい請求金額などでは、値そのものを丸めるROUND系を使います。"}}, {"@type": "Question", "name": "TEXT関数の結果を、そのまま計算に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。TEXT関数の結果は文字列になるためです。日付や金額を文書に貼る形に整える用途に限り、計算用の値は元のセルに残しておきます。"}}, {"@type": "Question", "name": "商品コードの先頭3文字だけを取り出したい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "LEFT関数です。左から指定した文字数を取り出します。右からはRIGHT、途中からはMIDを使います。"}}, {"@type": "Question", "name": "複数の項目をカンマ区切りで一つにまとめたい場合に便利な関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "TEXTJOIN関数です。区切り文字を指定して文字列をつなげられ、空白セルを無視する指定もできます。"}}, {"@type": "Question", "name": "照合が一致しない原因として、TRIM関数で解消できるものは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文字列の前後に混入した見えない空白です。外部システムから取り込んだデータでよく起き、TRIMで前後の空白を取り除くと一致するようになることがあります。"}}, {"@type": "Question", "name": "契約日から6か月後の日付を求めたい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "EDATE関数です。指定した日付から数か月後（前）の同じ日を求めます。単純な日数の足し算では、月末日の扱いでずれることがあります。"}}, {"@type": "Question", "name": "TODAY関数を、発行済みの請求書の日付に使うと問題になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "ファイルを開くたびに、その日の日付へ自動更新されてしまうためです。過去の日付を固定すべき場所には通常の日付入力を使い、TODAYは残り日数の計算など「今日時点」の判定に使います。"}}, {"@type": "Question", "name": "名前の定義を使う実務上の利点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "数式の中で範囲の意味が読み取りやすくなることと、範囲を広げたときの修正漏れを減らせることです。「売上表」のような名前で参照できます。"}}, {"@type": "Question", "name": "ピボットテーブルとSUMIFSは、どのように使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "決まった形の集計表を繰り返し作るならSUMIFS、切り口を何度も変えて眺めたい分析ならピボットテーブルが向きます。ピボットは元データを書き換えずに集計し直せるのが特徴です。"}}, {"@type": "Question", "name": "ピボットテーブルで、日別の売上を月別にまとめたい場合はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "グループ化を使います。日付を月・四半期・年単位に束ねて集計でき、元データに「月」列を作る必要がありません。"}}, {"@type": "Question", "name": "スライサーは、どのような場面で使う部品ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ピボットテーブルの集計を、ボタンのクリックで絞り込みたい場面です。部門や商品のボタンで切り替えられ、会議資料などで見ている人が自分で操作できます。"}}, {"@type": "Question", "name": "条件付き書式で色を付けたセルは、値そのものも変わっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "変わっていません。条件付き書式は書式（見た目）だけを変える機能です。値の変更が必要な場合は、数式や入力規則など別の手段を使います。"}}, {"@type": "Question", "name": "データの入力規則（ドロップダウン）を設定する実務上の目的は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "入力値の表記ゆれを防ぎ、集計の前提をそろえることです。「対応済」と「対応済み」のような混在があると、区分別の集計が割れてしまいます。"}}, {"@type": "Question", "name": "「重複の削除」を実行する前に、必ずすべきことは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "データのコピーを残すことです。削除は元に戻しにくい操作のためです。また、「重複とみなす列」の指定が結果を左右します。"}}, {"@type": "Question", "name": "「区切り位置」とLEFT・MID関数は、どのように使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "一度きりの整形なら区切り位置が速いことが多く、元データが更新され続ける場合は数式（LEFT・MIDなど）が向きます。区切り位置はカンマやスペース、固定幅で列に分割する機能です。"}}, {"@type": "Question", "name": "ゴールシークは、どのような計算に使う機能ですか？", "acceptedAnswer": {"@type": "Answer", "text": "目標の結果から逆算して、入力すべき値を求める機能です。「利益を目標額にするにはいくつ売ればよいか」のように、計算式が表に組まれていることが前提です。"}}, {"@type": "Question", "name": "時間の流れに沿った変化を見せたい場合、基本となるグラフの形は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "折れ線グラフです。量の比較は棒グラフ、全体に対する割合は円やドーナツが基本とされます。見せたいことが変化・比較・割合のどれかを先に決めることが、形選びの出発点です。"}}, {"@type": "Question", "name": "フラッシュフィルと関数の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "フラッシュフィルは、入力例のパターンを推測して値を直接入力する機能で、結果は値として残ります。関数は数式として残るため、元データが変われば結果も追随します。"}}, {"@type": "Question", "name": "AVERAGEIFSで、条件に合うデータが1件もない場合はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "エラーになります。条件の指定ミスや、対象期間のデータ自体がないことが原因として考えられるため、エラーを見たら条件と元データを確認します。"}}, {"@type": "Question", "name": "単価×数量の合計を、金額列を作らずに一つの式で求めたい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "SUMPRODUCT関数です。対応するセル同士を掛け合わせてから合計します。指定する範囲の大きさをそろえることが前提です。"}}, {"@type": "Question", "name": "条件が4つある区分判定で、IFの入れ子を読みやすく書き換える関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "IFS関数です。条件と結果を順に並べて書き、最初に当てはまった条件の値を返します。最後にTRUEの条件を置くと、どれにも当てはまらない場合の受け皿になります。"}}, {"@type": "Question", "name": "元データから重複のない一覧を、数式で自動的に作る関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "UNIQUE関数です。結果は隣接セルへ自動で広がって表示され、元データの更新にも追随します。新しいExcelのバージョンで使える動的配列関数です。"}}, {"@type": "Question", "name": "COUNTIFで「○○を含む」部分一致の件数を数えたい場合、条件に何を使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "ワイルドカードです。任意の文字列を表す記号を条件に組み込むことで、部分一致の集計ができます。記号自体を検索する場合は前に「~」を付けます。"}}, {"@type": "Question", "name": "数式の計算結果だけを固定して貼り付けたい場合、どの操作を使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "形式を選択して貼り付けの「値」です。貼り付け先は元の計算から切り離されるため、後から根拠をたどれなくなる点に注意します。"}}, {"@type": "Question", "name": "見出し行をスクロール中も表示し続ける機能は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ウィンドウ枠の固定です。固定したい行の下のセルを選んで設定します。印刷時の見出し繰り返しとは別の、画面表示だけに効く機能です。"}}, {"@type": "Question", "name": "セルのロックを設定しただけでは編集を防げないのは、なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "ロックは、シートの保護を有効にして初めて効く仕組みだからです。入力してよいセルだけロックを外し、保護を有効にして使うのが一般的です。"}}, {"@type": "Question", "name": "複数ページにわたる表を印刷するとき、2ページ目以降にも見出しを出す設定は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "印刷タイトル（見出し行の繰り返し）です。印刷範囲や改ページ位置とあわせて、印刷プレビューで区切りを確認してから出します。"}}, {"@type": "Question", "name": "2つの日付の差を取ると日数が求まるのは、Excelが日付をどう持っているためですか？", "acceptedAnswer": {"@type": "Answer", "text": "基準日から数えた日数であるシリアル値として持っているためです。時刻は1日を1とする小数で表されます。"}}, {"@type": "Question", "name": "SUMの結果が合わないとき、数字が文字列になっている可能性はどう見分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "標準の表示では数値は右寄せ、文字列は左寄せになるため、寄せ方で見分けられます。外部データの取り込み時に起こりやすい問題です。"}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://biz.pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "Excel・業務効率化", "item": "https://biz.pug-o.jp/excel/"}, {"@type": "ListItem", "position": 3, "name": "Excel実践編", "item": "https://biz.pug-o.jp/excel/practice.html"}, {"@type": "ListItem", "position": 4, "name": "実践ドリル"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VLOOKUP関数を使うための、表の作りの前提は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索値が、表の左端の列にあることです。その列で検索し、同じ行の右側の列から値を取り出します。取り出したい列が検索列より左にある場合は使えません。"}}, {"@type": "Question", "name": "XLOOKUP関数がVLOOKUPより柔軟な点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索する列と値を取り出す列を別々に指定できるため、取り出す列が検索列の左側にあっても使えます。見つからなかった場合の表示も引数で指定できます。"}}, {"@type": "Question", "name": "INDEX関数とMATCH関数の組み合わせで、行と列の交点の値を取ることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。MATCHで縦方向の位置と横方向の位置をそれぞれ求め、INDEXで交点の値を取り出します。「商品×月」のような表の引き方に使われます。"}}, {"@type": "Question", "name": "「部門と月の両方を指定して金額を合計したい」場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "SUMIFS関数です。複数の条件を指定して合計できます。条件が一つの場合はSUMIFでも構いません。"}}, {"@type": "Question", "name": "SUMIF系とCOUNTIF系の使い分けは何で判断しますか？", "acceptedAnswer": {"@type": "Answer", "text": "「金額を足すのか、件数を数えるのか」で判断します。合計はSUMIF・SUMIFS、個数はCOUNTIF・COUNTIFS、平均はAVERAGEIF・AVERAGEIFSです。"}}, {"@type": "Question", "name": "フィルターで絞り込んだ行だけを合計したい場合、通常のSUMとSUBTOTALのどちらが向きますか？", "acceptedAnswer": {"@type": "Answer", "text": "SUBTOTALです。通常のSUMは隠れた行も含めて合計しますが、SUBTOTALは表示中の行だけを対象にできます（引数の指定によります）。"}}, {"@type": "Question", "name": "「この部門での最高額」を、並べ替えずに取り出す関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "MAXIFS関数です。複数の条件に合うセルの最大値を返します。最小値はMINIFSです。"}}, {"@type": "Question", "name": "RANK関数とLARGE関数の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "RANKは指定した数値が範囲の中で「何番目か」という順位を返します。LARGEは「上からn番目に大きい値」そのものを返します。順位を知りたいのか、値自体を取り出したいのかで使い分けます。"}}, {"@type": "Question", "name": "#N/Aエラーが出たとき、最初に確認すべき点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "検索値と表の側の表記がそろっているかです。全角・半角の違いや、見えない空白の混入で一致しないことが多くあります。表の側に本当に値がない場合も含め、「見つからなかった」という情報として読みます。"}}, {"@type": "Question", "name": "IF関数で条件を何重にも入れ子にすると、どのような問題が起きやすくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "数式が読みにくくなり、修正時のミスが増えます。区分表示のような用途では便利な関数ですが、条件が増えたら表引き（VLOOKUP等）への置き換えも検討するのが実務です。"}}, {"@type": "Question", "name": "IFERROR関数は、作成中の数式にも付けたままにするのがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "作成中は外しておく方が実務的です。エラーの原因まで隠してしまうため、原因を確認してから、仕上げの段階で付け直します。"}}, {"@type": "Question", "name": "ROUND関数と、セルの表示形式による丸めの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ROUNDは値そのものを丸めますが、表示形式は見た目だけを丸め、元の値は残ります。合計のズレを防ぎたい請求金額などでは、値そのものを丸めるROUND系を使います。"}}, {"@type": "Question", "name": "TEXT関数の結果を、そのまま計算に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。TEXT関数の結果は文字列になるためです。日付や金額を文書に貼る形に整える用途に限り、計算用の値は元のセルに残しておきます。"}}, {"@type": "Question", "name": "商品コードの先頭3文字だけを取り出したい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "LEFT関数です。左から指定した文字数を取り出します。右からはRIGHT、途中からはMIDを使います。"}}, {"@type": "Question", "name": "複数の項目をカンマ区切りで一つにまとめたい場合に便利な関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "TEXTJOIN関数です。区切り文字を指定して文字列をつなげられ、空白セルを無視する指定もできます。"}}, {"@type": "Question", "name": "照合が一致しない原因として、TRIM関数で解消できるものは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "文字列の前後に混入した見えない空白です。外部システムから取り込んだデータでよく起き、TRIMで前後の空白を取り除くと一致するようになることがあります。"}}, {"@type": "Question", "name": "契約日から6か月後の日付を求めたい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "EDATE関数です。指定した日付から数か月後（前）の同じ日を求めます。単純な日数の足し算では、月末日の扱いでずれることがあります。"}}, {"@type": "Question", "name": "TODAY関数を、発行済みの請求書の日付に使うと問題になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "ファイルを開くたびに、その日の日付へ自動更新されてしまうためです。過去の日付を固定すべき場所には通常の日付入力を使い、TODAYは残り日数の計算など「今日時点」の判定に使います。"}}, {"@type": "Question", "name": "名前の定義を使う実務上の利点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "数式の中で範囲の意味が読み取りやすくなることと、範囲を広げたときの修正漏れを減らせることです。「売上表」のような名前で参照できます。"}}, {"@type": "Question", "name": "ピボットテーブルとSUMIFSは、どのように使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "決まった形の集計表を繰り返し作るならSUMIFS、切り口を何度も変えて眺めたい分析ならピボットテーブルが向きます。ピボットは元データを書き換えずに集計し直せるのが特徴です。"}}, {"@type": "Question", "name": "ピボットテーブルで、日別の売上を月別にまとめたい場合はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "グループ化を使います。日付を月・四半期・年単位に束ねて集計でき、元データに「月」列を作る必要がありません。"}}, {"@type": "Question", "name": "スライサーは、どのような場面で使う部品ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ピボットテーブルの集計を、ボタンのクリックで絞り込みたい場面です。部門や商品のボタンで切り替えられ、会議資料などで見ている人が自分で操作できます。"}}, {"@type": "Question", "name": "条件付き書式で色を付けたセルは、値そのものも変わっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "変わっていません。条件付き書式は書式（見た目）だけを変える機能です。値の変更が必要な場合は、数式や入力規則など別の手段を使います。"}}, {"@type": "Question", "name": "データの入力規則（ドロップダウン）を設定する実務上の目的は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "入力値の表記ゆれを防ぎ、集計の前提をそろえることです。「対応済」と「対応済み」のような混在があると、区分別の集計が割れてしまいます。"}}, {"@type": "Question", "name": "「重複の削除」を実行する前に、必ずすべきことは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "データのコピーを残すことです。削除は元に戻しにくい操作のためです。また、「重複とみなす列」の指定が結果を左右します。"}}, {"@type": "Question", "name": "「区切り位置」とLEFT・MID関数は、どのように使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "一度きりの整形なら区切り位置が速いことが多く、元データが更新され続ける場合は数式（LEFT・MIDなど）が向きます。区切り位置はカンマやスペース、固定幅で列に分割する機能です。"}}, {"@type": "Question", "name": "ゴールシークは、どのような計算に使う機能ですか？", "acceptedAnswer": {"@type": "Answer", "text": "目標の結果から逆算して、入力すべき値を求める機能です。「利益を目標額にするにはいくつ売ればよいか」のように、計算式が表に組まれていることが前提です。"}}, {"@type": "Question", "name": "時間の流れに沿った変化を見せたい場合、基本となるグラフの形は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "折れ線グラフです。量の比較は棒グラフ、全体に対する割合は円やドーナツが基本とされます。見せたいことが変化・比較・割合のどれかを先に決めることが、形選びの出発点です。"}}, {"@type": "Question", "name": "フラッシュフィルと関数の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "フラッシュフィルは、入力例のパターンを推測して値を直接入力する機能で、結果は値として残ります。関数は数式として残るため、元データが変われば結果も追随します。"}}, {"@type": "Question", "name": "AVERAGEIFSで、条件に合うデータが1件もない場合はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "エラーになります。条件の指定ミスや、対象期間のデータ自体がないことが原因として考えられるため、エラーを見たら条件と元データを確認します。"}}, {"@type": "Question", "name": "単価×数量の合計を、金額列を作らずに一つの式で求めたい場合に使う関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "SUMPRODUCT関数です。対応するセル同士を掛け合わせてから合計します。指定する範囲の大きさをそろえることが前提です。"}}, {"@type": "Question", "name": "条件が4つある区分判定で、IFの入れ子を読みやすく書き換える関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "IFS関数です。条件と結果を順に並べて書き、最初に当てはまった条件の値を返します。最後にTRUEの条件を置くと、どれにも当てはまらない場合の受け皿になります。"}}, {"@type": "Question", "name": "元データから重複のない一覧を、数式で自動的に作る関数は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "UNIQUE関数です。結果は隣接セルへ自動で広がって表示され、元データの更新にも追随します。新しいExcelのバージョンで使える動的配列関数です。"}}, {"@type": "Question", "name": "COUNTIFで「○○を含む」部分一致の件数を数えたい場合、条件に何を使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "ワイルドカードです。任意の文字列を表す記号を条件に組み込むことで、部分一致の集計ができます。記号自体を検索する場合は前に「~」を付けます。"}}, {"@type": "Question", "name": "数式の計算結果だけを固定して貼り付けたい場合、どの操作を使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "形式を選択して貼り付けの「値」です。貼り付け先は元の計算から切り離されるため、後から根拠をたどれなくなる点に注意します。"}}, {"@type": "Question", "name": "見出し行をスクロール中も表示し続ける機能は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ウィンドウ枠の固定です。固定したい行の下のセルを選んで設定します。印刷時の見出し繰り返しとは別の、画面表示だけに効く機能です。"}}, {"@type": "Question", "name": "セルのロックを設定しただけでは編集を防げないのは、なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "ロックは、シートの保護を有効にして初めて効く仕組みだからです。入力してよいセルだけロックを外し、保護を有効にして使うのが一般的です。"}}, {"@type": "Question", "name": "複数ページにわたる表を印刷するとき、2ページ目以降にも見出しを出す設定は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "印刷タイトル（見出し行の繰り返し）です。印刷範囲や改ページ位置とあわせて、印刷プレビューで区切りを確認してから出します。"}}, {"@type": "Question", "name": "2つの日付の差を取ると日数が求まるのは、Excelが日付をどう持っているためですか？", "acceptedAnswer": {"@type": "Answer", "text": "基準日から数えた日数であるシリアル値として持っているためです。時刻は1日を1とする小数で表されます。"}}, {"@type": "Question", "name": "SUMの結果が合わないとき、数字が文字列になっている可能性はどう見分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "標準の表示では数値は右寄せ、文字列は左寄せになるため、寄せ方で見分けられます。外部データの取り込み時に起こりやすい問題です。"}}, {"@type": "Question", "name": "SUM関数では、範囲内の空白セルは合計に影響しない。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。空白セルや文字列は合計の対象から外れるため、10と20の合計で30になります。文字列で入力された数字も対象外になる点が、合計が合わない原因の一つです。"}}, {"@type": "Question", "name": "10、20、空白の3セルにAVERAGE関数を使うと、結果は10になる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは15です。空白セルは分母の件数に入らないため、(10+20)÷2=15になります。0が入力されていれば件数に入り、平均は10になります。"}}, {"@type": "Question", "name": "COUNTA関数は、数値が入ったセルだけを数える。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、COUNTAは空白でないセルすべてを数えます。数値だけを数えるのはCOUNT、空白を数えるのはCOUNTBLANKです。"}}, {"@type": "Question", "name": "IF関数の条件にAND関数を使うと、複数の条件すべてを満たす場合だけを判定できる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。ANDはすべての条件が成り立つときに真を返すため、「金額が10万円以上、かつ未入金」のような複合判定をIF関数の条件にできます。"}}, {"@type": "Question", "name": "OR関数は、指定した条件すべてが成り立つときに真を返す。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、ORはいずれか一つの条件が成り立てば真を返します。すべての条件が必要な場合はANDを使います。"}}, {"@type": "Question", "name": "絶対参照（$A$1）の数式は、別のセルへコピーしても参照先がずれない。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。$A$1のように行と列の両方を固定すれば、どのセルへコピーしても参照先は変わりません。税率のような固定値の参照に使います。"}}, {"@type": "Question", "name": "複合参照（A$1）の数式を横方向へコピーしても、参照先はまったくずれない。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、複合参照では固定していない方向だけがずれます。A$1は列がずれ、行は固定されたままになります。"}}, {"@type": "Question", "name": "Excelテーブルでは、行を追加すると集計範囲が自動で広がる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。テーブル化した範囲は、行を追加すると書式や数式、集計範囲が自動で広がります。ピボットテーブルの元データ範囲の取りこぼし防止にもなります。"}}, {"@type": "Question", "name": "並べ替えの際、見出し行はデータの一部として含めるのが正しい。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、見出し行をデータとして含めると見出し自体が並び替えの対象になってしまいます。並べ替えでは見出し行を含めるかどうかを正しく指定します。"}}, {"@type": "Question", "name": "オートフィルターで非表示になった行は、削除されずに残っている。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。オートフィルターは条件に合う行だけを表示する機能で、非表示になった行は削除されたわけではありません。絞り込みを解除すれば全行が戻ります。"}}, {"@type": "Question", "name": "フィルターで絞り込んだ表にSUM関数を使うと、表示中の行だけが合計される。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、通常のSUMはフィルターで隠れた行も含めて合計します。表示中の行だけを合計したい場合はSUBTOTALなどを使います。"}}, {"@type": "Question", "name": "月単位の集計では、「月初日以上」かつ「翌月初日未満」という条件の書き方が使える。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。月初日以上、翌月初日未満という2つの条件にすれば、月の日数が28日でも31日でも取りこぼしなく集計できます。"}}, {"@type": "Question", "name": "グラフの縦軸の最小値を0以外から始めても、差の見え方は変わらない。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、軸の最小値を0以外から始めると差が実際より大きく見えることがあります。報告書では意図しない誇張になっていないか確認します。"}}, {"@type": "Question", "name": "条件付き書式の数式ルールを使うと、条件に合う行全体に色を付けられる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。数式ルールでは、式の結果が真になった行に書式が付きます。列だけを固定する参照の書き方で、行全体への色付けができます。"}}, {"@type": "Question", "name": "ピボットテーブルは、元データを書き換えると自動で再集計される。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、ピボットテーブルは元データを書き換えても自動では再集計されません。「更新」操作が必要で、行が増えた場合は元データ範囲も確認します。"}}, {"@type": "Question", "name": "#DIV/0!エラーは、0で割る計算をしたときに表示される。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。#DIV/0!は0での割り算、または空白セルでの割り算で出るエラーです。分母が0や未入力になっていないかを確認します。"}}, {"@type": "Question", "name": "#REF!エラーは、関数名を間違えたときに表示される。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、#REF!は参照先のセルやシートが削除されたときに出ます。関数名の誤りで出るのは#NAME?です。"}}, {"@type": "Question", "name": "小数の計算では、丸め誤差のために想定と微妙に食い違う結果になることがある。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。小数は2進数で近似して持たれるため、わずかなずれが生じます。等しいかどうかの判定では、ROUNDで丸めてから比べる書き方が実務です。"}}, {"@type": "Question", "name": "数値を&演算子で文字列とつないだ結果は、そのまま計算に使える数値のままである。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、数値を&でつないだ結果は文字列になり、そのままでは計算に使えません。計算用の値は元のセルに残しておきます。"}}, {"@type": "Question", "name": "NETWORKDAYS関数で2026年12月14日から12月18日までを数えると、結果は5になる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。2026年12月14日は月曜日、18日は金曜日で、土日を含まないため5日になります。NETWORKDAYSは開始日と終了日の両方を含めて数えます。"}}, {"@type": "Question", "name": "WORKDAY関数は、開始日自体を1日目として数える。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、WORKDAYは開始日自体を数えず、その翌営業日から数え始めます。開始日の翌営業日が「1営業日後」です。"}}, {"@type": "Question", "name": "EOMONTH関数で2026年1月31日の1か月後を求めると、2026年2月28日になる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。2026年はうるう年ではないため、2月の月末は28日です。EOMONTHは月の日数の違いを吸収して月末日を返します。"}}, {"@type": "Question", "name": "SEARCH関数は、大文字と小文字を区別して文字を探す。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、SEARCHは大文字と小文字を区別しません。区別して探すのはFIND関数です。"}}, {"@type": "Question", "name": "SUBSTITUTE関数では、2番目に出てきた文字だけを置き換えることができる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。SUBSTITUTEは、何番目に出てきた対象だけを置き換える指定ができます。位置で指定して置き換えるのはREPLACEです。"}}, {"@type": "Question", "name": "先頭に0があるコードをVALUE関数で変換しても、0はそのまま残る。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、VALUEで数値に変換すると先頭の0は消えます。先頭に0があるコードは文字列として保持するのが一般的です。"}}, {"@type": "Question", "name": "TRANSPOSE関数を使うと、表の行と列を入れ替えた結果が得られる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。TRANSPOSEは行と列を入れ替えた結果を返し、結果は隣接セルへ広がります。広がる先のセルは空けておく必要があります。"}}, {"@type": "Question", "name": "SORT関数を使うと、元の表自体が並び替えられる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、SORT関数は元の表を変更せず、並べ替えた結果を別の場所へ返します。元の表自体を並び替えるのは並べ替えの操作です。"}}, {"@type": "Question", "name": "WEEKDAY関数は、曜日そのものではなく、曜日に対応する数値を返す。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。WEEKDAYは曜日を数値で返し、引数で数値と曜日の対応を変えられます。曜日名の表示は表示形式やTEXT関数で行います。"}}, {"@type": "Question", "name": "INT関数とTRUNC関数は、負の数でも常に同じ結果になる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "×。正しくは、INT(-1.5)は-2、TRUNC(-1.5)は-1になります。正の数では同じでも、負の数では結果が分かれます。"}}, {"@type": "Question", "name": "LEN関数では、全角文字も半角文字も1文字として数えられる。○か×か。", "acceptedAnswer": {"@type": "Answer", "text": "○。LENは全角文字も半角文字も1文字として数えます。空白も1文字に数えられるため、空白の混入チェックにも使えます。"}}]}]</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="hb hb--biz">
 <div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/about/" class="nav-push">自作単語帳</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/about/">ビジぱぐについて</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
 </header>
 <!-- pug-adsense-slot-top -->
 <div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
@@ -59,7 +59,7 @@
   <p class="hub-eyebrow">Excel・業務効率化｜実践編・実践ドリル</p>
   <h1>Excel実践編 実践ドリル</h1>
   <p style="display:inline-block;background:#eef2f5;border:1px solid #3a3f44;color:#26292d;border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:700;margin:2px 0 10px">アウトプット｜一問一答で答えて試す</p>
-  <p class="lead">全40問。一問一答形式なので、隙間時間に一問だけ解く使い方もできます。出題範囲は「知識として持っておくべきもの」――関数の意味と使い分け、エラーの読み方、ピボットの考え方――に絞っています。<a href="/excel/practice-cards.html">単語カード</a>で学んだ知識と対応しているので、読んだあとの定着確認に使ってください。まず自分で答えを思い浮かべてから「答えを見る」を開き、「わかった／まだ」で自己チェックできます。</p>
+  <p class="lead">全70問。一問一答形式なので、隙間時間に一問だけ解く使い方もできます。出題範囲は「知識として持っておくべきもの」――関数の意味と使い分け、エラーの読み方、ピボットの考え方――に絞っています。<a href="/excel/practice-cards.html">単語カード</a>で学んだ知識と対応しているので、読んだあとの定着確認に使ってください。まず自分で答えを思い浮かべてから「答えを見る」を開き、「わかった／まだ」で自己チェックできます。</p>
   <div class="drill-tools">
     <button type="button" id="show-all" class="on">すべて表示</button>
     <button type="button" id="show-weak">苦手だけ表示</button>
@@ -267,6 +267,156 @@
       <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">標準の表示では数値は右寄せ、文字列は左寄せになるため、寄せ方で見分けられます。外部データの取り込み時に起こりやすい問題です。</div></details>
       <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
     </div>
+    <div class="qa-item" id="q41" data-qid="excel-practice:41">
+      <p class="qa-q"><span class="qa-num">Q41</span>SUM関数では、範囲内の空白セルは合計に影響しない。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。空白セルや文字列は合計の対象から外れるため、10と20の合計で30になります。文字列で入力された数字も対象外になる点が、合計が合わない原因の一つです。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q42" data-qid="excel-practice:42">
+      <p class="qa-q"><span class="qa-num">Q42</span>10、20、空白の3セルにAVERAGE関数を使うと、結果は10になる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは15です。空白セルは分母の件数に入らないため、(10+20)÷2=15になります。0が入力されていれば件数に入り、平均は10になります。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q43" data-qid="excel-practice:43">
+      <p class="qa-q"><span class="qa-num">Q43</span>COUNTA関数は、数値が入ったセルだけを数える。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、COUNTAは空白でないセルすべてを数えます。数値だけを数えるのはCOUNT、空白を数えるのはCOUNTBLANKです。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q44" data-qid="excel-practice:44">
+      <p class="qa-q"><span class="qa-num">Q44</span>IF関数の条件にAND関数を使うと、複数の条件すべてを満たす場合だけを判定できる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。ANDはすべての条件が成り立つときに真を返すため、「金額が10万円以上、かつ未入金」のような複合判定をIF関数の条件にできます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q45" data-qid="excel-practice:45">
+      <p class="qa-q"><span class="qa-num">Q45</span>OR関数は、指定した条件すべてが成り立つときに真を返す。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、ORはいずれか一つの条件が成り立てば真を返します。すべての条件が必要な場合はANDを使います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q46" data-qid="excel-practice:46">
+      <p class="qa-q"><span class="qa-num">Q46</span>絶対参照（$A$1）の数式は、別のセルへコピーしても参照先がずれない。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。$A$1のように行と列の両方を固定すれば、どのセルへコピーしても参照先は変わりません。税率のような固定値の参照に使います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q47" data-qid="excel-practice:47">
+      <p class="qa-q"><span class="qa-num">Q47</span>複合参照（A$1）の数式を横方向へコピーしても、参照先はまったくずれない。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、複合参照では固定していない方向だけがずれます。A$1は列がずれ、行は固定されたままになります。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q48" data-qid="excel-practice:48">
+      <p class="qa-q"><span class="qa-num">Q48</span>Excelテーブルでは、行を追加すると集計範囲が自動で広がる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。テーブル化した範囲は、行を追加すると書式や数式、集計範囲が自動で広がります。ピボットテーブルの元データ範囲の取りこぼし防止にもなります。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q49" data-qid="excel-practice:49">
+      <p class="qa-q"><span class="qa-num">Q49</span>並べ替えの際、見出し行はデータの一部として含めるのが正しい。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、見出し行をデータとして含めると見出し自体が並び替えの対象になってしまいます。並べ替えでは見出し行を含めるかどうかを正しく指定します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q50" data-qid="excel-practice:50">
+      <p class="qa-q"><span class="qa-num">Q50</span>オートフィルターで非表示になった行は、削除されずに残っている。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。オートフィルターは条件に合う行だけを表示する機能で、非表示になった行は削除されたわけではありません。絞り込みを解除すれば全行が戻ります。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q51" data-qid="excel-practice:51">
+      <p class="qa-q"><span class="qa-num">Q51</span>フィルターで絞り込んだ表にSUM関数を使うと、表示中の行だけが合計される。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、通常のSUMはフィルターで隠れた行も含めて合計します。表示中の行だけを合計したい場合はSUBTOTALなどを使います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q52" data-qid="excel-practice:52">
+      <p class="qa-q"><span class="qa-num">Q52</span>月単位の集計では、「月初日以上」かつ「翌月初日未満」という条件の書き方が使える。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。月初日以上、翌月初日未満という2つの条件にすれば、月の日数が28日でも31日でも取りこぼしなく集計できます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q53" data-qid="excel-practice:53">
+      <p class="qa-q"><span class="qa-num">Q53</span>グラフの縦軸の最小値を0以外から始めても、差の見え方は変わらない。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、軸の最小値を0以外から始めると差が実際より大きく見えることがあります。報告書では意図しない誇張になっていないか確認します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q54" data-qid="excel-practice:54">
+      <p class="qa-q"><span class="qa-num">Q54</span>条件付き書式の数式ルールを使うと、条件に合う行全体に色を付けられる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。数式ルールでは、式の結果が真になった行に書式が付きます。列だけを固定する参照の書き方で、行全体への色付けができます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q55" data-qid="excel-practice:55">
+      <p class="qa-q"><span class="qa-num">Q55</span>ピボットテーブルは、元データを書き換えると自動で再集計される。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、ピボットテーブルは元データを書き換えても自動では再集計されません。「更新」操作が必要で、行が増えた場合は元データ範囲も確認します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q56" data-qid="excel-practice:56">
+      <p class="qa-q"><span class="qa-num">Q56</span>#DIV/0!エラーは、0で割る計算をしたときに表示される。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。#DIV/0!は0での割り算、または空白セルでの割り算で出るエラーです。分母が0や未入力になっていないかを確認します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q57" data-qid="excel-practice:57">
+      <p class="qa-q"><span class="qa-num">Q57</span>#REF!エラーは、関数名を間違えたときに表示される。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、#REF!は参照先のセルやシートが削除されたときに出ます。関数名の誤りで出るのは#NAME?です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q58" data-qid="excel-practice:58">
+      <p class="qa-q"><span class="qa-num">Q58</span>小数の計算では、丸め誤差のために想定と微妙に食い違う結果になることがある。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。小数は2進数で近似して持たれるため、わずかなずれが生じます。等しいかどうかの判定では、ROUNDで丸めてから比べる書き方が実務です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q59" data-qid="excel-practice:59">
+      <p class="qa-q"><span class="qa-num">Q59</span>数値を&amp;演算子で文字列とつないだ結果は、そのまま計算に使える数値のままである。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、数値を&amp;でつないだ結果は文字列になり、そのままでは計算に使えません。計算用の値は元のセルに残しておきます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q60" data-qid="excel-practice:60">
+      <p class="qa-q"><span class="qa-num">Q60</span>NETWORKDAYS関数で2026年12月14日から12月18日までを数えると、結果は5になる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。2026年12月14日は月曜日、18日は金曜日で、土日を含まないため5日になります。NETWORKDAYSは開始日と終了日の両方を含めて数えます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q61" data-qid="excel-practice:61">
+      <p class="qa-q"><span class="qa-num">Q61</span>WORKDAY関数は、開始日自体を1日目として数える。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、WORKDAYは開始日自体を数えず、その翌営業日から数え始めます。開始日の翌営業日が「1営業日後」です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q62" data-qid="excel-practice:62">
+      <p class="qa-q"><span class="qa-num">Q62</span>EOMONTH関数で2026年1月31日の1か月後を求めると、2026年2月28日になる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。2026年はうるう年ではないため、2月の月末は28日です。EOMONTHは月の日数の違いを吸収して月末日を返します。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q63" data-qid="excel-practice:63">
+      <p class="qa-q"><span class="qa-num">Q63</span>SEARCH関数は、大文字と小文字を区別して文字を探す。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、SEARCHは大文字と小文字を区別しません。区別して探すのはFIND関数です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q64" data-qid="excel-practice:64">
+      <p class="qa-q"><span class="qa-num">Q64</span>SUBSTITUTE関数では、2番目に出てきた文字だけを置き換えることができる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。SUBSTITUTEは、何番目に出てきた対象だけを置き換える指定ができます。位置で指定して置き換えるのはREPLACEです。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q65" data-qid="excel-practice:65">
+      <p class="qa-q"><span class="qa-num">Q65</span>先頭に0があるコードをVALUE関数で変換しても、0はそのまま残る。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、VALUEで数値に変換すると先頭の0は消えます。先頭に0があるコードは文字列として保持するのが一般的です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q66" data-qid="excel-practice:66">
+      <p class="qa-q"><span class="qa-num">Q66</span>TRANSPOSE関数を使うと、表の行と列を入れ替えた結果が得られる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。TRANSPOSEは行と列を入れ替えた結果を返し、結果は隣接セルへ広がります。広がる先のセルは空けておく必要があります。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q67" data-qid="excel-practice:67">
+      <p class="qa-q"><span class="qa-num">Q67</span>SORT関数を使うと、元の表自体が並び替えられる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、SORT関数は元の表を変更せず、並べ替えた結果を別の場所へ返します。元の表自体を並び替えるのは並べ替えの操作です。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q68" data-qid="excel-practice:68">
+      <p class="qa-q"><span class="qa-num">Q68</span>WEEKDAY関数は、曜日そのものではなく、曜日に対応する数値を返す。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。WEEKDAYは曜日を数値で返し、引数で数値と曜日の対応を変えられます。曜日名の表示は表示形式やTEXT関数で行います。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q69" data-qid="excel-practice:69">
+      <p class="qa-q"><span class="qa-num">Q69</span>INT関数とTRUNC関数は、負の数でも常に同じ結果になる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">×。正しくは、INT(-1.5)は-2、TRUNC(-1.5)は-1になります。正の数では同じでも、負の数では結果が分かれます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
+    <div class="qa-item" id="q70" data-qid="excel-practice:70">
+      <p class="qa-q"><span class="qa-num">Q70</span>LEN関数では、全角文字も半角文字も1文字として数えられる。○か×か。</p>
+      <details class="qa-a"><summary>答えを見る</summary><div class="qa-ans">○。LENは全角文字も半角文字も1文字として数えます。空白も1文字に数えられるため、空白の混入チェックにも使えます。</div></details>
+      <div class="qa-check"><span class="qc-label">自己チェック：</span><button type="button" class="qc-ok">わかった</button><button type="button" class="qc-ng">まだ</button></div>
+    </div>
   </div>
   <section class="set-finish">
     <h2>ドリル、おつかれさまでした</h2>
@@ -276,10 +426,10 @@
 <aside class="wb-cta-20261211" style="background:#fdf6e3;border:1px solid #e3cf9a;color:#3a3220;border-radius:12px;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><strong>覚えたい言葉は「⭐︎自作単語帳」に集めて繰り返せます。</strong>単語カードの☆を押すだけ。無料・登録不要で、隙間時間に1枚から。今日のミッションと連続学習日数（ストリーク）で、毎日の積み上げが見えます。学習コインは「ビジネスマン育成」でも使えます。</p><p style="margin:0"><a href="/wordbook/" style="display:inline-block;background:#5b3a8e;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none">⭐︎自作単語帳を開く →</a></p></aside>
   <h2>あわせて学ぶ</h2>
   <ul class="set-list">
-      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード（全40枚）</a></li>
+      <li><a href="/excel/practice-cards.html">Excel実践編 単語カード</a></li>
       <li><a href="/excel/drill.html">Excelショートカットキー 実践ドリル（全30問）</a></li>
       <li><a href="/excel/shortcuts.html">Excel ショートカットキー一覧（早見表）</a></li>
-      <li><a href="/backoffice/cards.html">単語カード：経理・総務の基礎（全30枚）</a></li>
+      <li><a href="/backoffice/cards.html">単語カード：経理・総務の基礎</a></li>
   </ul>
   <div class="ad-slot" aria-hidden="true"></div>
 <aside class="source-note"><p>対象：Windows 版 Excel（Microsoft 365 / Excel 2021）。関数の利用可否はバージョンにより異なります｜最終更新：2026年12月2日</p></aside>
@@ -287,7 +437,10 @@
 <!-- pug-adsense-slot -->
 <div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
 <div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
-<ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <!-- /pug-adsense-slot -->
@@ -362,5 +515,56 @@
   refresh();
 })();
 </script>
+<script>
+/* drill-analytics-v1: 自己チェック型ドリルの開始/回答/完了計測（2026-12-12）。
+   開始=初回「わかった/まだ」、完了=全問チェック到達の遷移時のみ。保存データ不変。 */
+(function () {
+  var started = false, completed = false;
+  function gaEv(n, extra) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var p = { site: location.hostname, host: location.hostname, page_path: location.pathname };
+      if (extra) for (var k in extra) p[k] = extra[k];
+      window.gtag('event', n, p);
+    } catch (e) { /* ignore */ }
+  }
+  document.addEventListener('click', function (e) {
+    var okBtn = e.target.closest ? e.target.closest('.qc-ok') : null;
+    var ngBtn = e.target.closest ? e.target.closest('.qc-ng') : null;
+    if (!okBtn && !ngBtn) return;
+    var items = document.querySelectorAll('.qa-item[data-qid]');
+    if (!items.length) return;
+    if (!started) { started = true; gaEv('drill_start', { total: items.length }); }
+    var correct = !!okBtn;
+    gaEv('answer_submit', { source: 'drill', result: correct ? 'correct' : 'incorrect' });
+    gaEv(correct ? 'answer_correct' : 'answer_incorrect',
+         { source: 'drill', result: correct ? 'correct' : 'incorrect' });
+    setTimeout(function () {
+      var done = 0, ng = 0;
+      items.forEach(function (item) {
+        var isNg = item.querySelector('.qc-ng').classList.contains('on');
+        if (item.getAttribute('data-done') === '1' || isNg) done++;
+        if (isNg) ng++;
+      });
+      if (done >= items.length && !completed) {
+        completed = true;
+        var corr = done - ng, pct = Math.round(corr / items.length * 100);
+        gaEv('drill_complete', { total: items.length, correct: corr,
+          accuracy_bucket: pct >= 90 ? '90_plus' : pct >= 70 ? '70_89' : pct >= 50 ? '50_69' : 'under_50' });
+      }
+      if (done < items.length) completed = false;
+    }, 0);
+  });
+})();
+</script>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
 </body>
 </html>
