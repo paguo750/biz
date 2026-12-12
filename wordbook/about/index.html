@@ -22,6 +22,9 @@
 <link rel="stylesheet" href="/style.css?v=20261211a">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
 <script>
@@ -201,6 +204,48 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
   h1{margin:8px 0}
 }
 
+/* 受験サイト横展開 2026-12-12: ダッシュボード・カード状態・復習 */
+.wb-statusrow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px;align-items:center}
+.wb-statusrow .lab{font-size:.85rem;font-weight:800;color:#5a6b78}
+.wb-statusbtn{background:#fff;color:#26292d;border:2px solid #cfc2e4;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:800;cursor:pointer}
+.wb-statusbtn[aria-pressed="true"]{background:#3a3f44;color:#fff;border-color:#3a3f44}
+.wb-statusbtn.weak[aria-pressed="true"]{background:#b03a3a;border-color:#b03a3a}
+.wb-statusbtn.mastered[aria-pressed="true"]{background:#1e7a46;border-color:#1e7a46}
+#wb-srs-info{text-align:center;color:#5a6b78;font-size:.86rem;margin:4px 0 0}
+.wb-dash{border:2px solid #3a3f44;border-radius:16px;padding:16px;margin:18px 0;background:#fbf9ff;color:#26231f}
+.wb-dash h2{margin:0 0 10px;color:#26292d}
+.wb-dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.wb-dash-cell{background:#fff;border:1px solid #ddd2ef;border-radius:12px;padding:10px 6px;text-align:center;color:#26231f}
+.wb-dash-cell b{display:block;font-size:1.25rem;color:#26292d}
+.wb-dash-cell span{font-size:.78rem;font-weight:700;color:#5f6b76}
+.wb-dash-bar{height:12px;background:#e8e2f2;border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.wb-dash-bar i{display:block;height:100%;background:#3a3f44;border-radius:999px}
+.wb-dash-week{display:flex;gap:6px;align-items:flex-end;height:92px;margin:8px 0 2px}
+.wb-dash-week .col{flex:1;text-align:center;font-size:.72rem;color:#5f6b76}
+.wb-dash-week .bar{background:#8a6fc0;border-radius:6px 6px 0 0;margin:0 auto 4px;width:70%;min-height:3px}
+.wb-dash select{font-size:.95rem;padding:4px 8px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f}
+.wb-dash-subject{margin:6px 0;padding:0;list-style:none}
+.wb-dash-subject li{margin:0 0 6px}
+.wb-dash-subject button{display:block;width:100%;box-sizing:border-box;text-align:left;background:#fff;color:#26231f;border:1px solid #ddd2ef;border-radius:10px;padding:8px 12px;cursor:pointer}
+.wb-dash-subject .pct{color:#5f6b76;font-size:.85rem;font-weight:700}
+.wb-review-banner{background:#fdf6e3;border:1px solid #e3cf8a;color:#3a3220;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700}
+.wb-bookswitch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.wb-bookswitch select,.wb-bookswitch input{font-size:.95rem;padding:8px;border-radius:8px;border:1px solid #cfc2e4;background:#fff;color:#26231f}
+@media(max-width:560px){.wb-dash-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-color-scheme:dark){
+ .wb-dash{background:#1b1e21;color:#f0ebe2;border-color:#8a6fc0}.wb-dash h2{color:#eef0f2}
+ .wb-dash-cell{background:#2c3136;border-color:#4a3a66;color:#f0ebe2}.wb-dash-cell b{color:#eef0f2}.wb-dash-cell span{color:#b8a8d9}
+ .wb-dash select,.wb-bookswitch select,.wb-bookswitch input{background:#2c3136;color:#f0ebe2;border-color:#4a3a66}
+ .wb-dash-subject button{background:#2c3136;color:#f0ebe2;border-color:#4a3a66}.wb-dash-subject .pct{color:#b8a8d9}
+ .wb-statusbtn{background:#2c3136;color:#eef0f2;border-color:#4a3a66}
+ .wb-statusbtn[aria-pressed="true"]{background:#3a3f44;color:#fff}
+ #wb-srs-info,.wb-statusrow .lab{color:#b8a8d9}
+ .wb-guide{background:#1d2a36;color:#e8f1f7}.wb-guide b{color:#bfe0f2}
+ .wb-mission{background:#2c3136;color:#eef0f2}
+ .wb-resume{background:#332a14;color:#f0e6c8}
+ .wb-dash a{color:#c9a8ff}
+}
+
 /* businessman ikusei (biz-only) */
 .wb-ik-head{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
 #wb-ik-figure{flex:0 1 320px;max-width:100%}
@@ -287,8 +332,19 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="hb hb--biz">
 <div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/about/" class="nav-push">自作単語帳</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/about/">ビジぱぐについて</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
 </header>
+<!-- pug-adsense-slot-top -->
+<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
+<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot-top -->
+
 <main id="main">
 <div class="wrap">
 <p class="crumbs"><a href="/">トップ</a> ＞ <a href="/wordbook/">自作単語帳</a> ＞ 自作単語帳について</p>
@@ -373,6 +429,13 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 <li><a href="/#categories">学ぶカテゴリ一覧</a></li>
 </ul>
 </div>
+<!-- pug-adsense-slot -->
+<div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
+<div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
+<ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- /pug-adsense-slot -->
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -386,5 +449,6 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
   </div>
 </footer>
+<script src="/recirc.js" defer></script>
 </body>
 </html>
