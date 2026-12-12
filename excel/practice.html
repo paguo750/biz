@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#26292d">
 <title>Excel実践編｜関数とピボットテーブルの知識をカードとドリルで学ぶ｜ビジぱぐ</title>
-<meta name="description" content="Excelの関数とピボットテーブルの「知識」を学ぶ実践編。VLOOKUP・XLOOKUP・SUMIFSなどの関数の意味と使い分け、ピボットテーブルの考え方を、単語カード（全40枚）と実践ドリル（全40問）で整理します。ショートカットキーは基礎編（ドリル・早見表）へ。">
+<meta name="description" content="Excelの関数とピボットテーブルの「知識」を学ぶ実践編。VLOOKUP・XLOOKUP・SUMIFSなどの関数の意味と使い分け、ピボットテーブルの考え方を、単語カードと実践ドリルで整理します。ショートカットキーは基礎編（ドリル・早見表）へ。">
 <link rel="canonical" href="https://biz.pug-o.jp/excel/practice.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビジぱぐ">
 <meta property="og:title" content="Excel実践編｜関数とピボットテーブルの知識をカードとドリルで学ぶ｜ビジぱぐ">
-<meta property="og:description" content="Excelの関数とピボットテーブルの「知識」を学ぶ実践編。VLOOKUP・XLOOKUP・SUMIFSなどの関数の意味と使い分け、ピボットテーブルの考え方を、単語カード（全40枚）と実践ドリル（全40問）で整理します。ショートカットキーは基礎編（ドリル・早見表）へ。">
+<meta property="og:description" content="Excelの関数とピボットテーブルの「知識」を学ぶ実践編。VLOOKUP・XLOOKUP・SUMIFSなどの関数の意味と使い分け、ピボットテーブルの考え方を、単語カードと実践ドリルで整理します。ショートカットキーは基礎編（ドリル・早見表）へ。">
 <meta property="og:url" content="https://biz.pug-o.jp/excel/practice.html">
 <meta property="og:image" content="https://biz.pug-o.jp/images/ogp-excel.png">
 <meta property="og:image:width" content="1200">
@@ -39,7 +39,7 @@
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="hb hb--biz">
 <div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/about/" class="nav-push">自作単語帳</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/about/">ビジぱぐについて</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
 </header>
 <!-- pug-adsense-slot-top -->
 <div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
@@ -64,22 +64,22 @@
 <section>
   <h2>この実践編で学べること</h2>
   <ul>
-    <li><strong>検索と集計の関数</strong>：VLOOKUP関数、XLOOKUP関数、INDEX関数とMATCH関数、SUMIF・SUMIFS関数、COUNTIF・COUNTIFS関数、AVERAGEIF・AVERAGEIFS関数、SUBTOTAL関数、MAXIFS・MINIFS関数、RANK・LARGE・SMALL関数、#N/Aエラー、SUMPRODUCT関数、UNIQUE・FILTER関数（動的配列関数）、ワイルドカード（あいまい検索）</li>
-    <li><strong>条件分岐と整形の関数</strong>：IF関数、IFERROR関数、ROUND関数（四捨五入・切り上げ・切り捨て）、TEXT関数、LEFT・RIGHT・MID関数、TEXTJOIN関数、TRIM関数、EDATE・DATEDIF関数、TODAY関数の注意点、名前の定義、IFS関数、日付のシリアル値、数値と文字列の見分け方</li>
-    <li><strong>表とピボットの操作</strong>：ピボットテーブル、ピボットテーブルのグループ化、スライサー、条件付き書式、データの入力規則（ドロップダウン）、重複の削除、区切り位置（テキストの分割）、ゴールシーク、グラフの種類の選び方、フラッシュフィル、値貼り付け（形式を選択して貼り付け）、ウィンドウ枠の固定、シートの保護</li>
-    <li><strong>表示と印刷の操作</strong>：印刷範囲と改ページ設定</li>
+    <li><strong>検索と集計の関数</strong>：VLOOKUP関数、XLOOKUP関数、INDEX関数とMATCH関数、SUMIF・SUMIFS関数、COUNTIF・COUNTIFS関数、AVERAGEIF・AVERAGEIFS関数、SUBTOTAL関数、MAXIFS・MINIFS関数、RANK・LARGE・SMALL関数、#N/Aエラー、SUMPRODUCT関数、UNIQUE・FILTER関数（動的配列関数）、ワイルドカード（あいまい検索）、SUM関数、AVERAGE関数、COUNT・COUNTA・COUNTBLANK関数、日付範囲を条件にする集計、SORT・SORTBY関数</li>
+    <li><strong>条件分岐と整形の関数</strong>：IF関数、IFERROR関数、ROUND関数（四捨五入・切り上げ・切り捨て）、TEXT関数、LEFT・RIGHT・MID関数、TEXTJOIN関数、TRIM関数、EDATE・DATEDIF関数、TODAY関数の注意点、名前の定義、IFS関数、日付のシリアル値、数値と文字列の見分け方、AND・OR・NOT関数（IFの複数条件）、関数エラーの種類と原因、丸め誤差（浮動小数点のずれ）、文字列結合演算子（&amp;）、NETWORKDAYS関数、WORKDAY関数、EOMONTH関数、SEARCH・FIND関数、SUBSTITUTE・REPLACE関数、VALUE・DATEVALUE関数、WEEKDAY関数、INT・TRUNC関数、LEN関数、ASC・JIS関数（全角・半角変換）</li>
+    <li><strong>表とピボットの操作</strong>：ピボットテーブル、ピボットテーブルのグループ化、スライサー、条件付き書式、データの入力規則（ドロップダウン）、重複の削除、区切り位置（テキストの分割）、ゴールシーク、グラフの種類の選び方、フラッシュフィル、値貼り付け（形式を選択して貼り付け）、ウィンドウ枠の固定、シートの保護、絶対参照・相対参照・複合参照、テーブル化（Excelテーブル）、並べ替え（複数キー）、オートフィルター、グラフの軸設定、条件付き書式の数式ルール、ピボットテーブルの更新と元データ範囲、TRANSPOSE関数、結合セルの注意点</li>
+    <li><strong>表示と印刷の操作</strong>：印刷範囲と改ページ設定、印刷タイトルとヘッダー・フッター、ユーザー定義の表示形式</li>
   </ul>
   <p style="background:#f4f6f7;border:1px solid #c6cbd0;color:#26292d;border-radius:10px;padding:10px 14px"><strong>学び方の流れ：</strong>単語カード（インプット）で読んで覚える → 実践ドリル（アウトプット）で答えて試す。</p>
   <div class="exam-cards">
     <a class="exam-card" href="/excel/practice-cards.html">
       <h3>単語カード：Excel実践編</h3>
-      <p class="exam-meta">単語カード・全40枚</p>
-      <p>検索と集計の関数、条件分岐と整形の関数、表とピボットの操作の3分野から30枚。定義に「仕事ではこう活きる」という場面のポイントを添えています。</p>
+      <p class="exam-meta">単語カード・全70枚</p>
+      <p>検索と集計の関数、条件分岐と整形の関数、表とピボットの操作を分野ごとに整理。定義に「仕事ではこう活きる」という場面のポイントを添えています。</p>
       <span class="card-link">カードを見る →</span>
     </a>
     <a class="exam-card" href="/excel/practice-drill.html">
       <h3>実践ドリル：Excel実践編</h3>
-      <p class="exam-meta">実践ドリル・全40問</p>
+      <p class="exam-meta">実践ドリル・全70問</p>
       <p>関数の使い分け、エラーの読み方、ピボットの考え方など、知識として持っておくべき内容を実践ドリルで確認します。自己チェックと苦手復習つきです。</p>
       <span class="card-link">ドリルを始める →</span>
     </a>
@@ -91,7 +91,10 @@
 <!-- pug-adsense-slot -->
 <div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
 <div style="font-size:11px;letter-spacing:.12em;opacity:.55;margin-bottom:6px">広告</div>
-<ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
+<div class="pug-ad-mob"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1102436788" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<div class="pug-ad-pc"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7738139416541721" data-ad-slot="9976874312" data-ad-format="autorelaxed"></ins></div>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <!-- /pug-adsense-slot -->
@@ -108,5 +111,14 @@
     <p class="copyright">&copy; 2026 ぱぐお（ぱぐのしっぽ）</p>
   </div>
 </footer>
+<script src="/recirc.js" defer></script>
+<!-- pug-adsense-slot-sidebar -->
+<aside class="pug-ad-sidebar" aria-label="広告">
+<style>.pug-ad-sidebar{display:none}@media(min-width:1280px){body{padding-right:332px}.pug-ad-sidebar{display:block;position:fixed;top:88px;right:16px;width:300px;z-index:40;text-align:center}}@media(max-height:760px){.pug-ad-sidebar{top:64px}}</style>
+<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1690869381" data-full-width-responsive="false"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+<!-- /pug-adsense-slot-sidebar -->
 </body>
 </html>
