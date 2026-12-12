@@ -553,6 +553,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 
 <p style="margin-top:28px"><a href="/wordbook/about/">自作単語帳について（使い方・注意）</a>／<a href="/#categories">学ぶカテゴリ一覧へ</a></p>
 </div>
+<section class="pv-batch3-daily" style="margin:20px auto;max-width:860px;padding:14px 16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">今日の1問から</h2><p style="color:#333">毎日少しずつ積み上げるのが近道です。<a data-recirc="daily" href="/wordbook/">今日の単語カードを始める</a></p></section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -574,9 +575,17 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   var DAILY_CAP = 50;
   var RANKS = [[0, '見習い'], [30, '初級'], [100, '中級'], [250, '上級'], [500, '熟練'], [1000, '達人']];
   function $(id) { return document.getElementById(id); }
+  /* 計測の共通パラメータ（2026-12-13）: 全イベントに site/host/page_path を付ける。
+     判定イベントの正は統一系 answer_submit/answer_correct/answer_incorrect
+     （source='wordbook'）。ビジ既存 wordbook_answer_* は履歴継続用の残置で、
+     同一判定で1:1に発火するため、集計で両系統を合算しないこと。 */
   function ga(name, params) {
     if (typeof window.gtag === 'function') {
-      try { window.gtag('event', name, params || {}); } catch (e) { /* ignore */ }
+      try {
+        var p = { site: location.hostname, host: location.hostname, page_path: location.pathname };
+        if (params) for (var k in params) p[k] = params[k];
+        window.gtag('event', name, p);
+      } catch (e) { /* ignore */ }
     }
   }
   /* 全画面計測（2026-12-12）: 開始=wordbook_fullscreen / 終了=wordbook_fullscreen_exit。
@@ -818,7 +827,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     if ((state.dayStats[def.key] || 0) >= def.goal) {
       state.mission.done = true;
       earn(5);
-      ga('wordbook_mission_done');
+      ga('wordbook_mission_done', { mission_id: def.id, total: def.goal });
     }
   }
   function renderMission() {
@@ -855,7 +864,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       if (isConquered(s) && state.conquered.indexOf(s.id) < 0) {
         if (earn(20) > 0) {
           state.conquered.push(s.id);
-          ga('wordbook_conquer');
+          ga('wordbook_conquer', { set_id: s.id });
         }
       }
     });
@@ -1030,7 +1039,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     if (!refs.length) { wbToast('今日の復習はありません。新しいカードを進めましょう'); return; }
     studyReview = true; reviewSession = { results: {} }; studyReady = false;
     showView('study'); deck = buildDeckRefs(); startStudy(0);
-    ga('wordbook_review_start');
+    ga('wordbook_review_start', { total: deck.length });
   }
   function exitReview() {
     studyReview = false; reviewSession = null; studyReady = false;
@@ -1051,7 +1060,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       + '現在、復習が必要なカードは' + still + '枚です。'
       + (got > 0 ? '完走ボーナスで ' + got + ' コイン貯まりました。' : '');
     studyReview = false; reviewSession = null;
-    ga('wordbook_review_complete'); renderStatus();
+    ga('wordbook_review_complete', { total: judged, correct: ok }); renderStatus();
   }
   function fmtMinutes(sec) { sec = sec || 0; if (sec < 60) return sec + '秒'; return Math.floor(sec / 60) + '分'; }
   function expInfo() {
@@ -1365,7 +1374,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       if (armAdd !== missing.length) { arm('add', missing.length); return; }
       disarm();
       missing.forEach(function (r) { state.marks.push(r); });
-      ga('wordbook_bulk_add');
+      ga('wordbook_bulk_add', { set_id: set.id, total: missing.length });
       afterBulk(missing.length + '枚追加しました（単語帳は合計' + bookRefs().length + '枚）', function () {
         state.marks = state.marks.filter(function (r) { return missing.indexOf(r) < 0; });
       });
@@ -1378,7 +1387,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       if (armRm !== present.length) { arm('rm', present.length); return; }
       disarm();
       state.marks = state.marks.filter(function (r) { return present.indexOf(r) < 0; });
-      ga('wordbook_bulk_remove');
+      ga('wordbook_bulk_remove', { set_id: set.id, total: present.length });
       afterBulk(present.length + '枚外しました（単語帳は合計' + bookRefs().length + '枚）', function () {
         present.forEach(function (r) { if (state.marks.indexOf(r) < 0) state.marks.push(r); });
       });
@@ -1449,7 +1458,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       state.marks.splice(i, 1);
     } else {
       state.marks.push(ref);
-      gaFs('wordbook_create', {source: 'star', total: state.marks.length});
+      gaFs('wordbook_create', {source: 'star', set_id: ref.slice(0, ref.lastIndexOf(':')), total: state.marks.length});
       ensureDayStats();
       state.dayStats.adds++;
       checkMission();
@@ -1476,7 +1485,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     var snapshot = state.marks.slice();
     state.marks = state.marks.filter(function (r) { return refsToRemove.indexOf(r) < 0; });
     save();
-    ga('wordbook_bulk_remove_book');
+    ga('wordbook_bulk_remove_book', { total: refsToRemove.length });
     renderBook();
     renderStatus();
     DATA.sets.forEach(updateSetMeta);
@@ -1673,7 +1682,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     $('wb-study-main').style.display = '';
     state.bookmark = { pos: studyPos };
     save();
-    ga('wordbook_study_start');
+    ga('wordbook_study_start', { total: deck.length, position: studyPos + 1 });
     showCard();
   }
   $('wb-resume-yes').addEventListener('click', function () {
@@ -1721,7 +1730,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     $('wb-flash-hint').style.display = flipped ? 'none' : 'block';
     $('wb-flip').textContent = flipped ? '表に戻る' : '答えを見る';
     if (!flipped) return;
-    gaFs('wordbook_card_flip', {});
+    gaFs('wordbook_card_flip', {set_id: info.set.id, position: studyPos + 1, total: deck.length});
     $('wb-known').style.display = 'inline-block';
     $('wb-still').style.display = 'inline-block';
     ensureDaily();
@@ -1757,7 +1766,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     $('wb-done-msg').textContent = '単語帳を最後まで学習しました。' +
       (got > 0 ? '完走ボーナスで ' + got + ' コイン貯まりました。' : '（本日のコイン上限に達しています）') +
       '現在のコインは ' + state.coins + '、ランクは「' + rankOf(state.coins).name + '」です。';
-    ga('wordbook_complete');
+    ga('wordbook_complete', { total: deck.length });
     renderStatus();
   }
 
@@ -1772,8 +1781,8 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     /* 全画面中は左上の「元の画面に戻す」があるため、下部の終了ボタンは出さない */
     if (fsBtn) fsBtn.style.display = fsActive() ? 'none' : '';
     var lock = fsActive();
-    if (lock && !fsWasActive) { fsStartedAt = Date.now(); gaFs('wordbook_fullscreen'); }
-    else if (!lock && fsWasActive) { gaFs('wordbook_fullscreen_exit', { duration_sec: fsStartedAt ? Math.round((Date.now() - fsStartedAt) / 1000) : 0 }); fsStartedAt = 0; }
+    if (lock && !fsWasActive) { fsStartedAt = Date.now(); gaFs('wordbook_fullscreen', { total: deck.length }); }
+    else if (!lock && fsWasActive) { gaFs('wordbook_fullscreen_exit', { duration_sec: fsStartedAt ? Math.round((Date.now() - fsStartedAt) / 1000) : 0, total: deck.length }); fsStartedAt = 0; }
     fsWasActive = lock;
     document.documentElement.classList.toggle('wb-fs-lock', lock);
     document.body.classList.toggle('wb-fs-lock', lock);
@@ -1841,7 +1850,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     e.stopPropagation();
     var ref = currentRef(); if (!ref) return;
     var i = state.marks.indexOf(ref);
-    if (i >= 0) state.marks.splice(i, 1); else { state.marks.push(ref); gaFs('wordbook_create', {source: 'star', total: state.marks.length}); }
+    if (i >= 0) state.marks.splice(i, 1); else { state.marks.push(ref); gaFs('wordbook_create', {source: 'star', set_id: ref.slice(0, ref.lastIndexOf(':')), total: state.marks.length}); }
     save(); paintStudyTools(); renderStatus();
   });
   var unlearnedCheck = $('wb-unlearned');
@@ -1890,8 +1899,8 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   $('wb-known').addEventListener('click', function () {
     var ref = currentRef();
     if (!ref) return;
-    gaFs('answer_submit', {source: 'wordbook', result: 'correct'});
-    gaFs('answer_correct', {source: 'wordbook', result: 'correct'});
+    gaFs('answer_submit', {source: 'wordbook', result: 'correct', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1});
+    gaFs('answer_correct', {source: 'wordbook', result: 'correct', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1});
     if (state.known.indexOf(ref) < 0) {
       /* known への追加は srsJudge が判定する（初回「覚えた」は学習中、
          間隔を空けた復習でも正解したら習得済み＝known。既存 known は降格しない） */
@@ -1917,7 +1926,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   });
   $('wb-still').addEventListener('click', function () {
     var ref = currentRef();
-    if (ref) { gaFs('answer_submit', {source: 'wordbook', result: 'incorrect'}); gaFs('answer_incorrect', {source: 'wordbook', result: 'incorrect'}); }
+    if (ref) { gaFs('answer_submit', {source: 'wordbook', result: 'incorrect', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1}); gaFs('answer_incorrect', {source: 'wordbook', result: 'incorrect', set_id: ref.slice(0, ref.lastIndexOf(':')), position: studyPos + 1}); }
     if (ref) {
       if (!Array.isArray(state.weak)) state.weak = [];
       if (state.weak.indexOf(ref) < 0) state.weak.push(ref);
@@ -2010,7 +2019,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
         ik.xp += 15;
         ik.stats[stat] += 3;
         ikLog('👑 ' + set.subject + 'の制覇ボーナス：経験値+15・' + IK_STAT_NAMES[stat] + '+3');
-        ga('wordbook_ikusei_link');
+        ga('wordbook_ikusei_link', { set_id: set.id });
         changed = true;
       }
     });
@@ -2158,9 +2167,9 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     var msg = a.name + '：経験値+' + a.xp + (notes.length ? '／' + notes.join('・') : '');
     if (after.idx > before) {
       msg = '🎉 昇進！「' + after.name + '」になりました。' + msg;
-      ga('wordbook_ikusei_promote');
+      ga('wordbook_ikusei_promote', { stage: after.idx + 1 });
     }
-    ga('wordbook_ikusei_action');
+    ga('wordbook_ikusei_action', { action_id: a.id, stage: after.idx + 1 });
     save();
     renderStatus();
     renderIkusei(msg);
@@ -2178,7 +2187,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     ik.items.push(id);
     var notes = [];
     ikApplyFx(it.fx, notes);
-    ga('wordbook_ikusei_item');
+    ga('wordbook_ikusei_item', { item_id: it.id });
     save();
     renderStatus();
     renderIkusei(it.name + 'を買いました（' + notes.join('・') + '）。' + (id === 'suit' ? 'スーツが新しくなりました！' : ''));
@@ -2888,7 +2897,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     $('wb-study-empty').style.display = 'none';
     $('wb-study-main').style.display = '';
     paintModeButtons(); showCard(); renderDashboard();
-    ga('wordbook_review_start');
+    ga('wordbook_review_start', { total: deck.length });
     var main = $('wb-study-main');
     if (main && main.scrollIntoView) main.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -2937,7 +2946,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     deck = []; studyPos = 0;
     showCard(); renderDashboard();
     if (sum && sum.scrollIntoView) sum.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (!already) ga('wordbook_review_complete');
+    if (!already) ga('wordbook_review_complete', { total: judged, correct: ok });
   }
   function jumpToRef(ref) {
     var info = resolve(ref); if (!info) return;
@@ -3121,7 +3130,12 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       checkGoalRewards();
       save(); renderStatus();
       if (pj.masteredNow) wbToast('🎉 習得済みになりました');
-      ga(pj.known ? 'wordbook_answer_correct' : 'wordbook_answer_incorrect');
+      /* 履歴継続用の既存イベント（残置）。判定の正は統一系
+         answer_submit/answer_correct/answer_incorrect（source='wordbook'）で、
+         同一判定で1:1に発火する。集計で両系統を合算しないこと（2026-12-13）。 */
+      ga(pj.known ? 'wordbook_answer_correct' : 'wordbook_answer_incorrect',
+         { source: 'wordbook', result: pj.known ? 'correct' : 'incorrect',
+           set_id: pj.ref.slice(0, pj.ref.lastIndexOf(':')) });
     });
   });
   ['wb-flash', 'wb-flip'].forEach(function (id) {
@@ -3369,7 +3383,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       msgEl.appendChild(undo);
     }
     wbToast('★ ' + refs.length + '枚を単語帳に追加しました');
-    ga('wordbook_bulk_add');
+    ga('wordbook_bulk_add', { source: 'add_refs', total: refs.length });
   }
   var presetWrap = $('wb-purpose-presets');
   if (presetWrap) {
@@ -4198,8 +4212,9 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   if ($('dash-goal-sel')) $('dash-goal-sel').addEventListener('change', function () { state.goalCards = parseInt(this.value, 10) || 20; save(); renderDashboard(); });
   if ($('dash-weekgoal-sel')) $('dash-weekgoal-sel').addEventListener('change', function () { state.goalWeekly = parseInt(this.value, 10) || 140; save(); renderDashboard(); });
   showView('study');
-  ga('wordbook_open');
+  ga('wordbook_open', { total: state.marks.length });
 })();
 </script>
+<script src="/recirc.js" defer></script>
 </body>
 </html>
