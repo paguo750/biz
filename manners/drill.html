@@ -36,7 +36,7 @@
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="hb hb--biz">
 <div class="hb-row1"><a class="hb-brand" href="/"><span class="brand-text-only">ビジぱぐ<small>biz.pug-o.jp</small></span></a><a class="hb-search" href="/#categories" aria-label="探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/about/" class="nav-push">自作単語帳</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/about/">ビジぱぐについて</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a href="/">トップ</a> <a href="/wordbook/" class="nav-push">📚 単語カード</a> <a href="/wordbook/#tab-game">🌱 ビジネスマン育成</a> <a href="/#categories">学ぶカテゴリ</a> <a href="/tenshoku/">転職</a> <a href="/news/">ビジネスニュース</a> <a href="/about/">ビジぱぐについて</a></nav>
 </header>
 <main id="main">
 <div class="wrap">
@@ -541,5 +541,48 @@
   refresh();
 })();
 </script>
+<script>
+/* drill-analytics-v1: 自己チェック型ドリルの開始/回答/完了計測（2026-12-12）。
+   開始=初回「わかった/まだ」、完了=全問チェック到達の遷移時のみ。保存データ不変。 */
+(function () {
+  var started = false, completed = false;
+  function gaEv(n, extra) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var p = { site: location.hostname, host: location.hostname, page_path: location.pathname };
+      if (extra) for (var k in extra) p[k] = extra[k];
+      window.gtag('event', n, p);
+    } catch (e) { /* ignore */ }
+  }
+  document.addEventListener('click', function (e) {
+    var okBtn = e.target.closest ? e.target.closest('.qc-ok') : null;
+    var ngBtn = e.target.closest ? e.target.closest('.qc-ng') : null;
+    if (!okBtn && !ngBtn) return;
+    var items = document.querySelectorAll('.qa-item[data-qid]');
+    if (!items.length) return;
+    if (!started) { started = true; gaEv('drill_start', { total: items.length }); }
+    var correct = !!okBtn;
+    gaEv('answer_submit', { source: 'drill', result: correct ? 'correct' : 'incorrect' });
+    gaEv(correct ? 'answer_correct' : 'answer_incorrect',
+         { source: 'drill', result: correct ? 'correct' : 'incorrect' });
+    setTimeout(function () {
+      var done = 0, ng = 0;
+      items.forEach(function (item) {
+        var isNg = item.querySelector('.qc-ng').classList.contains('on');
+        if (item.getAttribute('data-done') === '1' || isNg) done++;
+        if (isNg) ng++;
+      });
+      if (done >= items.length && !completed) {
+        completed = true;
+        var corr = done - ng, pct = Math.round(corr / items.length * 100);
+        gaEv('drill_complete', { total: items.length, correct: corr,
+          accuracy_bucket: pct >= 90 ? '90_plus' : pct >= 70 ? '70_89' : pct >= 50 ? '50_69' : 'under_50' });
+      }
+      if (done < items.length) completed = false;
+    }, 0);
+  });
+})();
+</script>
+<script src="/recirc.js" defer></script>
 </body>
 </html>
