@@ -6,6 +6,41 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>三菱電機、中国・九州の販売子会社3社を統合し新会社を設立へ　2027年4月に三菱電機アドバンステック</title>
+      <link>https://biz.pug-o.jp/news/mitsubishi-electric-advancetech-2027.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/mitsubishi-electric-advancetech-2027.html</guid>
+      <pubDate>2026-12-12T11:00:00+09:00</pubDate>
+      <description>三菱電機は11日、中国地区と九州地区の販売子会社3社を経営統合し、新会社「三菱電機アドバンステック」を2027年4月1日に設立すると発表した。本社は福岡市に置き、従業員は約300名、資本金は3億円の予定だ。半導体や自動車関連の製造業が集まる地域で、製品販売に加えて省人化やDX支援といったソリューション提供の体制を強める。</description>
+    </item>
+    <item>
+      <title>楽天証券、情報漏えいで約271万件に1人2,000円相当のおわび　テスト環境の本番データ使用が原因</title>
+      <link>https://biz.pug-o.jp/news/rakuten-securities-compensation-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/rakuten-securities-compensation-2026.html</guid>
+      <pubDate>2026-12-12T11:00:00+09:00</pubDate>
+      <description>楽天証券は11日、不正アクセスによる顧客情報漏えいについて記者会見を開き、資産情報などが漏れた約271万件を対象に、1人当たり2,000円の現金相当を支払うと発表した。漏えいは合計約1,639万件に上り、システム更新の試験環境で、氏名などを置き換えていない本番データを使っていたことが被害拡大の要因と説明された。社内規定に沿った手続きや監視が十分でなかった点も明らかにされた。</description>
+    </item>
+    <item>
+      <title>防衛費、2027年度から5年間で66.3兆円程度に　財源は法人課税も含め来年末までに検討</title>
+      <link>https://biz.pug-o.jp/news/defense-spending-66-trillion-2027.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/defense-spending-66-trillion-2027.html</guid>
+      <pubDate>2026-12-12T11:00:00+09:00</pubDate>
+      <description>高市早苗首相は11日、2027年度から5年間の防衛費を66.3兆円程度とする方針を表明した。現行計画の約43兆円から大きく増え、安全保障関連経費を含めた総額は5年間で90兆円程度になる。追加で必要となる財源については、歳出改革や税外収入で大半を確保し、残りは法人課税を含めた税制措置を来年末に向けて検討するとしている。</description>
+    </item>
+    <item>
+      <title>日産自動車、米国の3工場に14億ドルを投資　ハイブリッド車と大型SUVの現地生産を拡充</title>
+      <link>https://biz.pug-o.jp/news/nissan-us-plants-investment-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/nissan-us-plants-investment-2026.html</guid>
+      <pubDate>2026-12-12T11:00:00+09:00</pubDate>
+      <description>日産自動車は11日、米国の生産拠点3カ所に総額14億ドル（約2,200億円）を投じると発表した。テネシー州のスマーナ工場とデカード工場には計約7億ドル、ミシシッピ州のキャントン工場にも約7億ドルを配分し、設備更新や生産能力の拡大、人材育成に充てる。米国で需要の大きいハイブリッド車やSUV、ピックアップトラックを現地で作る体制を厚くする計画だ。</description>
+    </item>
+    <item>
+      <title>日本、ワクチン開発支援の国際基金CEPIへ5年で最大約410億円を拠出　国内製薬企業への投資も条件に</title>
+      <link>https://biz.pug-o.jp/news/cepi-vaccine-fund-japan-410-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/cepi-vaccine-fund-japan-410-2026.html</guid>
+      <pubDate>2026-12-12T11:00:00+09:00</pubDate>
+      <description>上野賢一郎厚生労働相は12日、ワクチン開発を支援する国際基金「感染症流行対策イノベーション連合（CEPI）」に対し、今後5年間で最大約410億円を拠出する考えを示した。拠出額のうち一定額以上は日本の研究機関や企業への投資に充てることが条件とされ、国内の製薬分野への資金の流れを促す狙いも含まれる。表明は、都内で開かれたユニバーサル・ヘルス・カバレッジに関する会合の場で行われた。</description>
+    </item>
+    <item>
       <title>早期事業再生法が施行、経済産業省が指定確認調査機関を指定　事業再生実務家協会が申請窓口に</title>
       <link>https://biz.pug-o.jp/news/early-business-revitalization-law-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/early-business-revitalization-law-2026.html</guid>
@@ -109,41 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/sompo-president-tajiri-2027.html</guid>
       <pubDate>2026-12-11T11:00:00+09:00</pubDate>
       <description>SOMPOホールディングスは、田尻克至副社長を2027年4月1日付で社長兼最高経営責任者（CEO）に昇格させる人事を固めた。奥村幹夫社長は代表権のない会長に就く。保険金の不正請求問題を受けた経営改革に一定のめどがついたと判断し、3年ぶりにCEOを交代する。</description>
-    </item>
-    <item>
-      <title>サントリーホールディングス、サイバー攻撃で酒類・清涼飲料の出荷を停止　代替システムで12日再開へ</title>
-      <link>https://biz.pug-o.jp/news/suntory-cyberattack-shipment-stop-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/suntory-cyberattack-shipment-stop-2026.html</guid>
-      <pubDate>2026-12-11T11:00:00+09:00</pubDate>
-      <description>サントリーホールディングスは11日、グループの出荷関連システムが10日にサイバー攻撃を受け、酒類や清涼飲料の同日の出荷業務を停止したと明らかにした。代替システムを使って12日に出荷を再開する方針で、個人情報の漏洩の有無については調査を続けている。年末の需要期を前に、物流システムへの攻撃が商品供給へ直接響く形となった。</description>
-    </item>
-    <item>
-      <title>荏原製作所、インドのタタ・エレクトロニクスと半導体で基本合意　新工場へ装置供給を検討</title>
-      <link>https://biz.pug-o.jp/news/ebara-tata-semiconductor-india-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/ebara-tata-semiconductor-india-2026.html</guid>
-      <pubDate>2026-12-11T06:00:00+09:00</pubDate>
-      <description>荏原製作所は10日、インドのタタ・エレクトロニクスと半導体分野での協力に関する基本合意書を9日に締結したと発表した。ウエハーを磨くCMP装置やドライ真空ポンプなどの提供を検討し、装置・部品の供給と現地サポート体制の検討から始める。タタ側はインド西部グジャラート州ドレラで300mmウエハーの半導体工場を建設中で、投資額は最大約1兆7,700億円とされる。</description>
-    </item>
-    <item>
-      <title>デジタルユーロ創設でEUが合意　2027年に試験運用、中央銀行デジタル通貨は日米欧で初へ</title>
-      <link>https://biz.pug-o.jp/news/digital-euro-eu-agreement-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/digital-euro-eu-agreement-2026.html</guid>
-      <pubDate>2026-12-11T06:00:00+09:00</pubDate>
-      <description>欧州連合（EU）加盟国と欧州議会は10日、中央銀行デジタル通貨（CBDC）「デジタルユーロ」の創設で合意したと発表した。2027年に試験運用を始め、正式発行の時期は欧州中央銀行（ECB）が決める。店頭やオンラインの買い物でスマートフォンのアプリなどから手数料無料で決済できる仕組みで、実現すれば日米欧の主要中央銀行で初めてとなる。</description>
-    </item>
-    <item>
-      <title>JAM、2027年春闘でベア1万7,000円以上を要求へ　中小製造業の労組、過去最高水準を維持</title>
-      <link>https://biz.pug-o.jp/news/jam-shunto-baseup-17000-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/jam-shunto-baseup-17000-2027.html</guid>
-      <pubDate>2026-12-11T06:00:00+09:00</pubDate>
-      <description>中小製造業の労働組合を中心に構成する「ものづくり産業労働組合JAM」は10日、2027年春闘の要求方針案を発表した。基本給を底上げするベースアップ（ベア）は月額1万7,000円以上とし、定期昇給分を含めた賃上げ要求は2万1,500円以上になる。1999年の結成以降で過去最高となった2026年春闘の要求水準を維持する内容で、2027年1月に正式決定する。</description>
-    </item>
-    <item>
-      <title>伊藤忠商事、エア・ウォーターに950億円出資し筆頭株主へ　産業ガス事業で資本業務提携</title>
-      <link>https://biz.pug-o.jp/news/itochu-air-water-alliance-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/itochu-air-water-alliance-2026.html</guid>
-      <pubDate>2026-12-11T06:00:00+09:00</pubDate>
-      <description>不適切会計を受けて経営改革を進める産業ガス大手エア・ウォーターは10日、伊藤忠商事と資本業務提携を結んだと発表した。伊藤忠は第三者割当増資の引き受けと既存株主からの株式取得を合わせて計950億円を投じ、議決権の12％超を持つ筆頭株主となる。主力の産業ガスでは販路開拓で連携し、海外事業の拡大も掲げている。</description>
     </item>
   </channel>
 </rss>
