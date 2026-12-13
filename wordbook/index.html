@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#26292d">
-<title>ビジネス単語カード・自作単語帳｜無料・登録不要｜ビジぱぐ</title>
+<title>自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ</title>
 <meta name="description" content="仕事で使うビジネス知識の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
 <link rel="canonical" href="https://biz.pug-o.jp/wordbook/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ビジぱぐ">
-<meta property="og:title" content="ビジネス単語カード・自作単語帳｜無料・登録不要｜ビジぱぐ">
+<meta property="og:title" content="自作単語帳｜自分に必要なカードだけを集める単語帳｜ビジぱぐ">
 <meta property="og:description" content="仕事で使うビジネス知識の単語カードの中から、自分に必要なカードに★を付けて集める「自作単語帳」。並び替え、しおり（続きから再開）、学習コインつき。全セット・全カードから選べます。無料・登録不要です。">
 <meta property="og:url" content="https://biz.pug-o.jp/wordbook/">
 <meta property="og:image" content="https://biz.pug-o.jp/images/ogp-wordbook.png">
@@ -323,6 +323,30 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 .wb-week-col .d{color:#b8c6d2}
 }
 
+/* カードメモ（2026-12-13）: 明るい背景には必ず濃い文字色（ダーク対策） */
+.memo-panel{background:#ffffff;color:#26292d;border:2px solid #3a3f44;border-radius:14px;padding:14px 16px;margin:14px 0}
+.memo-panel h2{font-size:1.1rem;margin:0 0 8px;color:#26292d;border:none;padding:0}
+.memo-now{background:#f2f2f2;color:#26292d;border:1px solid #d9d9d9;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.memo-now .memo-empty{color:#5f6b76}
+.memo-panel textarea{width:100%;box-sizing:border-box;font-size:1rem;line-height:1.6;padding:10px;border-radius:10px;border:1px solid #d9d9d9;background:#fff;color:#26292d;font-family:inherit}
+.memo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.memo-row button{background:#3a3f44;color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:900;cursor:pointer}
+.memo-row button.danger{background:#ffffff;color:#b03a3a;border:2px solid #b03a3a}
+.memo-row button:disabled{opacity:.45;cursor:default}
+.memo-note{font-size:.85rem;color:#5f6b76;margin:6px 0 0;line-height:1.6}
+.memo-count{font-size:.85rem;font-weight:700;color:#5f6b76;margin-left:auto}
+.memo-badge{position:absolute;top:10px;left:10px;background:#fff7e0;color:#7a5410;border:2px solid #e3b341;border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:900;z-index:6;box-shadow:0 2px 8px rgba(122,84,16,.25);pointer-events:none}
+@media (prefers-color-scheme:dark){
+  .memo-panel{background:#23272b;color:#eef0f2;border-color:#8a939c}
+  .memo-panel h2{color:#eef0f2}
+  .memo-now{background:#2c3136;color:#eef0f2;border-color:#3a3f44}
+  .memo-now .memo-empty{color:#b8c0c8}
+  .memo-panel textarea{background:#23272b;color:#eef0f2;border-color:#3a3f44}
+  .memo-row button.danger{background:#23272b;color:#ffab91;border-color:#ef5350}
+  .memo-note,.memo-count{color:#b8c0c8}
+  .memo-badge{background:#2a2415;color:#f5d98a;border-color:#e3b341}
+}
+
 </style>
 </head>
 <body>
@@ -409,6 +433,21 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     </div>
     <p class="wb-note">答えを開くとコインが貯まります（同じカードは1日1回まで）。「覚えた」を押すと間隔反復で次回復習日が決まります（翌日→3日後→7日後→14日後→30日後。「まだ」は翌日に戻ります）。「習得済み」は、7日以上の間隔を空けた復習でも正解したときになります。連続学習・今日のミッション・目標達成・セット制覇でもコインが貯まります（1日の上限は50コイン）。貯めたコインは「育成ゲーム」タブのビジネスマン育成で使えます。くわしくは<a href="/wordbook/about/">自作単語帳について</a>を見てください。</p>
   </div>
+
+<div class="memo-panel" id="memo-panel">
+<h2>📝 カードメモ</h2>
+<p class="memo-note">いま表示しているカードに、自分の覚え方・仕事での使いどころ・間違えた理由などをメモできます（1枚200字まで）。メモがあるカードにはカード左上に「📝 メモあり」と表示されます。メモはこの端末の中だけに保存され、「データ・あいことば」のあいことばにも含まれます。</p>
+<div class="memo-now" id="memo-now" aria-live="polite"><span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span></div>
+<label for="memo-input" style="font-weight:800">メモを書く・編集する</label>
+<textarea id="memo-input" rows="3" maxlength="200" placeholder="例：「報連相」は報告・連絡・相談。自分の部署では週次で報告" aria-label="カードメモ"></textarea>
+<div class="memo-row">
+<button type="button" id="memo-save">メモを保存</button>
+<button type="button" id="memo-delete" class="danger">メモを削除</button>
+<span class="memo-count" id="memo-count"></span>
+</div>
+<p class="memo-note" id="memo-total"></p>
+</div>
+
   <div id="wb-study-done" style="display:none">
     <h3>1周しました</h3>
     <p id="wb-done-msg"></p>
@@ -538,12 +577,12 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 
 <section id="view-data" style="display:none">
   <h2>データ・あいことば</h2>
-  <p>単語帳のデータは、この端末のブラウザの中にだけ保存されます（サーバーには送信されません）。別の端末やブラウザへ移したいときは、あいことばを使ってください。</p>
+  <p>単語帳のデータは、この端末のブラウザの中にだけ保存されます（サーバーには送信されません）。別の端末やブラウザへ移したいときは、あいことばを使ってください。学習記録・コイン・育成の状態に加えて、カードメモもあいことばに含まれます。</p>
   <h3>あいことばを発行する</h3>
   <p><button type="button" class="wb-move" id="wb-export">あいことばを表示する</button></p>
   <p><textarea class="wb-code" id="wb-code-out" readonly aria-label="あいことば（表示用）" placeholder="ここにあいことばが表示されます"></textarea></p>
   <h3>あいことばで復元する</h3>
-  <p class="wb-note">復元すると、いまの単語帳データはあいことばの内容で置き換わります。</p>
+  <p class="wb-note">復元すると、いまの単語帳データはあいことばの内容で置き換わります（カードメモが入っていない旧形式のあいことばでは、メモは今の内容が保持されます）。</p>
   <p><textarea class="wb-code" id="wb-code-in" aria-label="あいことば（貼り付け用）" placeholder="あいことばを貼り付けてください（W2…／旧BWB1-…のどちらも読めます）"></textarea></p>
   <p><button type="button" class="wb-move" id="wb-import">このあいことばで復元する</button> <span id="wb-import-msg"></span></p>
   <h3>データの消去</h3>
@@ -551,9 +590,15 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   <p class="wb-note">注意：あいことばはセーブデータそのものです。ほかの人に知られると単語帳を複製されるおそれがあるため、公開したり、知らない人に送ったりしないでください。</p>
 </section>
 
+<div class="wb-guide">
+<p><b>更新履歴</b></p>
+<ul>
+<li>2026年12月13日：メモ機能を追加しました。カードごとに自分の覚え方や間違えた理由を残せます。</li>
+</ul>
+</div>
+
 <p style="margin-top:28px"><a href="/wordbook/about/">自作単語帳について（使い方・注意）</a>／<a href="/#categories">学ぶカテゴリ一覧へ</a></p>
 </div>
-<section class="pv-batch3-daily" style="margin:20px auto;max-width:860px;padding:14px 16px;background:#f4f8ff;color:#333;border:1px solid #c9d8ee;border-radius:12px"><h2 style="color:#333">今日の1問から</h2><p style="color:#333">毎日少しずつ積み上げるのが近道です。<a data-recirc="daily" href="/wordbook/">今日の単語カードを始める</a></p></section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -3492,6 +3537,140 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     }
   } catch (e) { /* ignore */ }
 
+
+  /* ---------- カードメモ（2026-12-13、TOEIC版から展開） ----------
+     保存は state.cardMemos（{ref: text}）の追加のみ。既存の学習データ
+     （marks/known/coins/ikusei/dash等）と保存キーは不変。
+     あいことば W2 では未知トップ項目として extra に含まれて一緒に移り、
+     旧 BWB1- でもJSONに含まれる。旧形式（cardMemos欠落）の復元では
+     既存メモを保持する（復元ハンドラ側で判定）。 */
+  var MEMO_MAX = 200, MEMO_MAX_CARDS = 300, MEMO_TOTAL_MAX = 20000;
+  var MEMO_CODE_MAX = 80000;
+  function memoSanitize(obj) {
+    var out = {}, total = 0, count = 0;
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+    var keys = Object.keys(obj).sort();
+    for (var i = 0; i < keys.length; i++) {
+      var ref = keys[i], text = obj[ref];
+      if (typeof ref !== 'string' || !ref || ref.length > 64) continue;
+      if (typeof text !== 'string') continue;
+      text = text.trim().slice(0, MEMO_MAX);
+      if (!text) continue;
+      if (count >= MEMO_MAX_CARDS) break;
+      if (total + text.length > MEMO_TOTAL_MAX) continue;
+      out[ref] = text; total += text.length; count++;
+    }
+    return out;
+  }
+  function memoEnsure() {
+    state.cardMemos = memoSanitize(state.cardMemos);
+    return state.cardMemos;
+  }
+  /* 検証用に共通部品として公開（メモ本文は含めない） */
+  window.PugCardMemo = {
+    max: MEMO_MAX, maxCards: MEMO_MAX_CARDS, totalMax: MEMO_TOTAL_MAX,
+    codeMax: MEMO_CODE_MAX, sanitizeMemos: memoSanitize,
+    loadMemos: function () { return memoEnsure(); }
+  };
+
+  var memoNowEl = $('memo-now'), memoInput = $('memo-input');
+  var memoSaveBtn = $('memo-save'), memoDelBtn = $('memo-delete');
+  var memoCountEl = $('memo-count'), memoTotalEl = $('memo-total');
+  var memoBadge = document.createElement('div');
+  memoBadge.className = 'memo-badge'; memoBadge.id = 'memo-badge';
+  memoBadge.textContent = '📝 メモあり'; memoBadge.style.display = 'none';
+  var memoFlashEl = $('wb-flash');
+  if (memoFlashEl) memoFlashEl.appendChild(memoBadge);
+
+  var memoCurrentRef = null, memoShownText = '';
+  function memoRender() {
+    if (!memoNowEl || !memoInput || !memoSaveBtn || !memoDelBtn) return;
+    var memos = memoEnsure();
+    var text = memoCurrentRef ? (memos[memoCurrentRef] || '') : '';
+    memoBadge.style.display = text ? '' : 'none';
+    if (!memoCurrentRef) {
+      memoNowEl.innerHTML = '<span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span>';
+      memoInput.value = ''; memoInput.disabled = true;
+      memoSaveBtn.disabled = true; memoDelBtn.disabled = true;
+    } else if (text) {
+      memoNowEl.textContent = '📝 ' + text;
+      if (document.activeElement !== memoInput || memoInput.value === memoShownText) {
+        memoInput.value = text;
+      }
+      memoInput.disabled = false; memoSaveBtn.disabled = false; memoDelBtn.disabled = false;
+    } else {
+      memoNowEl.innerHTML = '<span class="memo-empty">このカードにはまだメモがありません。下に書いて保存できます。</span>';
+      if (document.activeElement !== memoInput || memoInput.value === memoShownText) {
+        memoInput.value = '';
+      }
+      memoInput.disabled = false; memoSaveBtn.disabled = false; memoDelBtn.disabled = true;
+    }
+    memoShownText = text;
+    if (memoCountEl) memoCountEl.textContent = memoInput.value.length + ' / ' + MEMO_MAX + '字';
+    if (memoTotalEl) {
+      var n = Object.keys(memos).length;
+      memoTotalEl.textContent = n
+        ? 'メモは全部で' + n + '枚のカードに付いています（最大' + MEMO_MAX_CARDS + '枚）。'
+        : 'メモはまだありません。苦手なカードから付けるのがおすすめです。';
+    }
+  }
+  document.addEventListener('wb-card', function (e) {
+    var d = e.detail;
+    memoCurrentRef = d ? d.uid : null;
+    memoRender();
+  });
+  /* 現在カード通知（TOEICと同型）。DASH_JS の showCard ラッパーの外側で包む */
+  var memoOrigShowCard = showCard;
+  showCard = function () {
+    memoOrigShowCard();
+    var ref = (typeof currentRef === 'function') ? currentRef() : null;
+    var info = ref ? resolve(ref) : null;
+    document.dispatchEvent(new CustomEvent('wb-card', {
+      detail: info ? { uid: ref, word: info.card.f } : null
+    }));
+  };
+  if (memoInput) {
+    memoInput.addEventListener('input', function () {
+      if (memoCountEl) memoCountEl.textContent = memoInput.value.length + ' / ' + MEMO_MAX + '字';
+    });
+    /* 入力中のスペース・矢印キーでカードがめくれないようにする */
+    memoInput.addEventListener('keydown', function (e) { e.stopPropagation(); });
+  }
+  if (memoSaveBtn) memoSaveBtn.addEventListener('click', function () {
+    if (!memoCurrentRef) return;
+    var text = memoInput.value.trim().slice(0, MEMO_MAX);
+    var memos = memoEnsure();
+    if (!text) { wbToast('メモが空です。消すときは「メモを削除」を押してください'); return; }
+    if (!memos[memoCurrentRef] && Object.keys(memos).length >= MEMO_MAX_CARDS) {
+      wbToast('メモは最大' + MEMO_MAX_CARDS + '枚までです。不要なメモを削除してください'); return;
+    }
+    var trial = {}; for (var k in memos) trial[k] = memos[k];
+    trial[memoCurrentRef] = text;
+    if (Object.keys(memoSanitize(trial)).length !== Object.keys(trial).length) {
+      wbToast('メモの合計が上限（' + MEMO_TOTAL_MAX + '字）に達しています'); return;
+    }
+    memos[memoCurrentRef] = text;
+    state.cardMemos = memos;
+    save();
+    wbToast('📝 メモを保存しました');
+    ga('wordbook_memo_save', {});
+    memoRender();
+  });
+  if (memoDelBtn) memoDelBtn.addEventListener('click', function () {
+    if (!memoCurrentRef) return;
+    var memos = memoEnsure();
+    if (!memos[memoCurrentRef]) return;
+    delete memos[memoCurrentRef];
+    state.cardMemos = memos;
+    save();
+    memoInput.value = '';
+    wbToast('メモを削除しました');
+    ga('wordbook_memo_delete', {});
+    memoRender();
+  });
+  memoEnsure();
+  memoRender();
+
   /* ---------- data / aikotoba ----------
      W2形式: セーブを構造化バイナリに詰め（カード参照は通し番号の
      連番ラン/ビットマップ、数値は可変長、既定値は省略）、deflateで
@@ -4154,9 +4333,16 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     }).catch(function () { return null; });
   }
   $('wb-export').addEventListener('click', function () {
+    memoEnsure();
     encodeState().then(function (code) {
+      if (code.length > MEMO_CODE_MAX) {
+        $('wb-code-out').value = '';
+        $('wb-import-msg').textContent = 'あいことばが長すぎるため発行できません。メモを減らしてください。';
+        return;
+      }
       $('wb-code-out').value = code;
       $('wb-code-out').select();
+      ga('wordbook_aikotoba_export', {});
     });
   });
   $('wb-import').addEventListener('click', function () {
@@ -4165,7 +4351,10 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
         $('wb-import-msg').textContent = 'あいことばを読み取れませんでした。全文を貼り付けているか確認してください。';
         return;
       }
+      var memoLegacy = !('cardMemos' in s);
+      var memoKeep = memoLegacy ? memoEnsure() : null;
       state = s;
+      state.cardMemos = memoLegacy ? memoKeep : memoSanitize(s.cardMemos);
       touchLogin(); // 読み込んだ日もログイン1日分として数える（同日分は二重にならない）
       save();
       studyReady = false;
@@ -4173,7 +4362,10 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       renderSets();
       renderBook();
       renderStatus();
-      $('wb-import-msg').textContent = '復元しました（単語帳 ' + bookRefs().length + '枚）。';
+      memoRender();
+      ga('wordbook_aikotoba_import', { legacy: memoLegacy ? 1 : 0 });
+      $('wb-import-msg').textContent = '復元しました（単語帳 ' + bookRefs().length + '枚）。'
+        + (memoLegacy ? '（旧形式のため、カードメモは今の内容を保持しました）' : '');
     });
   });
   $('wb-reset').addEventListener('click', function () {
@@ -4182,7 +4374,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
       btn.setAttribute('data-armed', '1');
       btn.classList.add('wb-armed');
       btn.textContent = 'もう一度押すとすべて消します（取り消せません）';
-      $('wb-import-msg').textContent = '単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習・育成ゲームの進み具合）をすべて消します。よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
+      $('wb-import-msg').textContent = '単語帳のデータ（マーク・覚えた記録・コイン・しおり・連続学習・育成ゲームの進み具合・カードメモ）をすべて消します。よければ同じボタンをもう一度押してください（15秒で自動で戻ります）';
       setTimeout(function () { btn.removeAttribute('data-armed'); btn.classList.remove('wb-armed'); btn.textContent = '単語帳のデータをすべて消す'; }, 15000);
       return;
     }
@@ -4194,6 +4386,7 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     renderSets();
     renderBook();
     renderStatus();
+    memoRender();
     $('wb-import-msg').textContent = '';
     $('wb-code-out').value = '';
   });
@@ -4219,6 +4412,5 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   ga('wordbook_open', { total: state.marks.length });
 })();
 </script>
-<script src="../recirc.js" defer></script>
 </body>
 </html>
