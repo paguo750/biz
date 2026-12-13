@@ -326,6 +326,30 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 .wb-week-col .d{color:#b8c6d2}
 }
 
+/* カードメモ（2026-12-13）: 明るい背景には必ず濃い文字色（ダーク対策） */
+.memo-panel{background:#ffffff;color:#26292d;border:2px solid #3a3f44;border-radius:14px;padding:14px 16px;margin:14px 0}
+.memo-panel h2{font-size:1.1rem;margin:0 0 8px;color:#26292d;border:none;padding:0}
+.memo-now{background:#f2f2f2;color:#26292d;border:1px solid #d9d9d9;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.memo-now .memo-empty{color:#5f6b76}
+.memo-panel textarea{width:100%;box-sizing:border-box;font-size:1rem;line-height:1.6;padding:10px;border-radius:10px;border:1px solid #d9d9d9;background:#fff;color:#26292d;font-family:inherit}
+.memo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.memo-row button{background:#3a3f44;color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:900;cursor:pointer}
+.memo-row button.danger{background:#ffffff;color:#b03a3a;border:2px solid #b03a3a}
+.memo-row button:disabled{opacity:.45;cursor:default}
+.memo-note{font-size:.85rem;color:#5f6b76;margin:6px 0 0;line-height:1.6}
+.memo-count{font-size:.85rem;font-weight:700;color:#5f6b76;margin-left:auto}
+.memo-badge{position:absolute;top:10px;left:10px;background:#fff7e0;color:#7a5410;border:2px solid #e3b341;border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:900;z-index:6;box-shadow:0 2px 8px rgba(122,84,16,.25);pointer-events:none}
+@media (prefers-color-scheme:dark){
+  .memo-panel{background:#23272b;color:#eef0f2;border-color:#8a939c}
+  .memo-panel h2{color:#eef0f2}
+  .memo-now{background:#2c3136;color:#eef0f2;border-color:#3a3f44}
+  .memo-now .memo-empty{color:#b8c0c8}
+  .memo-panel textarea{background:#23272b;color:#eef0f2;border-color:#3a3f44}
+  .memo-row button.danger{background:#23272b;color:#ffab91;border-color:#ef5350}
+  .memo-note,.memo-count{color:#b8c0c8}
+  .memo-badge{background:#2a2415;color:#f5d98a;border-color:#e3b341}
+}
+
 </style>
 </head>
 <body>
@@ -364,6 +388,9 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 <p>単語帳の学習画面の下には「今日のミッション・学習ダッシュボード」があります。今日のカード枚数・学習時間・コイン・連続学習日数、今日／週間の目標（達成でコイン）、過去7日のグラフ、累計、経験値レベルとバッジ、カテゴリ別の習得率、苦手カードの上位、学習の記録が見られます。記録はこの端末のブラウザ内だけに保存されます。</p>
 <p>カードには「未学習・学習中・苦手・習得済み」の状態があり、学習履歴から自動で決まります（カードの下のボタンで手動でも変えられます）。「覚えた」を押すと間隔反復で次回復習日が決まり、翌日→3日後→7日後→14日後→30日後と間隔が伸びます。「まだ」のカードは翌日に戻ります。「習得済み」は、7日以上の間隔を空けた復習でも正解したときになります（1回「覚えた」だけでは学習中です）。苦手カードと復習期限が来たカードは「🔁 復習モード」でまとめて復習でき、終わると正答率と間違えたカードの一覧が出ます。学習モードは「★ 自作単語帳／全カード／🔁 復習モード」の3つで、全カードではカテゴリのセットを選んでそのまま学習できます。</p>
 
+<h2>カードメモ</h2>
+<p>学習画面の下の「📝 カードメモ」で、いま表示しているカードごとに、自分の覚え方・仕事での使いどころ・間違えた理由などをメモできます（1枚200字まで）。メモがあるカードには、カード左上に「📝 メモあり」と表示され、カードを移動するとメモも追随して表示されます。編集・削除も同じ場所からできます。メモはこの端末のブラウザの中だけに保存され、下のあいことばにも含まれます。メモが入っていない旧形式のあいことばで復元しても、いまのメモは消えずに保持されます。</p>
+
 <h2>しおりとコイン</h2>
 <h3>しおり（続きから再開）</h3>
 <p>学習を途中でやめても、位置は自動で保存されます。次に「学習する」を開くと、「前回の続き（○枚目）から再開しますか？」と表示され、同じ場所から再開できます。</p>
@@ -399,14 +426,14 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 <p>単語帳で「覚えた」を付けたカードが5枚増えるごとに、対応ステータスが+1します。セットを制覇すると、経験値+15と対応ステータス+3のボーナスが入ります。連動の発生は、育成ゲームの画面に静かに記録されます（学習の流れを止めるポップアップは出ません）。なお、連動ボーナスだけで昇進が完結することはなく、昇進の主軸はコインを使う育成アクションです。勉強と育成の両方を回すと、いちばん速く育ちます。</p>
 
 <h2>セーブのやり方</h2>
-<p>データは自動でこの端末のブラウザに保存されます（会員登録は不要で、サーバーには送信されません）。別の端末やブラウザへ移したいときは、単語帳の「データ・あいことば」であいことばを発行し、移し先で貼り付けてください。</p>
+<p>データは自動でこの端末のブラウザに保存されます（会員登録は不要で、サーバーには送信されません）。別の端末やブラウザへ移したいときは、単語帳の「データ・あいことば」であいことばを発行し、移し先で貼り付けてください。カードメモもあいことばに含まれます。</p>
 <p><strong>あいことばはセーブデータそのものです。</strong>ほかの人に知られると単語帳を複製されるおそれがあるため、公開したり、知らない人に送ったりしないでください。</p>
 
 <h2>注意書き</h2>
 <ul>
 <li>データは端末の中にだけ保存されます。ブラウザのデータを消去すると、単語帳も消えます。大切な単語帳は、あいことばを控えておくと復元できます。</li>
 <li>ブラウザのシークレットモード（プライベートモード）では、ウィンドウを閉じるとデータが残りません。</li>
-<li>単語帳に保存されるのは「どのカードか」という参照だけです。カードの内容は保存されないため、カードが改訂されれば単語帳にも新しい内容が表示されます。</li>
+<li>単語帳に保存されるのは「どのカードか」という参照と、カードメモの文章です。カード自体の内容は保存されないため、カードが改訂されれば単語帳にも新しい内容が表示されます。</li>
 <li>カードの並び（番号）が大きく組み替えられたセットでは、参照がずれる場合があります。その場合は、お手数ですが単語帳を作り直してください。</li>
 <li>実践ドリルの「わかった／まだ」の記録とは別の仕組みです。そちらの記録には影響しません。</li>
 <li>姉妹サイト「ぱぐおとお勉強」（資格学習）にも自作単語帳がありますが、サイトが別のため、単語帳のデータは共通ではありません。それぞれのサイトで別々に作る形になります。</li>
@@ -415,17 +442,17 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
 <h2>関連リンク</h2>
 <ul>
 <li><a href="/wordbook/">自作単語帳を開く</a></li>
-<li><a href="/excel/practice-cards.html" data-recirc="next">単語カード：Excel実践編</a></li>
-<li><a href="/backoffice/cards.html" data-recirc="next">単語カード：経理・総務の基礎</a></li>
-<li><a href="/ai/cards.html" data-recirc="next">AI用語 単語カード</a></li>
-<li><a href="/terms/cards.html" data-recirc="next">単語カード：ビジネス用語・フレームワーク</a></li>
-<li><a href="/management/cards.html" data-recirc="next">単語カード：経営・経済の基礎</a></li>
-<li><a href="/manners/cards.html" data-recirc="next">単語カード：ビジネスマナー・文書</a></li>
-<li><a href="/tenshoku/cards.html" data-recirc="next">単語カード：転職</a></li>
-<li><a href="/marketing/cards.html" data-recirc="next">単語カード：マーケティング基礎</a></li>
+<li><a href="/excel/practice-cards.html">単語カード：Excel実践編</a></li>
+<li><a href="/backoffice/cards.html">単語カード：経理・総務の基礎</a></li>
+<li><a href="/ai/cards.html">AI用語 単語カード</a></li>
+<li><a href="/terms/cards.html">単語カード：ビジネス用語・フレームワーク</a></li>
+<li><a href="/management/cards.html">単語カード：経営・経済の基礎</a></li>
+<li><a href="/manners/cards.html">単語カード：ビジネスマナー・文書</a></li>
+<li><a href="/tenshoku/cards.html">単語カード：転職</a></li>
+<li><a href="/marketing/cards.html">単語カード：マーケティング基礎</a></li>
 <li><a href="https://fukugyo.pug-o.jp/startup/cards.html">起業・副業の基礎 単語カード</a></li>
-<li><a href="/accounting/cards.html" data-recirc="next">単語カード：経理</a></li>
-<li><a href="/finance/cards.html" data-recirc="next">単語カード：財務</a></li>
+<li><a href="/accounting/cards.html">単語カード：経理</a></li>
+<li><a href="/finance/cards.html">単語カード：財務</a></li>
 <li><a href="/#categories">学ぶカテゴリ一覧</a></li>
 </ul>
 </div>
