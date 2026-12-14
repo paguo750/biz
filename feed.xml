@@ -6,6 +6,27 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>日立製作所とSakana AI、サイバーセキュリティとソブリンAIで戦略的アライアンス</title>
+      <link>https://biz.pug-o.jp/news/hitachi-sakana-ai-alliance-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/hitachi-sakana-ai-alliance-2026.html</guid>
+      <pubDate>2026-12-14T16:00:00+09:00</pubDate>
+      <description>日立製作所とSakana AIは、サイバーセキュリティとソブリンAIに関する戦略的アライアンスを締結したと発表した。Sakana AIのAI研究・プロダクト開発技術と、日立の社会インフラのシステム構築・運用やセキュリティの知見を組み合わせ、AIでサイバー攻撃の分析と対策を高度化する防御基盤と、データ主権を確保してAIを活用するソブリンAI基盤の研究開発に取り組む。修復コードの生成や検証はAIが担い、実際の適用は専門家が最終判断する形を想定する。成果は日立のセキュリティサービス「HMAX Cyber」へ順次展開する考えだ。</description>
+    </item>
+    <item>
+      <title>ネオジャパン、2027年1月期第3四半期の経常利益は21.6億円　前年同期比9.8％増</title>
+      <link>https://biz.pug-o.jp/news/neojapan-q3-fy2027-results-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/neojapan-q3-fy2027-results-2026.html</guid>
+      <pubDate>2026-12-14T16:00:00+09:00</pubDate>
+      <description>業務ソフトのネオジャパンは14日、2027年1月期第3四半期累計（2〜10月）の連結決算を発表した。経常利益は前年同期比9.8％増の21.6億円で、通期計画27.4億円に対する進捗率は78.8％だった。直近3カ月の8〜10月期だけでも経常利益は14.6％増の7.7億円となり、売上高営業利益率は前年同期の30.0％から32.8％へ上昇した。通期の業績予想は据え置かれた。</description>
+    </item>
+    <item>
+      <title>食料品の消費税率1％へ引き下げる関連法が成立　参院本会議で47年ぶりの「逆転可決」</title>
+      <link>https://biz.pug-o.jp/news/consumption-tax-cut-law-passed-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/consumption-tax-cut-law-passed-2026.html</guid>
+      <pubDate>2026-12-14T16:00:00+09:00</pubDate>
+      <description>飲食料品の消費税率を2027年4月から2年間、8％から1％に引き下げる関連法が14日、参院本会議で可決され成立した。採決は賛成126票、反対117票で、11日に特別委員会で否決された政府提出法案が本会議で可決される「逆転可決」は1979年以来47年ぶりとなる。関連法には、所得に連動した給付「就業者負担軽減支援金」の創設も盛り込まれた。消費税率の引き下げは1989年の制度開始以来初めてとなる。</description>
+    </item>
+    <item>
       <title>丸源ラーメン、初のフードコート店をモレラ岐阜に15日開店　セミセルフ方式で出店余地を広げる</title>
       <link>https://biz.pug-o.jp/news/marugen-ramen-food-court-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/marugen-ramen-food-court-2026.html</guid>
@@ -123,27 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/united-sapporo-san-francisco-route-2026.html</guid>
       <pubDate>2026-12-13T11:00:00+09:00</pubDate>
       <description>ユナイテッド航空は12日、札幌（新千歳）と米サンフランシスコを結ぶ直行便の運航を始めた。北海道と米国本土を結ぶ旅客直行便は今回が初めてとなる。2027年3月までの冬季限定で週3便を運航し、所要時間は札幌発が9時間強、サンフランシスコ発が約10時間45分。サンフランシスコでは米国内65都市を含む世界90以上の都市へ乗り継げるという。</description>
-    </item>
-    <item>
-      <title>食品メーカー、消費税減税を前に値上げを前倒し　2027年1〜3月は3,674品目が予定</title>
-      <link>https://biz.pug-o.jp/news/food-price-hikes-before-tax-cut-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/food-price-hikes-before-tax-cut-2027.html</guid>
-      <pubDate>2026-12-13T11:00:00+09:00</pubDate>
-      <description>飲食料品の消費税率引き下げが見込まれる2027年4月をにらみ、食品メーカーの間で値上げを前倒しする動きが出ている。税率が8％から1％に下がった直後に値上げすれば減税の恩恵が薄れて消費者の反発を招きかねないため、早めに済ませる狙いがあるとみられる。帝国データバンクによると、2027年1〜3月に値上げが予定される飲食料品は判明分だけで3,674品目に上り、前年同期の約2.5倍の水準となった。</description>
-    </item>
-    <item>
-      <title>中小企業の法人税軽減税率、特例を縮小へ　15％適用は利益1億円まで、超える企業は廃止方向</title>
-      <link>https://biz.pug-o.jp/news/sme-reduced-corporate-tax-narrowing-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/sme-reduced-corporate-tax-narrowing-2027.html</guid>
-      <pubDate>2026-12-13T11:00:00+09:00</pubDate>
-      <description>政府・与党は、租税特別措置の見直しの中で、中小企業の法人税率の一部を引き下げる軽減税率の特例について、適用範囲を縮める方向で調整に入ったと報じられた。税率の一部を19％から15％に下げる現行措置自体は2年延長する一方、15％が適用される企業の利益（所得金額）の上限を1億円に縮め、1億円を超える企業への特例は廃止する方針だという。制度の詳細を詰めたうえで、2027年度税制改正大綱に盛り込む考えとされる。</description>
-    </item>
-    <item>
-      <title>ANA、システム不具合でマイレージクラブ会員サービスを停止　特典航空券の予約もできず</title>
-      <link>https://biz.pug-o.jp/news/ana-mileage-club-system-outage-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/ana-mileage-club-system-outage-2026.html</guid>
-      <pubDate>2026-12-13T06:00:00+09:00</pubDate>
-      <description>全日本空輸は12日、システム不具合の影響で、ウェブサイトとアプリの「ANAマイレージクラブ」会員専用機能を停止していると明らかにした。ログインした状態での航空券の新規予約や変更、チェックインができなくなっており、ログアウトした状態での手続きを呼び掛けている。特典航空券やアップグレードも利用できず、特典航空券の新規予約は電話受付も停止している。</description>
     </item>
   </channel>
 </rss>
