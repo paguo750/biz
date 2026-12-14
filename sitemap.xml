@@ -726,10 +726,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://biz.pug-o.jp/manners/guide-nenmatsu-aisatsu.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
     <loc>https://biz.pug-o.jp/manners/guide-kaishoku.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
@@ -2263,5 +2259,24 @@
     <loc>https://biz.pug-o.jp/news/marugen-ramen-food-court-2026.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/news/consumption-tax-cut-law-passed-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/news/neojapan-q3-fy2027-results-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/news/hitachi-sakana-ai-alliance-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://biz.pug-o.jp/manners/guide-nenmatsu-aisatsu.html</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
