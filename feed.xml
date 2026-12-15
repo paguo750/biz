@@ -6,6 +6,41 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>スマレジ、2027年4月期上期の経常利益は51.5％増の20.2億円　クラウドPOSの継続収益が伸びる</title>
+      <link>https://biz.pug-o.jp/news/smaregi-h1-results-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/smaregi-h1-results-2026.html</guid>
+      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
+      <description>クラウド型POSレジのスマレジが15日に発表した2027年4月期第2四半期累計（2026年5〜10月）の連結経常利益は、前年同期比51.5％増の20.2億円となった。直近3カ月（8〜10月）の経常利益も前年同期比35.1％増の10億円に拡大し、売上営業利益率は前年同期の22.4％から26.9％に上昇した。通期の経常利益計画は40億円で据え置かれている。</description>
+    </item>
+    <item>
+      <title>コーセー、不正アクセスで顧客情報5727件が漏えい　肌解析画像2958人分も流出</title>
+      <link>https://biz.pug-o.jp/news/kose-data-leak-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/kose-data-leak-2026.html</guid>
+      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
+      <description>化粧品大手のコーセーは15日、外部からの不正アクセスを受け、顧客の氏名や住所など5727件が漏えいしたと発表した。肌の状態の解析やアドバイスを提供するオンラインカウンセリングを利用した2958人の肌解析画像（顔写真データ）も流出した。オンラインカウンセリングは9日からサービスを停止しており、再開時期は未定としている。</description>
+    </item>
+    <item>
+      <title>エヌビディア、中国向けAI半導体の出荷を一時停止　規制適合品4製品が対象と報道</title>
+      <link>https://biz.pug-o.jp/news/nvidia-china-chip-shipments-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/nvidia-china-chip-shipments-2026.html</guid>
+      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
+      <description>米半導体大手エヌビディアが、米国の輸出規制に適合する複数の人工知能（AI）半導体の出荷を一時停止すると中国の顧客に通知したことが、関係者の話で分かったとロイターが15日に報じた。対象は「L20」「RTX PRO 5000」「RTX PRO 6000D」を含む4製品で、新たに開発した「RTX PRO 5500」の12月の少量出荷も取りやめたとされる。停止の理由や期間は明らかになっていない。</description>
+    </item>
+    <item>
+      <title>中国の11月鉱工業生産は4.6％増、小売売上高は0.5％増　生産の伸び鈍化し消費も低水準</title>
+      <link>https://biz.pug-o.jp/news/china-november-indicators-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/china-november-indicators-2026.html</guid>
+      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
+      <description>中国国家統計局が15日に発表した11月の鉱工業生産は前年同月比4.6％増となり、10月の4.8％増から伸びが鈍化した。消費の動向を示す小売売上高は前年比0.5％増で、10月の0.4％増をわずかに上回ったものの、0％台の低い伸びにとどまった。1〜11月の固定資産投資は前年同期比8.9％減と、投資の減少も続いている。</description>
+    </item>
+    <item>
+      <title>中小企業の税優遇、年3000億円規模で削減へ　賃上げ促進税制は3％以上の賃上げを必須に</title>
+      <link>https://biz.pug-o.jp/news/sme-tax-incentive-cut-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/sme-tax-incentive-cut-2026.html</guid>
+      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
+      <description>政府・与党は2027年度税制改正で、中小企業向けの税優遇措置を年3000億円規模で削減する方向で最終調整していることが15日、分かった。賃上げ促進税制は2027年3月末の期限を3年間延長したうえで、3％以上の賃上げを必須とするなど要件を厳しくし、3年後の廃止も視野に入れて税制改正大綱に明記する方向とされる。経営支援を目的とした法人税の軽減税率特例も縮小する。</description>
+    </item>
+    <item>
       <title>日産、新型スカイラインを公開　AI活用で開発期間を55カ月から約26カ月に短縮、詳細は2027年春に発表</title>
       <link>https://biz.pug-o.jp/news/nissan-new-skyline-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/nissan-new-skyline-2026.html</guid>
@@ -109,41 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/dnp-atom-humanoid-robot-2026.html</guid>
       <pubDate>2026-12-14T11:00:00+09:00</pubDate>
       <description>大日本印刷（DNP）は14日、国産ヒューマノイドロボットを開発するスタートアップのアトムと、フィジカルAIの社会実装に向けた基本合意書（MOU）を締結したと発表した。両社は「フィジカルAI」「ヒューマノイドロボット向け部材」「セキュリティ」の3テーマで共同開発を進め、実証と事業化を検討する。製造や物流、流通・小売など人手不足の現場での活用を想定している。</description>
-    </item>
-    <item>
-      <title>食料品の消費税率1％法案、14日午後に参院本会議で採決　委員会否決からの「逆転可決」なるか</title>
-      <link>https://biz.pug-o.jp/news/food-consumption-tax-bill-vote-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/food-consumption-tax-bill-vote-2026.html</guid>
-      <pubDate>2026-12-14T11:00:00+09:00</pubDate>
-      <description>飲食料品の消費税減税関連法案は14日午後、参院本会議で採決される。法案は2027年4月から2年間に限り、酒類や外食を除く飲食料品の税率を現行の8％から1％に引き下げ、所得に連動した「就業者負担軽減支援金」を組み合わせる内容だ。11日の参院特別委員会では野党の反対多数で否決されており、政府・与党は本会議での可決による成立を目指している。</description>
-    </item>
-    <item>
-      <title>日銀12月短観、大企業製造業の景況感はプラス27　7四半期連続で改善し35年半ぶりの高水準</title>
-      <link>https://biz.pug-o.jp/news/boj-tankan-december-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/boj-tankan-december-2026.html</guid>
-      <pubDate>2026-12-14T11:00:00+09:00</pubDate>
-      <description>日本銀行が14日に発表した12月の企業短期経済観測調査（短観）では、大企業製造業の業況判断指数（DI）が9月の前回調査から3ポイント上がってプラス27となった。改善は7四半期連続で、1991年5月以来およそ35年半ぶりの高水準である。大企業非製造業も1ポイント改善してプラス36となった。一方、3カ月後の先行きは製造業・非製造業とも悪化が見込まれており、足元の強さと先行きへの慎重さが並ぶ内容となった。</description>
-    </item>
-    <item>
-      <title>JR東海、東海道新幹線「のぞみ13本ダイヤ」の時間帯を拡大　2027年3月ダイヤ改正</title>
-      <link>https://biz.pug-o.jp/news/jr-central-nozomi-13-trains-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/jr-central-nozomi-13-trains-2027.html</guid>
-      <pubDate>2026-12-14T06:00:00+09:00</pubDate>
-      <description>JR各社は11日、2027年3月13日にダイヤ改正を実施すると発表した。JR東海は東海道新幹線で「のぞみ」を1時間に13本運転できる時間帯を上下合わせて18時間帯に拡大し、東京―新大阪間の「のぞみ」を5本増発する。首都圏を午前6時台に出発する「のぞみ」は最大15本となり、うち山陽新幹線に直通する列車は最大10本となる。</description>
-    </item>
-    <item>
-      <title>ブッキングドットコム利用者の日本での経済効果は約6.5兆円　2025年試算、地方への分散も</title>
-      <link>https://biz.pug-o.jp/news/booking-com-japan-economic-impact-2025.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/booking-com-japan-economic-impact-2025.html</guid>
-      <pubDate>2026-12-14T06:00:00+09:00</pubDate>
-      <description>ホテル予約サイト大手ブッキングドットコムは12日までに公表した報告書で、2025年に同サイトを利用して日本を旅行した人が約6兆5,000億円の経済効果をもたらしたとの試算を明らかにした。国内外の利用者は滞在中に宿泊費や交通費、飲食費、土産購入費などとして約3兆1,000億円を支出したと見積もられている。三大都市圏を除く39道県全体の訪日客の宿泊は前年比19.1％増となり、目的地の分散化傾向も指摘された。</description>
-    </item>
-    <item>
-      <title>JALなど航空6社、モバイルバッテリーの機内持ち込み上限を100Wh以下に　2027年1月1日搭乗分から</title>
-      <link>https://biz.pug-o.jp/news/jal-mobile-battery-100wh-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/jal-mobile-battery-100wh-2027.html</guid>
-      <pubDate>2026-12-14T06:00:00+09:00</pubDate>
-      <description>日本航空（JAL）は、機内に持ち込めるモバイルバッテリーの容量上限を2027年1月1日（日本時間）の搭乗分から、160Wh以下から100Wh以下に引き下げると発表した。Peach、ソラシドエア、スターフライヤーなども同じ内容を告知しており、国際航空運送協会（IATA）が危険物規則を改め、100Whを超えるモバイルバッテリーを乗客が持ち込めなくなるのに合わせた対応となる。1人2個までという個数の上限は変わらない。</description>
     </item>
   </channel>
 </rss>
