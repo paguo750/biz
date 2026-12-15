@@ -6,6 +6,34 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>日産、新型スカイラインを公開　AI活用で開発期間を55カ月から約26カ月に短縮、詳細は2027年春に発表</title>
+      <link>https://biz.pug-o.jp/news/nissan-new-skyline-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/nissan-new-skyline-2026.html</guid>
+      <pubDate>2026-12-15T11:00:00+09:00</pubDate>
+      <description>日産自動車は14日、スポーツセダン「スカイライン」の新型車を公開した。全面刷新は2013年に発表した13代目以来で、新型は14代目となる。丸型4灯のテールランプなど歴代モデルのデザインを受け継ぎ、6速マニュアル車も用意する。人工知能（AI）の活用や意思決定プロセスの見直しにより、開発期間を従来の55カ月から約26カ月に短縮した初のモデルで、価格や発売時期などの詳細は2027年春に発表される。</description>
+    </item>
+    <item>
+      <title>Google、生成AI「Geminiエージェント」を無料提供開始　指示なしで作業を先回りして通知、日本は対象外</title>
+      <link>https://biz.pug-o.jp/news/google-gemini-agent-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/google-gemini-agent-2026.html</guid>
+      <pubDate>2026-12-15T11:00:00+09:00</pubDate>
+      <description>米Googleは14日（現地時間）、生成AI「Gemini」で利用者に代わって自律的に作業を進める「Geminiエージェント」の無料提供を始めた。連携したメールやカレンダーの内容をもとに、指示を出さなくても緊急性のある作業を先回りして通知し、対応を提案するのが特徴だ。まず米国、カナダ、オーストラリア、韓国で提供され、日本は現時点で対象に入っていない。提供国は来年初めに広げる予定とされる。</description>
+    </item>
+    <item>
+      <title>介護保険料や自己負担に金融所得を反映へ　厚生労働省、2030〜32年度の開始を目指す</title>
+      <link>https://biz.pug-o.jp/news/care-insurance-financial-income-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/care-insurance-financial-income-2026.html</guid>
+      <pubDate>2026-12-15T11:00:00+09:00</pubDate>
+      <description>厚生労働省は14日、65歳以上の介護保険料や介護サービスの自己負担割合を決める際に、株式の配当や譲渡益などの金融所得を反映させる仕組みを導入する方針を、社会保障審議会の介護保険部会に示し、大筋で了承された。現在は確定申告をしない人の金融所得を市町村が把握できず、算定に反映されないため、同じ所得でも申告の有無で負担が異なる点が課題とされてきた。金融機関に法定調書のオンライン提出を義務づけて市町村が把握できるようにし、2030〜32年度の間に開始する考えだ。</description>
+    </item>
+    <item>
+      <title>ANA、マイレージクラブ会員サービスを再開　不正アクセスの試みで12日から停止、個人情報の漏えいは確認されず</title>
+      <link>https://biz.pug-o.jp/news/ana-mileage-club-service-resumed-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/ana-mileage-club-service-resumed-2026.html</guid>
+      <pubDate>2026-12-15T11:00:00+09:00</pubDate>
+      <description>全日本空輸（ANA）は15日、不正アクセスの試みを受けて12日から一時停止していた「ANAマイレージクラブ」の会員向けサービスを、14日午後9時ごろから再開したと発表した。マイルを使った特典航空券の予約や変更、払い戻しが再び可能になり、スマートフォン決済の「ANA Pay」も14日午後9時20分ごろに再開した。監視体制の強化と新たなセキュリティ対策を講じたうえでの再開で、14日午後11時時点で個人情報の漏えいは確認されていないという。</description>
+    </item>
+    <item>
       <title>ユーロ新紙幣のデザイン、「川と鳥」に決定　ECBが発表、流通は2030年代初めの見通し</title>
       <link>https://biz.pug-o.jp/news/euro-banknotes-rivers-birds-design-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/euro-banknotes-rivers-birds-design-2026.html</guid>
@@ -116,34 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/jal-mobile-battery-100wh-2027.html</guid>
       <pubDate>2026-12-14T06:00:00+09:00</pubDate>
       <description>日本航空（JAL）は、機内に持ち込めるモバイルバッテリーの容量上限を2027年1月1日（日本時間）の搭乗分から、160Wh以下から100Wh以下に引き下げると発表した。Peach、ソラシドエア、スターフライヤーなども同じ内容を告知しており、国際航空運送協会（IATA）が危険物規則を改め、100Whを超えるモバイルバッテリーを乗客が持ち込めなくなるのに合わせた対応となる。1人2個までという個数の上限は変わらない。</description>
-    </item>
-    <item>
-      <title>日本原燃、六ケ所村の再処理工場の完成目標を2年程度延期へ　変更は28回目</title>
-      <link>https://biz.pug-o.jp/news/japan-nuclear-fuel-reprocessing-delay-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/japan-nuclear-fuel-reprocessing-delay-2026.html</guid>
-      <pubDate>2026-12-14T06:00:00+09:00</pubDate>
-      <description>日本原燃が青森県六ケ所村に建設中の使用済み核燃料再処理工場について、2026年度中としていた完成目標を2年程度延期する方向で調整していることが13日、関係者への取材で分かった。完成目標の変更は28回目となり、2027年度としていた操業開始時期も先送りする。14日に開かれる原子力規制委員会の審査会合を踏まえて工程を固め、年内に県や村に示す方針と報じられている。</description>
-    </item>
-    <item>
-      <title>ANAカーゴ、不正アクセスの試みで国内航空貨物の予約・受託を全空港で停止　宅配3社にも遅延の恐れ</title>
-      <link>https://biz.pug-o.jp/news/ana-cargo-unauthorized-access-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/ana-cargo-unauthorized-access-2026.html</guid>
-      <pubDate>2026-12-14T06:00:00+09:00</pubDate>
-      <description>全日本空輸と貨物会社のANAカーゴは13日、一部システムで不正アクセスの試みを検知し、会員・顧客情報の保護を目的とした予防的措置として会員サービスと航空貨物の受け付けを停止したと明らかにした。ANAカーゴは国内全空港で貨物の予約と受託を全面停止しており、受託済みの一部貨物は予定便に搭載できず各空港に滞留している。ヤマト運輸、佐川急便、日本郵便では荷物の遅延が見込まれるという。</description>
-    </item>
-    <item>
-      <title>名村造船所、LNG運搬船向け新ドック建設を表明　政府計画は2032年の1船目竣工</title>
-      <link>https://biz.pug-o.jp/news/namura-shipbuilding-lng-carrier-dock.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/namura-shipbuilding-lng-carrier-dock.html</guid>
-      <pubDate>2026-12-13T16:00:00+09:00</pubDate>
-      <description>造船分野で国産の液化天然ガス（LNG）運搬船の建造を復活させる動きが具体化している。名村造船所は今月1日、主力の伊万里事業所（佐賀県伊万里市）の対岸、浦ノ崎地区にLNG運搬船を建造する新ドックを建設すると正式に表明した。政府も8日、今後5年間で集中的に取り組む日本成長戦略実行計画の原案に、国産LNG船について「2032年に1船目竣工」と明記した。</description>
-    </item>
-    <item>
-      <title>トラック運送の「適正原価」、国土交通省検討会が提言案　運転手の賃金改善を柱に</title>
-      <link>https://biz.pug-o.jp/news/truck-fair-cost-proposal-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/truck-fair-cost-proposal-2026.html</guid>
-      <pubDate>2026-12-13T16:00:00+09:00</pubDate>
-      <description>トラック運送事業者が荷物を運ぶ際に必要な最低限の費用を示す「適正原価」について、国土交通省の有識者検討会は11日、提言案をまとめた。人件費は全産業平均額を基に計算し、運転手の賃金改善につなげるよう求めている。適正原価は改正貨物自動車運送事業法などに基づき2028年6月までに導入される予定で、全ての事業者が2030年6月までにその水準に達するよう、基準を段階的に引き上げる案が示された。</description>
     </item>
   </channel>
 </rss>
