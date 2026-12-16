@@ -6,6 +6,41 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>パーク24、タイムズカー情報漏えいで特別損失55億円　社長は来月辞任へ</title>
+      <link>https://biz.pug-o.jp/news/park24-times-car-data-breach-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/park24-times-car-data-breach-2026.html</guid>
+      <pubDate>2026-12-17T06:00:00+09:00</pubDate>
+      <description>カーシェアリングサービス「タイムズカー」を運営するパーク24は16日、決算説明会を開き、個人情報が流出した問題について西川光一社長が謝罪した。今年9月にシステムが不正アクセスを受け、約662万件の個人情報が外部に流出し、うち約146万件は運転免許証などの画像データだったという。同社は補償にかかる費用など55億円を特別損失として計上し、西川社長は経営責任を取って来月辞任する人事を15日に発表している。</description>
+    </item>
+    <item>
+      <title>南鳥島沖のレアアース開発、2031年から商用生産開始を目指す　高市首相が目標を表明</title>
+      <link>https://biz.pug-o.jp/news/minamitorishima-rare-earth-2031.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/minamitorishima-rare-earth-2031.html</guid>
+      <pubDate>2026-12-17T06:00:00+09:00</pubDate>
+      <description>高市早苗首相は16日、南鳥島（東京都小笠原村）沖の海底にあるレアアース（希土類）開発について、2031年から商用利用が可能な形での生産開始を目指す目標を自身のXで表明した。商用生産開始の時期を明示するのは初めてだという。政府は2027年度からの5年間で3000億円規模を投じる方向で調整し、レアアースを含む泥の採取に使う専用船の導入や港湾施設の整備を計画している。</description>
+    </item>
+    <item>
+      <title>エーザイ、39年ぶりのトップ交代へ　CEOに内藤景介氏、創業家4代目</title>
+      <link>https://biz.pug-o.jp/news/eisai-ceo-naito-keisuke-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/eisai-ceo-naito-keisuke-2026.html</guid>
+      <pubDate>2026-12-17T06:00:00+09:00</pubDate>
+      <description>製薬大手のエーザイは16日、代表執行役専務最高執行責任者（COO）の内藤景介氏が2027年4月1日付で代表執行役最高経営責任者（CEO）に昇格する人事を発表した。現CEOの内藤晴夫氏は代表権のない会長に就き、同年6月の定時株主総会で取締役も退く予定だ。トップ交代は晴夫氏が社長に就任した1988年以来、39年ぶりとなる。</description>
+    </item>
+    <item>
+      <title>三菱重工業に下請法違反で公取委が勧告　航空機部品の金型5447個を無償保管させた</title>
+      <link>https://biz.pug-o.jp/news/mitsubishi-heavy-subcontract-act-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/mitsubishi-heavy-subcontract-act-2026.html</guid>
+      <pubDate>2026-12-17T06:00:00+09:00</pubDate>
+      <description>公正取引委員会は16日、民間航空機の部品製造に使う治具や金型などを取引業者に無償で保管させていたとして、三菱重工業の下請法（現・中小受託取引適正化法）違反を認定し、再発防止を求める勧告を出した。長期間発注していない部品の製造に用いる器具計5447個を、製造を委託する36社に保管させていたという。同社は調査を受け、保管費用として計約1億8000万円を業者に支払った。</description>
+    </item>
+    <item>
+      <title>健康保険料の扶養家族分増額案、厚労省は撤回せず　報告書案は「導入」から「検討」へ</title>
+      <link>https://biz.pug-o.jp/news/dependent-health-insurance-premium-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/dependent-health-insurance-premium-2026.html</guid>
+      <pubDate>2026-12-17T06:00:00+09:00</pubDate>
+      <description>会社員らが扶養する家族の人数に応じて健康保険料を増額できる制度について、厚生労働省は導入案を撤回しない方針を固めたと16日、関係者が明らかにした。9日の社会保障審議会部会では有識者委員から拙速な制度改正への反対など異論が相次いでいた。報告書案の記述は制度を「導入する」から「検討する」に改め、実施の可否を検討しながら早ければ来年の通常国会への関連法改正案提出を目指すという。</description>
+    </item>
+    <item>
       <title>IHI、福島・相馬工場の品質不正で一部製品の生産を見合わせ　防衛装備品向けも含まれる</title>
       <link>https://biz.pug-o.jp/news/ihi-soma-quality-misconduct-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/ihi-soma-quality-misconduct-2026.html</guid>
@@ -109,41 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/oma-nuclear-public-loan-2026.html</guid>
       <pubDate>2026-12-16T06:00:00+09:00</pubDate>
       <description>経済産業省は15日、改正電気事業法に基づく大規模電源・送電線整備への公的融資制度で、電源開発が青森県大間町で建設中の大間原発など3件の整備計画を初めて認定したと発表した。国の財政投融資を活用し、2026年度内に合計で最大540億円を貸し付ける。残る2件はいずれも東北電力ネットワークの送電線で、東北南部と東京を結ぶ地域間連系線と、秋田と新潟を結ぶ地域内基幹送電線が対象となった。</description>
-    </item>
-    <item>
-      <title>スマレジ、2027年4月期上期の経常利益は51.5％増の20.2億円　クラウドPOSの継続収益が伸びる</title>
-      <link>https://biz.pug-o.jp/news/smaregi-h1-results-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/smaregi-h1-results-2026.html</guid>
-      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
-      <description>クラウド型POSレジのスマレジが15日に発表した2027年4月期第2四半期累計（2026年5〜10月）の連結経常利益は、前年同期比51.5％増の20.2億円となった。直近3カ月（8〜10月）の経常利益も前年同期比35.1％増の10億円に拡大し、売上営業利益率は前年同期の22.4％から26.9％に上昇した。通期の経常利益計画は40億円で据え置かれている。</description>
-    </item>
-    <item>
-      <title>コーセー、不正アクセスで顧客情報5727件が漏えい　肌解析画像2958人分も流出</title>
-      <link>https://biz.pug-o.jp/news/kose-data-leak-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/kose-data-leak-2026.html</guid>
-      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
-      <description>化粧品大手のコーセーは15日、外部からの不正アクセスを受け、顧客の氏名や住所など5727件が漏えいしたと発表した。肌の状態の解析やアドバイスを提供するオンラインカウンセリングを利用した2958人の肌解析画像（顔写真データ）も流出した。オンラインカウンセリングは9日からサービスを停止しており、再開時期は未定としている。</description>
-    </item>
-    <item>
-      <title>エヌビディア、中国向けAI半導体の出荷を一時停止　規制適合品4製品が対象と報道</title>
-      <link>https://biz.pug-o.jp/news/nvidia-china-chip-shipments-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/nvidia-china-chip-shipments-2026.html</guid>
-      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
-      <description>米半導体大手エヌビディアが、米国の輸出規制に適合する複数の人工知能（AI）半導体の出荷を一時停止すると中国の顧客に通知したことが、関係者の話で分かったとロイターが15日に報じた。対象は「L20」「RTX PRO 5000」「RTX PRO 6000D」を含む4製品で、新たに開発した「RTX PRO 5500」の12月の少量出荷も取りやめたとされる。停止の理由や期間は明らかになっていない。</description>
-    </item>
-    <item>
-      <title>中国の11月鉱工業生産は4.6％増、小売売上高は0.5％増　生産の伸び鈍化し消費も低水準</title>
-      <link>https://biz.pug-o.jp/news/china-november-indicators-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/china-november-indicators-2026.html</guid>
-      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
-      <description>中国国家統計局が15日に発表した11月の鉱工業生産は前年同月比4.6％増となり、10月の4.8％増から伸びが鈍化した。消費の動向を示す小売売上高は前年比0.5％増で、10月の0.4％増をわずかに上回ったものの、0％台の低い伸びにとどまった。1〜11月の固定資産投資は前年同期比8.9％減と、投資の減少も続いている。</description>
-    </item>
-    <item>
-      <title>中小企業の税優遇、年3000億円規模で削減へ　賃上げ促進税制は3％以上の賃上げを必須に</title>
-      <link>https://biz.pug-o.jp/news/sme-tax-incentive-cut-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/sme-tax-incentive-cut-2026.html</guid>
-      <pubDate>2026-12-15T16:00:00+09:00</pubDate>
-      <description>政府・与党は2027年度税制改正で、中小企業向けの税優遇措置を年3000億円規模で削減する方向で最終調整していることが15日、分かった。賃上げ促進税制は2027年3月末の期限を3年間延長したうえで、3％以上の賃上げを必須とするなど要件を厳しくし、3年後の廃止も視野に入れて税制改正大綱に明記する方向とされる。経営支援を目的とした法人税の軽減税率特例も縮小する。</description>
     </item>
   </channel>
 </rss>
