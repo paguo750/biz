@@ -354,3 +354,13 @@ img{max-width:100%;height:auto}
 .hb-burger{width:40px;height:40px}
 .hb-panel{top:48px}
 }
+
+/* fullcheck-judgment3 dark-body 20261216 */
+@media (prefers-color-scheme:dark){
+:root{--ink:#eef0f2;--muted:#a9b2ba;--line:#3a4046;--bg:#14171a;--bg-soft:#1b1e21}
+body{background:var(--bg,var(--green-pale));color:var(--ink)}
+h1,h2,h3{color:#eef0f2}
+a{color:#b8c8d4}
+.site-header,.exam-card,.field-item,.qa-item,.article-card,.hero,.points-box,.risk-box,.nature-box,.zukan-table,.flow-step,.example-box,.flag-card,.pick-card,.stat-cell,.term-card,.tag-chip,.tag-mini,.rank-tab,.fav-chip,.focus-card,.score-cal,.news-featured,.market-strip,.rail-box,.news-sub,.cmp-chart,.trend-svg,.figures,.map-wrap,.pref-group,.plan-card,.day-toc,.sources,.budget-bars,.footer-paguo,.pick-chip,.badge-note,.wb-hero-tag,.shelf-soon,kbd,table,.data-table thead th,.footer-nav a,details.more-list>summary,.tag-more summary,.list-more summary,.score-nav a,.qa-check button,.next-set-btn.ghost,.drill-tools button,.comment-form input[type="text"],.comment-form textarea,.score-cal input[type="date"],input,select,textarea{background:#20242a;color:#eef0f2}
+
+}
