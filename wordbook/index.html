@@ -242,6 +242,8 @@ button.wb-armed{background:#fdf6e3!important;color:#7a5b12!important;border-colo
  .wb-resume{background:#332a14;color:#f0e6c8}
  .wb-dash a{color:#c9a8ff}
 }
+.wb-flash .wb-answer-main{display:block;font-size:1.18rem;font-weight:700;line-height:1.6}
+.wb-flash .wb-answer-note{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #ddd6ea;font-size:.88rem;line-height:1.7;color:#5a6570;text-align:left;white-space:pre-wrap}
 
 /* businessman ikusei (biz-only) */
 .wb-ik-head{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
@@ -1734,7 +1736,6 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
   });
   $('wb-resume-no').addEventListener('click', function () { startStudy(0); });
   function currentRef() { return deck[studyPos]; }
-
   /* 表を問い文形式にする（2026-12-19 Ikeda指示・全サイト）。表示側のみ組み立て、
      カードデータ・保存データ・カードIDには触れない。 */
   function wbQuestion(f) {
@@ -1749,6 +1750,24 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     if (/(公式|定義|法則|定理|原則|原理|分類|種類|区分|分け方|区別|判別|見分け方|違い|比較|対応|関係|特徴|性質|仕組み|理由|方法|手順|役割|働き|条件|例|順序|流れ|変化|影響|内容|要点|注意点|着眼点|使いどころ|場面|見方|読み方|作り方|求め方|決め方|選び方|考え方|注意点)$/.test(s)) return s + 'は？' + count;
     if (/[のと・：｜（]/.test(s)) return s + 'は？' + count;
     return s + 'とは？' + count;
+  }
+  /* 裏面を「答え＋解説」に分ける（2026-12-19 Ikeda決定）。表示側のみ、
+     カードデータ・保存データ・カードIDには触れない。 */
+  function wbEsc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function wbAnswerHtml(b) {
+    var s = String(b || '').trim();
+    if (s.length <= 80) return wbEsc(s);
+    if (/^[・\-－—①②③④⑤⑥⑦⑧⑨⑩（(【\[]/.test(s)) return wbEsc(s);
+    var m = s.match(/^[^。！？\n]*[。！？]/);
+    if (!m || m[0].length > 60) return wbEsc(s);
+    var rest = s.slice(m[0].length).trim();
+    if (rest.length < 5) return wbEsc(s);
+    return '<span class="wb-answer-main">' + wbEsc(m[0]) + '</span>'
+      + '<span class="wb-answer-note">' + wbEsc(rest) + '</span>';
   }
   function showCard() {
     if (deck.length === 0) {
@@ -1769,7 +1788,8 @@ button.wb-cat-row{width:100%;text-align:left;background:#fff;border:1px solid #c
     $('wb-flash-set').textContent = info.set.title;
     var rev = $('wb-reverse') && $('wb-reverse').checked;
     $('wb-flash-front').textContent = rev ? (info.card.b + '　この説明にあたる言葉は？') : wbQuestion(info.card.f);
-    $('wb-flash-back').textContent = rev ? info.card.f : info.card.b;
+    if (rev) { $('wb-flash-back').textContent = info.card.f; }
+    else { $('wb-flash-back').innerHTML = wbAnswerHtml(info.card.b); }
     $('wb-flash-back').style.display = 'none';
     $('wb-flash-front').style.display = 'block';
     $('wb-flash-hint').style.display = 'block';
