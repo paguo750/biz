@@ -6,6 +6,41 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>70歳までの就業確保措置を実施した企業は36.7％　5年連続で増加、厚生労働省調査</title>
+      <link>https://biz.pug-o.jp/news/elderly-employment-70-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/elderly-employment-70-2026.html</guid>
+      <pubDate>2026-12-18T16:00:00+09:00</pubDate>
+      <description>定年の引き上げや継続雇用などで70歳まで働ける環境を整えた企業の割合が、今年6月1日時点で36.7％に達した。厚生労働省が18日に公表した「高年齢者雇用状況等報告」の集計結果で、前年から1.9ポイント増え、増加は5年連続となる。65歳までの雇用確保措置を実施済みの企業は99.9％で、65歳以上定年（定年制廃止を含む）の企業は36.6％だった。</description>
+    </item>
+    <item>
+      <title>民間企業で働く障害者は72万8810人で過去最多　法定雇用率の達成企業は47.3％に</title>
+      <link>https://biz.pug-o.jp/news/disability-employment-june-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/disability-employment-june-2026.html</guid>
+      <pubDate>2026-12-18T16:00:00+09:00</pubDate>
+      <description>厚生労働省が18日に発表した調査によると、今年6月1日時点で民間企業に雇用される障害者は前年比3.4％増の72万8810人となり、23年連続で過去最多を更新した。一方、6月時点の法定雇用率2.5％を達成した企業の割合は47.3％で、前年から1.3ポイント上昇したものの、半数を超える企業が未達成のままだ。法定雇用率は今年7月に2.7％へ引き上げられている。</description>
+    </item>
+    <item>
+      <title>国産AIのNoetra、大規模言語モデル2種を公開　フィジカルAI向け基盤モデル開発の初成果</title>
+      <link>https://biz.pug-o.jp/news/noetra-llm-frontia-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/noetra-llm-frontia-2026.html</guid>
+      <pubDate>2026-12-18T16:00:00+09:00</pubDate>
+      <description>経済産業省とNEDOが進める「FRONTiaプロジェクト」で、国産基盤モデルの開発を担うNoetraが18日、最初の成果となる大規模言語モデル（LLM）2種を公開した。1100億パラメーターの「Noetra-110B」と、2260億パラメーターのMoE型「Noetra-226B-A20B」で、いずれも既存モデルの学習結果を引き継がずゼロから学習させたという。日本国内の法人・団体を対象に、国内での非商用利用に限って無償で提供し、同日から利用申請を受け付けている。</description>
+    </item>
+    <item>
+      <title>ルネサス、米Arasを約3645億円で買収へ　半導体から製品ライフサイクル管理へ事業を拡大</title>
+      <link>https://biz.pug-o.jp/news/renesas-aras-acquisition-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/renesas-aras-acquisition-2026.html</guid>
+      <pubDate>2026-12-18T16:00:00+09:00</pubDate>
+      <description>半導体の設計図面だけでなく、製品の企画から廃止までを管理するソフトへ――ルネサスエレクトロニクスは18日、PLM（製品ライフサイクルマネジメント）ソフトを手掛ける米Arasを22億5000万ドル（約3645億円）で買収すると発表した。米投資会社GI Partnersとの間で、子会社を通じた買収契約を結んだ。各国の規制当局の承認を経て、2027年上半期中の完了を目指す。</description>
+    </item>
+    <item>
+      <title>日銀、政策金利を1.5％程度へ引き上げ　年3回の利上げは37年ぶり、春闘も点検材料に</title>
+      <link>https://biz.pug-o.jp/news/boj-rate-hike-1-5-december-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/boj-rate-hike-1-5-december-2026.html</guid>
+      <pubDate>2026-12-18T16:00:00+09:00</pubDate>
+      <description>日本銀行は18日の金融政策決定会合で、無担保コールレート翌日物の誘導目標を1.25％程度から1.5％程度へ引き上げることを賛成7・反対2で決めた。利上げは6月、9月に続いて今年3回目で、1年に3回は1989年以来となる。植田和男総裁は会合後の会見で、利上げ後も緩和的な金融環境は維持されるとの認識を示し、今後の判断では春闘の動向も重要な点検ポイントになると述べた。企業や家計にとっては、借り入れコストの前提が一段と変わる局面に入った。</description>
+    </item>
+    <item>
       <title>国交省、宅配便の多様な受取方法のガイドラインを策定　置き配や宅配ボックスの普及へ</title>
       <link>https://biz.pug-o.jp/news/mlit-delivery-receiving-guideline-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/mlit-delivery-receiving-guideline-2026.html</guid>
@@ -109,41 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/tokyo-mansion-november-sales-price-2026.html</guid>
       <pubDate>2026-12-17T16:00:00+09:00</pubDate>
       <description>不動産経済研究所が17日に発表した11月の首都圏（東京都、神奈川県、埼玉県、千葉県）の新築マンション発売戸数は、前年同月比7.9％増の2060戸で、4カ月ぶりに前年を上回った。平均価格は7.1％上昇して9835万円となり、東京23区では1億4385万円に達した。需要の目安となる初月契約率は44.0％で、好調の目安とされる70％を下回り、販売在庫は11月末時点で7590戸に膨らんだ。</description>
-    </item>
-    <item>
-      <title>租税特別措置、適用額上位10社の社名公表へ　中小の交際費上限も1000万円に引き上げ</title>
-      <link>https://biz.pug-o.jp/news/special-tax-measures-disclosure-entertainment-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/special-tax-measures-disclosure-entertainment-2026.html</guid>
-      <pubDate>2026-12-17T11:00:00+09:00</pubDate>
-      <description>自民党と日本維新の会は16日、一定の条件で税負担を減免する租税特別措置（租特）を巡り、企業向けでは適用額の大きい上位10社の社名を公表することで合意した。対象は税額控除額が1億円以上の企業に限られ、政府・与党が週内にもまとめる2027年度税制改正大綱に盛り込まれる。あわせて、中小企業が交際費を全額損金算入できる上限は年間800万円から1000万円へ引き上げられる。</description>
-    </item>
-    <item>
-      <title>EU「欧州製」優遇、日本製EV部品も対象外に　議長国アイルランドが修正案を提示</title>
-      <link>https://biz.pug-o.jp/news/eu-made-in-europe-japan-korea-parts-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/eu-made-in-europe-japan-korea-parts-2026.html</guid>
-      <pubDate>2026-12-17T11:00:00+09:00</pubDate>
-      <description>欧州連合（EU）が検討する産業加速法案を巡り、議長国アイルランドは16日、電気自動車（EV）の優遇措置の適用条件について、日本と韓国で生産された部品を欧州製と同等に扱わない新たな修正案を加盟国に提示したと報じられた。法案はEVや鉄鋼などを対象に、公共調達や補助金の支給に際して域内製品を優遇する内容だ。加盟国は17日の大使級会合で、欧州議会との交渉に向けた共通の立場を取りまとめることを目指す。</description>
-    </item>
-    <item>
-      <title>大韓航空、アシアナ航空との統合が完了し「統合大韓航空」発足　航空機約230機体制に</title>
-      <link>https://biz.pug-o.jp/news/korean-air-asiana-merger-launch-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/korean-air-asiana-merger-launch-2026.html</guid>
-      <pubDate>2026-12-17T11:00:00+09:00</pubDate>
-      <description>韓国航空最大手の大韓航空は17日、同2位のアシアナ航空との合併手続きを完了し、「統合大韓航空」として新たなスタートを切った。大韓航空がアシアナ航空の買収方針を表明した2020年11月から6年1カ月での統合となり、前日に最後の運航を終えたアシアナ航空は38年の歴史に幕を下ろした。統合会社は韓国唯一のフルサービスキャリアとなり、年間売上高は23兆ウォン（約2兆7500億円）規模とされる。</description>
-    </item>
-    <item>
-      <title>JTと米アルトリア、英インペリアルへの買収提案を約5.9兆円に引き上げ　過去2回は拒否</title>
-      <link>https://biz.pug-o.jp/news/jt-altria-imperial-brands-bid-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/jt-altria-imperial-brands-bid-2026.html</guid>
-      <pubDate>2026-12-17T11:00:00+09:00</pubDate>
-      <description>米たばこ大手アルトリア・グループは16日、日本たばこ産業（JT）と共同で英同業インペリアル・ブランズの全株式取得を目指す買収提案の内容を公表した。提示額は1株当たり現金38ポンドで、総額は約285億ポンド（約5兆9000億円）に上る。12日に示した36.40ポンド、続く37.40ポンドの提案はいずれもインペリアル側に拒否されており、今回は3回目の提案となる。</description>
-    </item>
-    <item>
-      <title>家計の金融資産は9月末で2522兆円、過去最高を更新　日銀の資金循環統計</title>
-      <link>https://biz.pug-o.jp/news/household-financial-assets-september-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/household-financial-assets-september-2026.html</guid>
-      <pubDate>2026-12-17T11:00:00+09:00</pubDate>
-      <description>日本銀行が17日に発表した2026年7〜9月期の資金循環統計（速報）によると、家計が保有する金融資産の残高は9月末時点で2522兆円となり、過去最高を更新した。1年前と比べた伸び率は8.8％で、株価の上昇や投資への関心の高まりが残高を押し上げたとされる。現金・預金は1122兆円で前年比ほぼ横ばいだった一方、株式等や投資信託の残高は大きく増えた。</description>
     </item>
   </channel>
 </rss>
