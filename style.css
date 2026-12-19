@@ -364,3 +364,11 @@ a{color:#b8c8d4}
 .site-header,.exam-card,.field-item,.qa-item,.article-card,.hero,.points-box,.risk-box,.nature-box,.zukan-table,.flow-step,.example-box,.flag-card,.pick-card,.stat-cell,.term-card,.tag-chip,.tag-mini,.rank-tab,.fav-chip,.focus-card,.score-cal,.news-featured,.market-strip,.rail-box,.news-sub,.cmp-chart,.trend-svg,.figures,.map-wrap,.pref-group,.plan-card,.day-toc,.sources,.budget-bars,.footer-paguo,.pick-chip,.badge-note,.wb-hero-tag,.shelf-soon,kbd,table,.data-table thead th,.footer-nav a,details.more-list>summary,.tag-more summary,.list-more summary,.score-nav a,.qa-check button,.next-set-btn.ghost,.drill-tools button,.comment-form input[type="text"],.comment-form textarea,.score-cal input[type="date"],input,select,textarea{background:#20242a;color:#eef0f2}
 
 }
+
+/* affiliate-box (2026-12-19): 明背景には濃文字を明示（ダークモード対策） */
+.affiliate-box{background:#fdf6e9;color:#333;border:1px solid #e8d9b8;border-radius:12px;padding:16px 18px;margin:24px 0}
+.affiliate-box h2{color:#333;margin:4px 0 8px}
+.affiliate-box p{color:#444}
+.affiliate-box li{color:#444}
+.affiliate-box a{color:#7c3f00;font-weight:700}
+.pr-badge{display:inline-block;background:#8a6a3b;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px}
