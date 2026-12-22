@@ -6,6 +6,48 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・自分の言葉の要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>大規模な地下水利用に事前届け出制、国土交通省が導入へ　半導体工場やデータセンターの需要増に備え</title>
+      <link>https://biz.pug-o.jp/news/groundwater-use-notification-system-mlit.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/groundwater-use-notification-system-mlit.html</guid>
+      <pubDate>2026-12-23T06:00:00+09:00</pubDate>
+      <description>国土交通省は、大規模な地下水の利用に事前の届け出制を導入する方針だ。半導体工場やデータセンターなどの立地による急激な水需要の増加に備えるもので、周辺に影響を及ぼす可能性がある場合は事業者に採取を減らすよう求める。2027年の通常国会への新法案提出を目指し、届け出を求める基準となる量は今後詰める。用途は限定しない。</description>
+    </item>
+    <item>
+      <title>第2子以降の2歳児保育料、2027年9月から一部無償化へ　こども家庭庁、所得基準も緩和</title>
+      <link>https://biz.pug-o.jp/news/childcare-fee-free-second-child-age2-2027.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/childcare-fee-free-second-child-age2-2027.html</guid>
+      <pubDate>2026-12-23T06:00:00+09:00</pubDate>
+      <description>こども家庭庁は2027年9月から、一定の所得未満の世帯について第2子以降の2歳児の保育料を無償にする方向だ。あわせて所得基準も緩和し、複数の子どもを持ちにくい「2人目の壁」の解消につなげる。年間で国費ベース29億円程度の予算規模を見込み、事業費は原則2分の1を国が、残りを自治体が負担する。</description>
+    </item>
+    <item>
+      <title>環境省、リサイクル業への金融支援を強化へ　認定事業に低利融資・債務保証、2028年通常国会に法案視野</title>
+      <link>https://biz.pug-o.jp/news/environment-ministry-recycling-financial-support.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/environment-ministry-recycling-financial-support.html</guid>
+      <pubDate>2026-12-23T06:00:00+09:00</pubDate>
+      <description>環境省はリサイクル業への金融支援を強化する方針で、国の認定を受けた事業が公的な融資や債務保証、官民ファンドの出資を受けやすくする。質の高い鉄スクラップや廃プラスチック、重要鉱物などの再利用を後押しし、自動車業界などが求める良質な再生材の供給網を整える狙いだ。既存法の改正か新法制定かといった制度の詳細を詰め、2028年の通常国会での法案提出を視野に入れる。</description>
+    </item>
+    <item>
+      <title>JCBとGoogle Cloud、AIショッピング決済の本人意図を確認する仕組みを検証　基本合意を締結</title>
+      <link>https://biz.pug-o.jp/news/jcb-google-cloud-ai-shopping-payments.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/jcb-google-cloud-ai-shopping-payments.html</guid>
+      <pubDate>2026-12-23T06:00:00+09:00</pubDate>
+      <description>ジェーシービー（JCB）は22日、AIが利用者に代わって買い物をする際に、本人の意図に沿った取引かどうかを確認して記録に残す仕組みを、グーグル・クラウド・ジャパンと検証すると発表した。両社は決済分野などでのAI活用を巡り協業に向けた基本合意書を交わし、クラウドサービス「Google Cloud」上で実証実験を行う。実証実験の内容や実施時期は今後協議して決める。</description>
+    </item>
+    <item>
+      <title>ユナイテッドアローズ、個人情報約542万人分が漏えい　オンラインストアの管理・分析システムへ不正アクセス</title>
+      <link>https://biz.pug-o.jp/news/united-arrows-personal-data-leak-5-42-million.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/united-arrows-personal-data-leak-5-42-million.html</guid>
+      <pubDate>2026-12-23T06:00:00+09:00</pubDate>
+      <description>ユナイテッドアローズは22日、オンラインストアの管理・分析システムへの不正アクセスに関する第二報を公表し、約542万人分の個人情報が持ち出されたと明らかにした。第三者が12月5日から6日にかけて侵入したもので、氏名や住所、購入履歴に加え、クレジットカード情報の一部も含まれる。カード番号の全桁とセキュリティコードは同社が保有しておらず対象外で、現時点で二次被害は確認されていないという。</description>
+    </item>
+    <item>
+      <title>日産労連、2027年春闘のベア要求目安は月1万5000円以上　2026年春闘の1万2000円以上から引き上げ</title>
+      <link>https://biz.pug-o.jp/news/nissan-workers-union-shunto-2027-base-up.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/nissan-workers-union-shunto-2027-base-up.html</guid>
+      <pubDate>2026-12-23T06:00:00+09:00</pubDate>
+      <description>日産自動車グループの労働組合で構成する日産労連の執行部は22日、2027年春闘でベースアップ（ベア）に相当する賃金改善分について、月1万5000円以上を求める要求方針を固めた。「最低でも昨年要求を下回らない水準」と位置づけ、2026年春闘で掲げた月額1万2000円以上から要求水準を引き上げた。物価高などを考慮したもので、正式決定は2027年1月の中央委員会で行われる。</description>
+    </item>
+    <item>
       <title>2026年冬のボーナス、1人あたり105万4319円で4年連続の過去最高　日経調査、100万円超は3社に1社</title>
       <link>https://biz.pug-o.jp/news/winter-bonus-survey-2026-nikkei.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/winter-bonus-survey-2026-nikkei.html</guid>
@@ -102,48 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/sompo-nojima-data-leak-december-2026.html</guid>
       <pubDate>2026-12-22T06:00:00+09:00</pubDate>
       <description>損害保険ジャパンは21日、インターネットアンケートの集約業務を委託するスカラコミュニケーションズのサーバーが不正アクセスを受け、顧客情報が最大2757万件漏えいした可能性があると発表した。証券番号や氏名、住所、アンケートの回答内容などが含まれるが、クレジットカード番号は含まれておらず、不正利用は確認されていないという。家電量販大手のノジマも、データ分析用の社内システムへの不正アクセスで「ノジマモバイル」会員の情報が最大約1848万件漏えいしたと明らかにした。</description>
-    </item>
-    <item>
-      <title>大和証券グループ、2027年も5％程度の賃上げを検討　6年連続、初任給は32万円へ</title>
-      <link>https://biz.pug-o.jp/news/daiwa-securities-wage-hike-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/daiwa-securities-wage-hike-2027.html</guid>
-      <pubDate>2026-12-22T06:00:00+09:00</pubDate>
-      <description>大和証券グループ本社の荻野明彦社長は21日までに共同通信のインタビューに応じ、2027年春闘で前年に続く5％程度の賃上げを検討していると明らかにした。実現すればベースアップを含む賃上げは6年連続となる。2027年春入社の新卒採用者についても、大卒総合職の初任給を1万円引き上げて32万円とする方向で検討しているという。</description>
-    </item>
-    <item>
-      <title>政労使会議で高市首相、2027年春闘へ「物価上昇に負けないベースアップ」を要請　中小企業の賃上げ環境整備を強調</title>
-      <link>https://biz.pug-o.jp/news/seiroushi-wage-hike-request-2027.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/seiroushi-wage-hike-request-2027.html</guid>
-      <pubDate>2026-12-22T06:00:00+09:00</pubDate>
-      <description>2027年春闘を前に開かれた21日の政労使会議で、高市早苗首相は労働界と経済界の代表に対し、近年の水準と遜色のない賃上げへの協力を求めた。首相は、企業収益が改善する一方で手取りの増加は道半ばとの認識を示し、価格転嫁や取引適正化を通じて中小企業が継続的に賃上げできる環境を整える方針を伝えた。会議には連合の芳野友子会長、経団連の筒井義信会長、日本商工会議所の小林健会頭らが出席した。</description>
-    </item>
-    <item>
-      <title>12月の月例経済報告、景気判断は据え置き　企業の業況判断は引き上げ、個人消費は足踏み</title>
-      <link>https://biz.pug-o.jp/news/monthly-economic-report-december-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/monthly-economic-report-december-2026.html</guid>
-      <pubDate>2026-12-22T06:00:00+09:00</pubDate>
-      <description>政府が21日に公表した12月の月例経済報告では、景気の基調判断が「総じてみれば緩やかに回復しているが、中東情勢の影響を注視する必要がある」と前月から据え置かれた。一方、個別項目では企業の業況判断が引き上げられ、国内企業物価の判断も「緩やかに上昇している」に変更された。個人消費については、持ち直しの動きに足踏みがみられるとの判断が維持されている。</description>
-    </item>
-    <item>
-      <title>象印マホービン、2026年11月期の経常利益見通しを86.3億円へ上方修正　減益予想から4％増益へ転換</title>
-      <link>https://biz.pug-o.jp/news/zojirushi-earnings-revision-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/zojirushi-earnings-revision-2026.html</guid>
-      <pubDate>2026-12-21T16:00:00+09:00</pubDate>
-      <description>象印マホービンは21日、2026年11月期の連結業績予想を修正し、経常利益の見通しを従来予想の71億円から86.3億円へ21.6％引き上げた。前の期の83億円と比べると4.0％の増益見通しとなり、従来の減益予想から一転する形となった。修正は同日の取引終了後に発表された。</description>
-    </item>
-    <item>
-      <title>オムロン、温室効果ガス排出削減目標を更新　2030年に向けた短期目標がSBTiの妥当性確認を完了</title>
-      <link>https://biz.pug-o.jp/news/omron-ghg-target-update-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/omron-ghg-target-update-2026.html</guid>
-      <pubDate>2026-12-21T16:00:00+09:00</pubDate>
-      <description>オムロンは21日、2030年に向けた科学的根拠に基づく温室効果ガスの短期排出削減目標を更新し、11月19日にScience Based Targets initiative（SBTi）による妥当性確認が完了したと発表した。2025年度の排出量は2016年度比でScope1・2が77％削減、Scope3（カテゴリー11）が28％削減となり、いずれも従来の2030年度削減目標を達成したため、さらなる削減に向けて目標を見直したという。</description>
-    </item>
-    <item>
-      <title>大林組、ニュージーランド製グリーン水素をシンガポールの建設現場で利用　3カ国の官民連携で実証開始</title>
-      <link>https://biz.pug-o.jp/news/obayashi-green-hydrogen-singapore-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/obayashi-green-hydrogen-singapore-2026.html</guid>
-      <pubDate>2026-12-21T16:00:00+09:00</pubDate>
-      <description>大林組は21日、ニュージーランドで製造したグリーン水素をシンガポールへ海上輸送し、現地での貯蔵や陸上輸送を経て建設現場で利用する国際水素サプライチェーンの実証を開始したと発表した。シンガポールとニュージーランドの政府機関の支援・協力のもと、日本の水素貯蔵技術を活用し、3カ国の官民連携で進める。水素は地熱由来の再生可能エネルギーを用いて製造され、高圧水素輸送用コンテナで海上輸送されたという。</description>
     </item>
   </channel>
 </rss>
