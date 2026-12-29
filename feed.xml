@@ -6,6 +6,69 @@
     <description>仕事と教養に効くビジネスニュースを、出典リンク付き・編集部の言葉による要約とポイント整理で届けます。</description>
     <language>ja</language>
     <item>
+      <title>日本マイクロニクス、青森県大鰐町で新工場用地の取得を決定　「青森大鰐工場（仮称）」約4万4000平方メートル</title>
+      <link>https://biz.pug-o.jp/news/japan-micronics-owani-new-factory-land-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/japan-micronics-owani-new-factory-land-2026.html</guid>
+      <pubDate>2026-12-29T16:00:00+09:00</pubDate>
+      <description>半導体計測機器を手がける日本マイクロニクスが、青森県大鰐町で新工場の建設用地を取得することを決めたことが28日に分かった。新工場の名称は「青森大鰐工場（仮称）」で、用地は同町八幡館の約4万4000平方メートルとされる。同社は2027年から始まる中期経営計画の中で詳細を具体化させていくと説明している。半導体関連の生産基盤を広げる動きの一つとなる。</description>
+    </item>
+    <item>
+      <title>ベネッセ、進研ゼミ中学講座などで会員番号2万2863件に外部アクセス　114件は氏名なども参照された可能性</title>
+      <link>https://biz.pug-o.jp/news/benesse-member-numbers-unauthorized-access-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/benesse-member-numbers-unauthorized-access-2026.html</guid>
+      <pubDate>2026-12-29T16:00:00+09:00</pubDate>
+      <description>ベネッセコーポレーションは28日、「進研ゼミ中学講座」の会員サイトの一部プログラムの脆弱性から不正アクセスがあり、通信教育講座の会員番号計2万2863件に外部からアクセスされていたと発表した。うち2万2690件は会員番号のみで、114件については会員や保護者の氏名、生年月日、電話番号、学校情報などが参照された可能性がある。別の61件ではパスワードが不正に変更されていたため初期化したという。現時点で個人情報の不正利用などの二次被害は確認されていない。</description>
+    </item>
+    <item>
+      <title>日立、採用支援サービス経由で個人情報4711名分が漏えい　TalentXの「MyTalent CRM」への不正アクセス</title>
+      <link>https://biz.pug-o.jp/news/hitachi-mytalent-crm-personal-data-leak-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/hitachi-mytalent-crm-personal-data-leak-2026.html</guid>
+      <pubDate>2026-12-29T16:00:00+09:00</pubDate>
+      <description>日立製作所は29日、採用活動で利用しているTalentXの採用支援サービス「MyTalent CRM」が第三者の不正アクセスを受け、日立に関連する個人情報4711名分が外部に漏えいしたと発表した。不正アクセスは12月20日に確認され、22日に漏えいが判明、24日にTalentXから日立へ報告があった。漏えいしたのは氏名やメールアドレス、電話番号、生年月日、性別などで、決済に関する情報は含まれていない。現時点で不正利用や二次被害は確認されていないという。</description>
+    </item>
+    <item>
+      <title>アンドエスティHD、3〜11月期の営業利益は172億円で通期計画を超過　売上高は2314億円</title>
+      <link>https://biz.pug-o.jp/news/and-st-holdings-q3-2027-operating-profit-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/and-st-holdings-q3-2027-operating-profit-2026.html</guid>
+      <pubDate>2026-12-29T16:00:00+09:00</pubDate>
+      <description>アンドエスティホールディングスが28日に発表した2027年2月期第3四半期累計（2026年3〜11月）の連結決算は、売上高が前年同期比1.8％増の2314億7500万円、営業利益が同24.4％増の172億8300万円となった。営業利益は9カ月時点で通期計画の172億円をすでに上回った。値引きの抑制などで売上総利益率が改善したことが増益を支えた。一方で通期の業績予想は据え置かれ、暖冬や外部マーケティングツールの停止による影響が見通しを不透明にしていると説明されている。</description>
+    </item>
+    <item>
+      <title>松屋フーズ、年末年始は全国で約7％の期間限定値上げ　牛めし並盛は480円から510円に</title>
+      <link>https://biz.pug-o.jp/news/matsuya-new-year-price-hike-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/matsuya-new-year-price-hike-2026.html</guid>
+      <pubDate>2026-12-29T11:00:00+09:00</pubDate>
+      <description>松屋フーズは、2026年12月31日15時から2027年1月4日8時までの期間限定で、「松屋」と「松のや」などの商品価格を7％前後引き上げる。牛めし並盛は税込み480円から510円となり、深夜時間帯（22時〜翌5時）の注文にはさらに7％前後が加算される。年末年始の期間限定値上げは前年は首都圏の一部店舗などにとどまっていたが、今回は全国に広げられた。この期間に働く従業員への手当支給による人件費の上昇などが理由と説明されている。</description>
+    </item>
+    <item>
+      <title>SBI新生銀行、島根銀行への100億円の出資を完了　C種優先株式を引き受け自己資本を増強</title>
+      <link>https://biz.pug-o.jp/news/sbi-shinsei-shimane-bank-10bn-investment-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/sbi-shinsei-shimane-bank-10bn-investment-2026.html</guid>
+      <pubDate>2026-12-29T11:00:00+09:00</pubDate>
+      <description>SBI新生銀行は28日、島根銀行が第三者割当で発行するC種優先株式の引き受けについて、12月25日付で総額100億円の払い込みを完了したと発表した。10月16日に公表していた出資の実行で、筆頭株主として島根銀行の自己資本の増強を支える形となる。出資額は島根銀行の資本金78億8600万円（2026年9月末時点）を上回る。SBIグループは「第4のメガバンク構想」の一つの類型と位置づけている。</description>
+    </item>
+    <item>
+      <title>東邦ガス、チャットボット経由で顧客情報261件が流出　取引先TISIへの不正アクセスが原因</title>
+      <link>https://biz.pug-o.jp/news/toho-gas-chatbot-personal-data-leak-2026.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/toho-gas-chatbot-personal-data-leak-2026.html</guid>
+      <pubDate>2026-12-29T11:00:00+09:00</pubDate>
+      <description>東邦ガスは28日、LINE公式アカウントとホームページで運用する顧客向けチャットボットで、利用者の個人情報261件が流出したと発表した。チャットボットの作成サービスを提供する取引先TISIのシステムが不正アクセスを受けたためで、チャットボットは現在停止している。クレジットカードや公的証明書の情報は含まれておらず、個人情報の悪用は確認されていないという。ガスや電気の供給への影響はないとしている。</description>
+    </item>
+    <item>
+      <title>ハウステンボス、2027年2月から入場料金を値上げ　大人1日券は7600円から7900円に</title>
+      <link>https://biz.pug-o.jp/news/huis-ten-bosch-ticket-price-hike-2027.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/huis-ten-bosch-ticket-price-hike-2027.html</guid>
+      <pubDate>2026-12-29T11:00:00+09:00</pubDate>
+      <description>長崎県佐世保市のテーマパークリゾート「ハウステンボス」は28日、2027年2月1日から入場料金と年間パスポートを改定すると発表した。1DAYパスポートの大人料金は7600円から7900円となり、値上げは2年ぶりとなる。年間パスポートは一律1000円引き上げられ、一般の大人は2万円から2万1000円になる。新たなエリアやアトラクションの開業に伴う措置と説明されている。</description>
+    </item>
+    <item>
+      <title>2027年1〜4月の食品値上げは4919品目　帝国データバンク調査、前年見通し比で約4割増</title>
+      <link>https://biz.pug-o.jp/news/food-price-hikes-2027-jan-apr-4919-items.html</link>
+      <guid isPermaLink="true">https://biz.pug-o.jp/news/food-price-hikes-2027-jan-apr-4919-items.html</guid>
+      <pubDate>2026-12-29T11:00:00+09:00</pubDate>
+      <description>帝国データバンクが29日に発表した調査によると、2027年1〜4月に値上げが予定されている食料品は計4919品目に上る。2025年12月末に発表された2026年1〜4月の見通しと比べ、4割近い増加となった。輸入原材料価格の上昇に加え、人件費や物流費などのコスト増が続いていることが背景にある。同社は2027年について、4月以降も値上げが断続的に続くとみている。</description>
+    </item>
+    <item>
       <title>ニチレイ、オアシスのTOB検討公表は「一方的」とコメント　保有比率10.43％で筆頭株主に</title>
       <link>https://biz.pug-o.jp/news/nichirei-oasis-tob-consideration-2026.html</link>
       <guid isPermaLink="true">https://biz.pug-o.jp/news/nichirei-oasis-tob-consideration-2026.html</guid>
@@ -81,69 +144,6 @@
       <guid isPermaLink="true">https://biz.pug-o.jp/news/kusuri-no-aoki-h1-fy2027-results.html</guid>
       <pubDate>2026-12-28T16:00:00+09:00</pubDate>
       <description>クスリのアオキホールディングスが28日に発表した2027年5月期中間期（2026年11月20日まで）の連結業績は、売上高が前年同期比約14％増の3198億7000万円、営業利益が同約17％増の157億2000万円だった。親会社株主に帰属する中間純利益は119億2000万円で、前年同期の96億4000万円から約24％増えた。食品や生鮮食品の販売拡大が業績を押し上げたとみられる。</description>
-    </item>
-    <item>
-      <title>日銀12月会合「主な意見」、引き締めまで「相当な距離」　中小企業や住宅ローンへの影響確認も求める声</title>
-      <link>https://biz.pug-o.jp/news/boj-summary-of-opinions-december-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/boj-summary-of-opinions-december-2026.html</guid>
-      <pubDate>2026-12-28T16:00:00+09:00</pubDate>
-      <description>日本銀行が28日に公表した12月17〜18日の金融政策決定会合の「主な意見」では、企業金融や銀行貸出の状況から、政策金利が引き締め領域に達するまでにはまだ相当な距離があるとの見方が示された。円安が物価に与える影響が高まっているとして、利上げを見送るリスクを指摘する意見もあった。一方で、価格転嫁が十分でない中小企業や住宅ローンを抱える家計など、主体ごとの影響を丁寧に見る必要があるとの声も出ている。</description>
-    </item>
-    <item>
-      <title>エーザイとバイオジェン、アルツハイマー病治療薬「レケンビ」皮下注射製剤を中国で発売　在宅投与が可能に</title>
-      <link>https://biz.pug-o.jp/news/eisai-leqembi-subcutaneous-china-launch-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/eisai-leqembi-subcutaneous-china-launch-2026.html</guid>
-      <pubDate>2026-12-28T11:00:00+09:00</pubDate>
-      <description>エーザイと米バイオジェンは28日、早期アルツハイマー病に対する初期療法として、抗アミロイドβ抗体「レケンビ」（一般名レカネマブ）の皮下注射製剤を中国で販売開始したと発表した。自己投与できるオートインジェクター製剤で、医療機関での2週に1回の静脈内投与に加え、週1回の在宅投与が選べるようになった。治療中に投与方法を切り替えることもできる。</description>
-    </item>
-    <item>
-      <title>2026年の個人情報漏えいは延べ6億3792万件で過去最多　AI悪用の不正アクセスが相次ぐ</title>
-      <link>https://biz.pug-o.jp/news/personal-information-leak-2026-record-630-million.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/personal-information-leak-2026-record-630-million.html</guid>
-      <pubDate>2026-12-28T11:00:00+09:00</pubDate>
-      <description>2026年に企業などから漏えいした可能性がある個人情報は延べ6億3792万件に上り、過去最多となったことが、サイバーセキュリティー会社マクニカの調査で分かった。昨年の約3300万件から19倍に増えた計算で、人工知能（AI）を悪用したとみられる不正アクセスが相次いだ。漏れた情報の一部は闇サイトで売買されたり、詐欺メールに使われたりしていたとみられている。</description>
-    </item>
-    <item>
-      <title>トランプ米大統領、半導体輸出規制法案に「署名しない」　拒否権も行使せず自然成立の見通し</title>
-      <link>https://biz.pug-o.jp/news/trump-chip-export-controls-bill-no-sign-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/trump-chip-export-controls-bill-no-sign-2026.html</guid>
-      <pubDate>2026-12-28T11:00:00+09:00</pubDate>
-      <description>トランプ米大統領は27日、先端半導体や半導体製造装置の中国向け輸出規制を強める「2026年輸出管理近代化法案」について、署名はしないものの成立は容認すると表明した。24日に署名すると述べていた方針からの転換で、法案は中国との関係を損なうと警告した。拒否権を行使しないため、法案は大統領の署名なしで成立する見通しとなっている。</description>
-    </item>
-    <item>
-      <title>11月の小売業販売額は前年比2.2％増　商業動態統計速報、消費の伸びは緩やか</title>
-      <link>https://biz.pug-o.jp/news/retail-sales-november-2026-rise-22.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/retail-sales-november-2026-rise-22.html</guid>
-      <pubDate>2026-12-28T11:00:00+09:00</pubDate>
-      <description>経済産業省が28日に発表した11月の商業動態統計速報によると、小売業販売額（全店ベース）は前年同月比2.2％増となった。ロイターの事前予測調査で見込まれていた2.4％増をやや下回る伸びだった。商業動態統計は卸売業・小売業の販売動向を毎月調べ、景気判断や消費動向を見る基礎資料として使われている。</description>
-    </item>
-    <item>
-      <title>11月の鉱工業生産指数は0.2％上昇で102.6　半導体製造装置などが伸び、2カ月ぶりのプラス</title>
-      <link>https://biz.pug-o.jp/news/industrial-production-november-2026-rise-02.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/industrial-production-november-2026-rise-02.html</guid>
-      <pubDate>2026-12-28T11:00:00+09:00</pubDate>
-      <description>経済産業省が28日に発表した11月の鉱工業生産指数速報（2020年＝100、季節調整済み）は、前月比0.2％上昇の102.6となり、2カ月ぶりにプラスへ戻った。全15業種のうち9業種が上昇し、半導体製造装置を含む生産用機械工業や、自動車を除く輸送機械工業の伸びが目立った。経産省は生産の基調判断を「一進一退」のまま据え置いた。</description>
-    </item>
-    <item>
-      <title>出光興産、光通信部品向け新素材「EOポリマー」を2029年にも事業化へ　通信速度2倍の次世代規格に対応</title>
-      <link>https://biz.pug-o.jp/news/idemitsu-eo-polymer-optical-communication-2029.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/idemitsu-eo-polymer-optical-communication-2029.html</guid>
-      <pubDate>2026-12-28T06:00:00+09:00</pubDate>
-      <description>出光興産は、電気信号を光信号に変える光通信部品向けの新素材「EOポリマー」を2029年にも事業化する計画だ。通信速度が2倍になる次世代規格に対応する素材で、低い電圧で光の性質を変えられるため、部品の小型化と消費電力の抑制につながると報じられている。データセンター向けの需要が想定されている。</description>
-    </item>
-    <item>
-      <title>労働時間の規制緩和、35の地方議会が労働者保護の意見書　勤務間インターバルなど休息確保を求める</title>
-      <link>https://biz.pug-o.jp/news/labor-hours-deregulation-35-local-assemblies.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/labor-hours-deregulation-35-local-assemblies.html</guid>
-      <pubDate>2026-12-28T06:00:00+09:00</pubDate>
-      <description>労働時間の規制緩和を政府が掲げる中、少なくとも11都府県の35地方議会が2026年中に、労働者保護に言及する意見書を政府や国会へ提出していたことが27日に分かった。共同通信が参院の受理状況を調べたもので、全ての意見書が健康や休息、生活時間の確保に触れていた。長時間労働への懸念から、勤務間インターバルなど休息確保策を求める内容が多かった。</description>
-    </item>
-    <item>
-      <title>上場企業の投資額、2026年4〜9月は約29兆円で過去最大　本業の稼ぎを8年ぶりに上回る</title>
-      <link>https://biz.pug-o.jp/news/listed-companies-investment-29-trillion-2026.html</link>
-      <guid isPermaLink="true">https://biz.pug-o.jp/news/listed-companies-investment-29-trillion-2026.html</guid>
-      <pubDate>2026-12-28T06:00:00+09:00</pubDate>
-      <description>3月期決算の上場企業約2000社（金融・日本郵政などを除く）の2026年4〜9月期の投資額は約29兆円となり、同期間として過去最大になった。投資の支出が本業の稼ぎである営業キャッシュ・フローを上回るのは8年ぶりで、M&amp;AやAI・海外への投資がけん引した。有利子負債は前年同期から25兆円増えて205兆円に達した。</description>
     </item>
   </channel>
 </rss>
